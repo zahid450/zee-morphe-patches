@@ -1,0 +1,4171 @@
+{
+  "NOTE": "Generated from patches-1.1.0.mpp list-patches output. Do not edit manually.",
+  "version": "1.1.0",
+  "patches": [
+    {
+      "name": "Disable mobile ads",
+      "description": "Disables banner, interstitial, and other ad formats.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "disableAppLovinMax",
+          "title": "disableAppLovinMax",
+          "description": "Disable App Open, Banner & MREC, Interstitial, Native, and Rewarded ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableBigo",
+          "title": "disableBigo",
+          "description": "Disable Banner, Native, Interstitial, Pop-up, Rewarded, and Splash ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableGoogleAdMob",
+          "title": "disableGoogleAdMob",
+          "description": "Disable Banner, Interstitial, Native, Rewarded, Rewarded Interstitial, and App Open ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableMetaAudienceNetwork",
+          "title": "disableMetaAudienceNetwork",
+          "description": "Disable Banner, Medium rectangle, Interstitial, Native, Native Banner, Rewarded Video, and Rewarded Interstitial ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableMintegral",
+          "title": "disableMintegral",
+          "description": "Disable Banner, Interstitial, Rewarded Video, Native, and Splash ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableMyTarget",
+          "title": "disableMyTarget",
+          "description": "Disable Banner, Interstitial, Rewarded, Native, Native Banner, In-Stream Video and Audio, and Carousel ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disablePangle",
+          "title": "disablePangle",
+          "description": "Disable Banner, Interstitial, Native, Rewarded Video, and App Open ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableTopOn",
+          "title": "disableTopOn",
+          "description": "Disable Banner, Interstitial, Native, Rewarded, and App Open ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableUnity",
+          "title": "disableUnity",
+          "description": "Disable Banner, Interstitial, Native, and Rewarded Video ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableVungle",
+          "title": "disableVungle",
+          "description": "Disable Banner, Interstitial, Native, Rewarded, and App Open ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableYandex",
+          "title": "disableYandex",
+          "description": "Disable Banner, Interstitial, Native, Rewarded, App Open, InStream, and Feed ad formats.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Block ads, trackers, and analytics",
+      "description": "Blocks ads, trackers, analytics, and unwanted content in apps and games using a hosts file.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "hosts",
+          "title": "hosts",
+          "description": "The hosts file containing hosts or domains you want to block. Select a file or paste the full file path.",
+          "required": true,
+          "type": "String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "redirectionIp",
+          "title": "redirectionIp",
+          "description": "The IP address to redirect blocked domains to. This will be used with your hosts list to block content.",
+          "required": true,
+          "type": "String",
+          "default": "0.0.0.0",
+          "values": null
+        },
+        {
+          "key": "isWildcard",
+          "title": "isWildcard",
+          "description": "When enabled, entries like \"example.com\" also block subdomains like \"www.example.com\" and \"sub.www.example.com\".",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Deactivate Firebase Analytics",
+      "description": "Deactivates Firebase Analytics and removes its associated broadcast receivers and services.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Deactivate Firebase Performance Monitoring",
+      "description": "Deactivates the collection of performance data on app start up time, network requests, and other related metrics.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable metrics collection in WebView",
+      "description": "Disables the collection of diagnostic data or usage statistics that are sent to Google.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Google Safe Browsing in WebView",
+      "description": "Disables the Google Safe Browsing checks in WebView. This doesn't apply to WebView within the SDK Runtime.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Unused AR & XR",
+      "description": "Deletes unused ARCore native libraries from the APK to reduce install size.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Duplicate Graphics",
+      "description": "Keeps only one screen-density copy of every duplicated drawable/mipmap file, Mipmaps follow this same order. Optionally strips device-specific resources (smartwatch, Android TV, etc.) entirely.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "targetDensity",
+          "title": "targetDensity",
+          "description": "Density bucket to prefer for images and other graphics; duplicates are stripped from every other bucket. If a particular resource was never shipped at this density, the next higher density available for it is kept instead, falling back to a lower one only if nothing higher exists either. Launcher icons ignore this setting and always keep their highest-quality copy.",
+          "required": false,
+          "type": "String",
+          "default": "xhdpi",
+          "values": null
+        },
+        {
+          "key": "stripSmartwatch",
+          "title": "stripSmartwatch",
+          "description": "Entirely removes resources qualified for smartwatches -- not just duplicate copies, all of them -- regardless of density. Off by default since it changes what device types the app supports.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripAndroidTv",
+          "title": "stripAndroidTv",
+          "description": "Entirely removes resources qualified for Android TV -- not just duplicate copies, all of them -- regardless of density. Off by default since it changes what device types the app supports.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripOtherFormFactors",
+          "title": "stripOtherFormFactors",
+          "description": "Entirely removes resources qualified for car head units, desk docks, or VR headsets -- not just duplicate copies, all of them -- regardless of density. Off by default since it changes what device types the app supports.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Remove Languages",
+      "description": "Removes translations for languages you don't use, in EVERY resource package of resources.arsc. ",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "keepLanguages",
+          "title": "keepLanguages",
+          "description": "Exact resource variants to preserve. \"ru\" keeps ONLY the unqualified ru dir (values-ru); it does NOT pull in ru-rRU or any other region. \"en-rIN\" keeps ONLY that region. List every variant you want kept, e.g. en, en-rIN, ru \u2014 anything not listed is removed.",
+          "required": false,
+          "type": "List",
+          "default": "[en, en-rIN, ru]",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Png Optimizer",
+      "description": "Quantizes PNG images to a 64-color palette (matching pngquant) and re-picks the optimal per-row filter before recompressing at maximum zlib compression (matching optipng), stripping hidden metadata along the way.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Remove Debug Info",
+      "description": "Removes debug information (line numbers, variable names, source file references) from every class in the .dex files to reduce overall APK size.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave disable ads",
+      "description": "Hides the Brave Rewards ads signup popup.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave external downloader",
+      "description": "Sends downloads to another app. Off until you turn it on in Downloads settings.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave custom webpage fonts",
+      "description": "Renders webpages in your chosen font. Icons and emoji keep theirs. Restart the browser after changing.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave font picker in settings",
+      "description": "Adds Settings > Appearance > Font. Use a font APK or a TTF, OTF or TTC file.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave stable new tab background",
+      "description": "Applies the new tab background crop once and then keeps it fixed.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave search engine icons",
+      "description": "Shows site icons for search engines without one, such as Naver and Daum.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave disable telemetry",
+      "description": "Disables usage analytics, crash reports, Brave's P3A telemetry, the daily usage ping and install-referrer attribution.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave auto-hide toolbar with accessibility services",
+      "description": "Lets the address bar auto-hide while an accessibility service is on.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave NTP four-column tiles",
+      "description": "Experimental version-unpinned patch (issue #24): keeps the new-tab pinned and most-visited tiles in a four-column grid that extends downwards, the same layout Brave uses with no background image, and keeps that layout when a background image is enabled. Neutralizes the \"brave.new_tab_page.show_background_image\" gate in the NTP builder that otherwise forces the tiles into a single horizontally scrolling row. Default off.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_beta",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_beta",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_nightly",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_nightly",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave Startup Performance Optimization",
+      "description": "Optimizes startup time and eliminates background CPU/disk overhead by disabling unused OEM carrier partner customizations. Marks PartnerBrowserCustomizations initialized without SharedPreferences/ContentResolver/ThreadPool/timeout work, drains init callbacks immediately, and forces partner homepage and incognito lockdown gates closed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_beta",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_beta",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_nightly",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.brave.browser_nightly",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable analytics",
+      "description": "Disables analytics and tracking from multiple SDKs, including AppMetrica, MyTracker, Firebase, Sentry, Google Analytics, Amplitude, Mixpanel, Adjust, AppsFlyer, Facebook, MoEngage, and comScore, through manifest opt-outs and exact runtime entry points when present. Custom or server-side telemetry is not covered.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Hide promotional prompts",
+      "description": "Hides the recurring default browser, rating and promo prompts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Force copy and paste",
+      "description": "Lets you select, copy and paste text on pages that block it.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Force picture-in-picture",
+      "description": "Allows picture-in-picture on videos that disable it.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Force max refresh rate",
+      "description": "Runs Brave at your screen's highest refresh rate.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Strip tracking parameters",
+      "description": "Removes tracking parameters from links you copy or share.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keep toolbar visible",
+      "description": "Stops the toolbars from hiding while you scroll.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Strip menu and settings bloat",
+      "description": "Hides Wallet, Leo, News and VPN from the menu and settings, and Rewards from the menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Userscripts",
+      "description": "Adds a userscript manager to the Brave menu that runs scripts on the pages you visit.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stop Background Wakeups",
+      "description": "Stops web background sync wakeups: disables the scheduler gate, cancels pending one-shot/periodic sync jobs and refuses new ones. Brave Sync itself is not affected.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean New Tab",
+      "description": "Removes sponsored wallpapers, the news feed, and promo cards.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "hideTopSites",
+          "title": "hideTopSites",
+          "description": "Removes most-visited tiles for a blank start page.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Custom Brave theme (kveld9)",
+      "description": "Applies custom colors to Brave's dark theme; defaults to pure black.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "backgroundColor",
+          "title": "backgroundColor",
+          "description": "Opaque hexadecimal color for primary backgrounds and base window chrome. Defaults to pure OLED black (#000000).",
+          "required": true,
+          "type": "String",
+          "default": "#000000",
+          "values": null
+        },
+        {
+          "key": "surfaceUsesBackground",
+          "title": "surfaceUsesBackground",
+          "description": "When enabled, cards, sheets, and dialogs share the primary background color. When disabled, elevated surfaces use the dedicated surface color below.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "surfaceColor",
+          "title": "surfaceColor",
+          "description": "Opaque hexadecimal color for elevated surfaces such as cards, sheets, and dialogs. Defaults to OLED black (#000000); use #1e2029 for visible depth between tiers.",
+          "required": false,
+          "type": "String",
+          "default": "#000000",
+          "values": null
+        },
+        {
+          "key": "textColor",
+          "title": "textColor",
+          "description": "Opaque hexadecimal color applied to primary text labels. Defaults to Brave light slate ink (#f0f2ff).",
+          "required": true,
+          "type": "String",
+          "default": "#f0f2ff",
+          "values": null
+        },
+        {
+          "key": "accentColor",
+          "title": "accentColor",
+          "description": "Opaque hexadecimal color for interactive highlights, active switches, and links. Defaults to Brave purple-blue accent (#737ade).",
+          "required": true,
+          "type": "String",
+          "default": "#737ade",
+          "values": null
+        },
+        {
+          "key": "disableDynamicColors",
+          "title": "disableDynamicColors",
+          "description": "Prevents Android 12+ wallpaper palette extraction from replacing dark surfaces. When disabled, dynamic system colors take precedence.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "windowBackgroundColor",
+          "title": "windowBackgroundColor",
+          "description": "Opaque hexadecimal color for root window backgrounds in two-tier surface mode. Defaults to pure black (#000000).",
+          "required": false,
+          "type": "String",
+          "default": "#000000",
+          "values": null
+        },
+        {
+          "key": "cardColor",
+          "title": "cardColor",
+          "description": "Opaque hexadecimal color for preference item cards in Settings. Defaults to OLED black (#000000); use #1e2029 for visible depth between tiers.",
+          "required": false,
+          "type": "String",
+          "default": "#000000",
+          "values": null
+        },
+        {
+          "key": "enablePreferenceCards",
+          "title": "enablePreferenceCards",
+          "description": "Wraps settings and preference rows in rounded card shapes when two-tier surfaces are enabled.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "modulateTextLuminance",
+          "title": "modulateTextLuminance",
+          "description": "When enabled, scales text brightness across primary, secondary, and disabled tiers using luminance ratios. When disabled, applies the text ink color uniformly.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "patchMaterialYouRoles",
+          "title": "patchMaterialYouRoles",
+          "description": "Rewrites Android system neutral and surface container color roles in values-v31+ directories to theme colors.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "patchLStarSelectors",
+          "title": "patchLStarSelectors",
+          "description": "Rewrites tonal luminance selectors in color resources to match custom background and container surfaces.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "patchVectorDrawables",
+          "title": "patchVectorDrawables",
+          "description": "Rewrites hardcoded background and container fill colors inside vector drawables to match theme colors.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Remove Unused AI & VPN",
+      "description": "Zeroes unused AR and XR native libraries in place to shrink the app.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "removeVpnLibrary",
+          "title": "removeVpnLibrary",
+          "description": "Also zeroes the WireGuard library. Brave VPN stops working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Stop Promo Notifications",
+      "description": "Stops tips, reward promos and marketing notifications, including the background alarms that would wake Brave for them.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave Origin",
+      "description": "Unlocks Brave Origin feature switches across Rewards, News, Wallet, and VPN.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave Privacy Permissions",
+      "description": "Removes the advertising, tracking and unused hardware permissions Brave does not need.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "stripAdvertisingAttribution",
+          "title": "stripAdvertisingAttribution",
+          "description": "Removes ACCESS_ADSERVICES_ATTRIBUTION (Android Privacy Sandbox attribution reporting).",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripPromotedNotifications",
+          "title": "stripPromotedNotifications",
+          "description": "Removes POST_PROMOTED_NOTIFICATIONS (Android 16 promoted ongoing notifications). Standard download and web push notifications remain active.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripXrHardware",
+          "title": "stripXrHardware",
+          "description": "Removes HAND_TRACKING and SCENE_UNDERSTANDING_FINE permissions used only by unused XR/AR components.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripPartnerExtras",
+          "title": "stripPartnerExtras",
+          "description": "Removes com.chrome.permission.DEVICE_EXTRAS (unused Chrome OEM customization permission).",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripAiCoreBinding",
+          "title": "stripAiCoreBinding",
+          "description": "WARNING: Breaks on-device AI features that bind to Google AICore.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripLocation",
+          "title": "stripLocation",
+          "description": "WARNING: Breaks website geolocation requests (maps, local search, and location-aware sites).",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripBluetooth",
+          "title": "stripBluetooth",
+          "description": "WARNING: Breaks Web Bluetooth API, BLE FIDO2/passkey security keys, and Bluetooth headset audio routing in WebRTC calls.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripCamera",
+          "title": "stripCamera",
+          "description": "WARNING: Breaks QR code scanning, WebRTC video calls, and website camera access.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripMicrophone",
+          "title": "stripMicrophone",
+          "description": "WARNING: Breaks voice search, WebRTC voice/video calls, and website microphone access.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripBiometric",
+          "title": "stripBiometric",
+          "description": "WARNING: Breaks biometric Incognito tab lock, saved password unlock, and biometric WebAuthn/passkey prompts.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripPackageVisibility",
+          "title": "stripPackageVisibility",
+          "description": "WARNING: Breaks opening links in external apps, discovering third-party password managers, and external intent routing.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripStorage",
+          "title": "stripStorage",
+          "description": "WARNING: Breaks saving downloads and uploading local files on Android 12 and lower.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripInstallPackages",
+          "title": "stripInstallPackages",
+          "description": "WARNING: Prevents Brave from launching the Android package installer directly when opening a downloaded APK.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripPeripheralInput",
+          "title": "stripPeripheralInput",
+          "description": "WARNING: Breaks WebHID peripheral access (external hardware controllers or security keys) and fullscreen Keyboard Lock API.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Block Popups & Ratings",
+      "description": "Blocks rating popups, review requests and promo dialogs.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Close Tab In Group Order",
+      "description": "Selects the previous tab in the tab group when closing a tab.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stop Text Sharing with System",
+      "description": "Stops sending page text to the Android capture service.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Motion Sensors",
+      "description": "Stops sites from reading motion sensors to identify you.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip Welcome Screens",
+      "description": "Skips welcome, search choice and onboarding on fresh installs.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Unused Screen Sizes",
+      "description": "Deletes image folders for unused screen densities and device types.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "dpis",
+          "title": "dpis",
+          "description": "Screen densities to preserve (e.g. 'xxhdpi', 'xhdpi'). Base resources are always kept.",
+          "required": false,
+          "type": "String",
+          "default": "xxhdpi",
+          "values": null
+        },
+        {
+          "key": "stripSmartwatch",
+          "title": "stripSmartwatch",
+          "description": "Removes resources qualified for Wear OS smartwatches.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripTelevision",
+          "title": "stripTelevision",
+          "description": "Removes resources qualified for Android TV.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripOtherFormFactors",
+          "title": "stripOtherFormFactors",
+          "description": "Removes resources for car head units, docks, appliances, or VR headsets.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Disable Browser File Associations",
+      "description": "Stops the app from appearing in the browser chooser for web links.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "stripWebSchemes",
+          "title": "stripWebSchemes",
+          "description": "Remove http/https data entries from VIEW + BROWSABLE intent filters.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "removeEmptiedFilters",
+          "title": "removeEmptiedFilters",
+          "description": "Drop intent filters left with no data entries whose only action is VIEW. Disable to keep the (now dataless) filter skeleton.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Disable Play Store updates",
+      "description": "Stops Play Store updates by setting the installed version code above any release.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Disable Play Billing",
+      "description": "Makes Play Billing unavailable so apps fall back cleanly when Google Play is unavailable.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Force Screen Timeout",
+      "description": "Makes apps respect your screen-off timer.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Allow Screenshots (Universal)",
+      "description": "Lets you screenshot and record screens the app protects.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Spoof signature (kveld9)",
+      "description": "Reports the original signing certificate to in-app signature checks.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Block Trackers (Universal)",
+      "description": "Removes advertising IDs, disables tracking components, and adds opt-out flags.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "revokePermissions",
+          "title": "revokePermissions",
+          "description": "Removes advertising ID and Privacy Sandbox permissions.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableProviders",
+          "title": "disableProviders",
+          "description": "Disables analytics and measurement content providers.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableServices",
+          "title": "disableServices",
+          "description": "Disables background analytics and measurement services.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableReceivers",
+          "title": "disableReceivers",
+          "description": "Disables install referrer and measurement receivers.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableAdNetworkComponents",
+          "title": "disableAdNetworkComponents",
+          "description": "Disables ad network activities, services and providers.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "injectOptOutFlags",
+          "title": "injectOptOutFlags",
+          "description": "Injects opt-out flags for analytics and crash reporting SDKs.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableFirebaseInit",
+          "title": "disableFirebaseInit",
+          "description": "Disables Firebase initialization provider.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "disablePushServices",
+          "title": "disablePushServices",
+          "description": "Disables push delivery services and receivers (breaks push notifications).",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "disableGoogleAnalytics",
+          "title": "disableGoogleAnalytics",
+          "description": "Disables legacy Google Analytics services and receivers.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableMetaAnalytics",
+          "title": "disableMetaAnalytics",
+          "description": "Disables Meta analytics and upload services.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableCrashDetectors",
+          "title": "disableCrashDetectors",
+          "description": "Disables crash detection and dump upload services.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableDeviceIdProviders",
+          "title": "disableDeviceIdProviders",
+          "description": "Disables device ID and cross-app identity providers.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "disableMlKit",
+          "title": "disableMlKit",
+          "description": "Disables ML Kit vision and scanner components.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "disableRemoteConfig",
+          "title": "disableRemoteConfig",
+          "description": "Disables remote config and dynamic feature flag registrars.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "disableCrashlyticsRegistrars",
+          "title": "disableCrashlyticsRegistrars",
+          "description": "Disables Firebase Crashlytics startup registrars.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "disableAdStartupInitializers",
+          "title": "disableAdStartupInitializers",
+          "description": "Removes ad SDK entries from androidx startup initializers.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Trust User Certificates (Universal)",
+      "description": "Makes the app trust certificate authorities you install, so a proxy can read its traffic. Anyone who can add a certificate to your phone can too. Use it only on a test phone.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Wake Locks Off (Universal)",
+      "description": "Stops apps from holding CPU wake locks.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Remove Extra Locale PAKs",
+      "description": "Replaces non-English Chromium locale packs with the English pack (English UI kept). Saves ~15 MB.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Preserve last active tab",
+      "description": "Disables the identified new-tab opening-screen override after inactivity. Does not prevent tab unloading under memory pressure.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Provide Original app certificate",
+      "description": "Automatically reads the signing certificate from the APK you are patching \u2014 no original app installed or file provided needed. Only fill the options below if you are patching an APK that was already re-signed (e.g. a previously patched build): in that case point to the original APK file, or enter the certificate manually.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "originalApkPath",
+          "title": "originalApkPath",
+          "description": "Full path to the original APK or .apks bundle. Example: /sdcard/Download/Waze.apks",
+          "required": false,
+          "type": "File",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "manualCertSha1",
+          "title": "manualCertSha1",
+          "description": "40-char hex. Found on APKMirror under app signature info.",
+          "required": false,
+          "type": "String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "manualCertSha256",
+          "title": "manualCertSha256",
+          "description": "64-char hex. Optional companion to SHA-1.",
+          "required": false,
+          "type": "String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "manualCertBase64",
+          "title": "manualCertBase64",
+          "description": "Needed only for Signature spoof patch. Get it with: apksigner verify --print-certs original.apk",
+          "required": false,
+          "type": "String",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Spoof Widevine / DRM level",
+      "description": "Reports Widevine L1 (hardware DRM) to apps that check DRM level locally.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "securityLevel",
+          "title": "securityLevel",
+          "description": "L1 = hardware DRM (highest quality). L3 = software only. Default L1.",
+          "required": true,
+          "type": "String",
+          "default": "L1",
+          "values": null
+        },
+        {
+          "key": "hdcpLevel",
+          "title": "hdcpLevel",
+          "description": "HDCP_V2_2 is required for 4K content on most streaming apps.",
+          "required": false,
+          "type": "String",
+          "default": "HDCP_V2_2",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Fix Firebase after re-signing",
+      "description": "Fixes Firebase services (push notifications, Remote Config, Firebase Auth) that break after Morphe re-signs the app with a different certificate.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block cleartext (HTTP) traffic",
+      "description": "Sets android:usesCleartextTraffic=\"false\" so the app cannot send plaintext",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Block user-added certificate authorities",
+      "description": "Removes user-added certificate authorities from the app's network security",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Disable app backup (allowBackup=false)",
+      "description": "Sets android:allowBackup=\"false\" so the app's private data is excluded from",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Remove dangerous permissions",
+      "description": "Removes selected permission declarations from an app's manifest. The patch",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "permPackageVisibility",
+          "title": "permPackageVisibility",
+          "description": "Remove QUERY_ALL_PACKAGES (app can no longer enumerate every installed app).",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permPhone",
+          "title": "permPhone",
+          "description": "Remove phone state, phone numbers and calling permissions. Calls or sign-in may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permAccounts",
+          "title": "permAccounts",
+          "description": "Remove GET_ACCOUNTS. Account discovery or sign-in may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permLocation",
+          "title": "permLocation",
+          "description": "Remove fine, coarse and background location. Maps or location features may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permContacts",
+          "title": "permContacts",
+          "description": "Remove read/write contacts. Contact sync and sharing may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permMicrophone",
+          "title": "permMicrophone",
+          "description": "Remove RECORD_AUDIO. Voice messages, calls and recording may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permCamera",
+          "title": "permCamera",
+          "description": "Remove CAMERA. Disable this if the app needs to take photos or scan QR codes.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permStorage",
+          "title": "permStorage",
+          "description": "Remove storage and media permissions. File access and media features may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permSms",
+          "title": "permSms",
+          "description": "Remove SMS permissions. Messaging or automatic verification may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permCalendar",
+          "title": "permCalendar",
+          "description": "Remove read/write calendar permissions. Calendar integration may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permSensors",
+          "title": "permSensors",
+          "description": "Remove BODY_SENSORS and ACTIVITY_RECOGNITION. Fitness features may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permNearbyDevices",
+          "title": "permNearbyDevices",
+          "description": "Remove Bluetooth and nearby Wi-Fi permissions. Device pairing may stop working.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permScreenCaptureDetection",
+          "title": "permScreenCaptureDetection",
+          "description": "Remove DETECT_SCREEN_CAPTURE (Android 14+ screenshot detection).",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permAdId",
+          "title": "permAdId",
+          "description": "Remove com.google.android.gms.permission.AD_ID.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permAdServices",
+          "title": "permAdServices",
+          "description": "Remove every android.permission.ACCESS_ADSERVICES_* entry.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permNotifications",
+          "title": "permNotifications",
+          "description": "Remove POST_NOTIFICATIONS. Disable this if you still want app notifications.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "permissionsToKeep",
+          "title": "permissionsToKeep",
+          "description": "Always keep these permissions, even if a category, extra list or AdServices would remove them. Use commas, semicolons or new lines; e.g. CAMERA, POST_NOTIFICATIONS.",
+          "required": false,
+          "type": "String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "extraPermissionsToRemove",
+          "title": "extraPermissionsToRemove",
+          "description": "Add permissions to remove. Use commas, semicolons or new lines; e.g. CAMERA or com.example.permission.CUSTOM. The keep list takes priority.",
+          "required": false,
+          "type": "String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "permissionsToRemove",
+          "title": "permissionsToRemove",
+          "description": "Legacy override: when non-empty, replaces the category selections with this list. AdServices is still controlled by its switch; extra and keep lists still apply. Leave blank to use categories.",
+          "required": false,
+          "type": "String",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Block in-app update & review prompts",
+      "description": "Stops the app from offering Play Core in-app updates and review prompts.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "blockUpdatePrompts",
+          "title": "blockUpdatePrompts",
+          "description": "Report no available update and remove Play Core update flows.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "blockReviewPrompts",
+          "title": "blockReviewPrompts",
+          "description": "Remove Play Core review flows when their return value is unused.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Strip logging (android.util.Log)",
+      "description": "Removes all android.util.Log calls from the app, so logcat cannot leak",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Block advertising & device IDs",
+      "description": "Makes the Google advertising ID empty, marks ad tracking as limited, and",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "blockAdvertisingId",
+          "title": "blockAdvertisingId",
+          "description": "Return an empty advertising ID and report limited ad tracking.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "blockAndroidId",
+          "title": "blockAndroidId",
+          "description": "Return an empty string for Settings.Secure android_id reads.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Hide developer options & USB debugging",
+      "description": "Makes the app think Developer Options, USB (ADB) debugging and wireless",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "WebView hardening",
+      "description": "Hardens every WebView in the app with selectable protections: block mixed",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "blockMixedContent",
+          "title": "blockMixedContent",
+          "description": "Force WebSettings.setMixedContentMode to NEVER_ALLOW so HTTPS pages cannot load HTTP subresources.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableFileAccess",
+          "title": "disableFileAccess",
+          "description": "Turn off file://, content:// and universal file-URL access in WebViews.",
+          "required": false,
+          "type": "File",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "removeJsInterfaces",
+          "title": "removeJsInterfaces",
+          "description": "Remove addJavascriptInterface bridges so web content cannot call injected Java objects.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "blockAutoplay",
+          "title": "blockAutoplay",
+          "description": "Require a user gesture before WebView media starts playing.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableGeolocation",
+          "title": "disableGeolocation",
+          "description": "Turn off WebSettings geolocation so web content cannot request location.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "blockThirdPartyCookies",
+          "title": "blockThirdPartyCookies",
+          "description": "Stop WebViews from accepting third-party cookies.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "blockJsPopups",
+          "title": "blockJsPopups",
+          "description": "Stop web content from opening windows without a user gesture.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Disable Firebase telemetry",
+      "description": "Disables Firebase telemetry collection flags and DataTransport sender entry points.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof emulator status",
+      "description": "Spoofs Build and system-property emulator signals and proven QEMU file probes. Leaves process and package-query contracts intact.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof install source",
+      "description": "Spoofs package installer checks to report Google Play as the install source.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof USB debugging status",
+      "description": "Spoofs USB debugging and related developer settings through common Android APIs.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof default proxy and DNS servers",
+      "description": "Makes ConnectivityManager.getDefaultProxy() return null and LinkProperties.getDnsServers() return an empty list, closing two detection checks not covered by Spoof VPN status (the system-default proxy, and loopback/private DNS server comparison).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof VPN status",
+      "description": "Masks TRANSPORT_VPN and NOT_VPN through typed runtime guards, plus proven legacy/type and tunnel-name comparisons. Preserves other transports, DNS, routes, interface enumeration and callbacks. Native, reflective and server-side detection is not covered.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Tracking Servers (native)",
+      "description": "Redirects Brave telemetry/ads/variations hosts inside libchrome.so to 0.0.0.0 (kveld9 host list, string-scan revival for 1.102.72). Test in clone first.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stop unused feature wakeups",
+      "description": "Disables background components of features the defaults already turn off: Brave VPN service/receivers, Playlist services, Leo Actor service, home-screen widgets (widgets will disappear) and the package-change receiver that wakes Brave whenever any app is removed. Test in a clone first.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "WebRTC IP Leak Protection",
+      "description": "WebRTC reveals only the public interface IP, hiding local/LAN addresses from websites (default_public_interface_only). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Speed: No Preload/Prediction",
+      "description": "Network prediction/preload off (net.network_prediction_options=never): less background traffic, less tracking surface, slightly slower first load on some sites. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "No Translate/Autofill Cloud",
+      "description": "Page translate and autofill profile/credit-card features off, so page content and form data are not offered to cloud services. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Background Video Playback",
+      "description": "Videos keep playing in background / picture-in-picture friendly (brave.background_video_playback). Pair with Force picture-in-picture patch for PiP on all sites. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Social Embeds Blocked",
+      "description": "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. \u2014 brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Third-Party Cookies (cookie pref)",
+      "description": "OPT-IN, default OFF since 1.0.8: profile.cookie_controls_mode=1 (block third-party cookies) via Chromium pref. Brave Shields already blocks cross-site cookies by default, so this is enforcement only. Most suspicious persisted value in the every-launch ANR (fixed by data clear); enable alone in clone to bisect. Disabling later does NOT revert the written value.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hard Privacy Defaults",
+      "description": "Reduce language fingerprint, de-AMP, debounce, no search suggestions, Google login prompts off, Do Not Track on, error-page/scout reporting off. Several already Brave defaults; patch enforces them. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "HTTPS-First Always",
+      "description": "Always upgrade connections to HTTPS first, regular and Incognito (https_only_mode_enabled + https_first_mode_incognito_enabled, both registered profile prefs; https_first_mode was unregistered and crashed). Sites without HTTPS show a warning page. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clone Package & Branding",
+      "description": "Clone Brave for side-by-side test installs: modifies package name, authorities, and permissions. Default OFF \u2014 enable only for a clone build; the clone has separate data from main Brave. Package name and app label are options below.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "packageName",
+          "description": "New package identifier for side-by-side cloned installation.",
+          "required": false,
+          "type": "String",
+          "default": "com.brave.browser.clone",
+          "values": null
+        },
+        {
+          "key": "appLabel",
+          "title": "appLabel",
+          "description": "Custom application name shown on home screen and launcher.",
+          "required": false,
+          "type": "String",
+          "default": "Brave Mod",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Video Autoplay Off",
+      "description": "Block video/media autoplay (media.block_autoplay=true, verified present in 1.102.72 libchrome). Videos should start only when you tap play; per-site autoplay exceptions in Brave site settings can still override this. Disabling later does NOT revert the written value; toggle in Brave site settings if needed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Web3/IPFS Off",
+      "description": "IPFS disabled and ENS/SNS/Unstoppable/IPFS domain resolving set to disabled (brave.ipfs.enabled=false, brave.ens/sns/unstoppable_domains/ipfs.resolve_method=1 (1=Disabled; 0 is Ask - fixed in 1.0.1); all verified in 1.102.72 libchrome). .eth/.crypto/IPFS links will not resolve. Disabling later does NOT revert written values.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "SafeSearch Always Off (Secure DNS)",
+      "description": "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=Cloudflare/Google/Quad9 DoH, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Anti-Adblock Wall Off",
+      "description": "Removes anti-adblock walls/popups (\"Access Blocked - disable your ad blocker\") that Brave content filters miss: on page load it deletes the overlay, unlocks scrolling, spoofs common adblock-detection globals, and keeps watching for re-added walls. Ads stay blocked. HONEST LIMITS: if a site withholds the article server-side until ads load, or replaces the whole page body, there is no content underneath to reveal - then only disabling Shields for that site or Reader mode helps. Clone-test first.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fullscreen mode",
+      "description": "Adds a menu switch that hides the toolbars and system bars while you browse.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bookmark speed dial",
+      "description": "Shows your mobile bookmarks as a grid of tiles on the new tab page (Heval GPL-3.0, Tab-interface fix for 1.102.72). Default OFF, clone-test first: forces the Most Visited item to stay (tiles row still hides if Show top sites is off); long-press can delete/edit bookmarks.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Parallel Downloading 6 Connections",
+      "description": "Brave native parallel downloading raised from Chromium default 3 requests / ~1.3 MB min slice to 6 requests / 256 KB min slice (enable-features ParallelDownloading:request_count/6/min_slice_size/262144, merged with any existing enable-features, never overwritten). 6 is the hard ceiling: Chromium allows 6 sockets per host, so more would only queue - for 16-64 threads use ADM via the Download-with popup. Helps only HTTP/1.1 servers that support Range + Content-Length and throttle per connection (up to ~2x vs 3); no gain on HTTP/2/QUIC downloads or when your link is already saturated. Keep Settings > Downloads > Parallel downloading ON. Verify in logcat: Exp2ParallelDl. Clone-test first; untick and re-patch to revert.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Site Access (ECH + Resilient Secure DNS)",
+      "description": "Makes blocked/flaky sites open as reliably as a patch can. (1) Enables Encrypted Client Hello (ECH) + HTTPS DNS records (EncryptedClientHello, EncryptedClientHelloQuic, UseDnsHttpsSvcb, UseDnsHttpsSvcbAlpn via merged enable-features) so the site name in the TLS handshake is encrypted where the site supports ECH (mostly Cloudflare-fronted sites) - this is what ISP SNI filtering resets on. (2) Upgrades Secure DNS from 3 DoH resolvers (Cloudflare/Google/Quad9, themselves intermittently blocked on Pakistani mobile networks) to 8 unfiltered resolvers (adds AdGuard default not Family, NextDNS, ControlD unfiltered, LibreDNS, dns.sb) so one blocked resolver no longer makes sites fail until retry. Only upgrades the old template string; your own provider or Secure DNS off is respected. HONEST LIMIT: sites without ECH (e.g. Pornhub/XNXX publish no ECH) whose name the ISP resets will still not open reliably - no patch can hide a plaintext name the server cannot encrypt; those need a VPN/WARP/Psiphon/Tor tunnel. Verify in logcat: Exp2SiteAccess. Clone-test first; untick and re-patch to revert (written DNS templates stay until changed in Settings > Privacy > Secure DNS).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Battery Status API",
+      "description": "Drops BATTERY_CHANGED broadcasts in Chromium's BatteryStatusManager receiver so sites cannot fingerprint battery level/charging state via navigator.getBattery().",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Battery Status API & OS Listener",
+      "description": "Neutralizes the Battery Status API (navigator.getBattery): OS battery broadcasts are answered with the spec default status (charging, level 1.0) instead of real values, so getBattery() resolves without fingerprinting data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Share URL",
+      "description": "Strips tracking parameters (utm_*, fbclid, gclid, igshid, si, msclkid) when sharing or copying links.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locale PAK Slimmer",
+      "description": "Replaces unselected language PAKs in assets/locales/ with the English (en-US) PAK, so non-English native UI strings fall back to English.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "locales",
+          "title": "locales",
+          "description": "Comma-separated locale codes to keep (e.g. 'es, es-419, en-US, pt-BR, fr, de'). English (en-US) is always kept as a safe fallback.",
+          "required": false,
+          "type": "String",
+          "default": "en-US",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Sensor Privacy Guard",
+      "description": "Neutralizes motion, ambient, and orientation sensor providers to prevent hardware fingerprinting and tracking via Generic Sensor APIs.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip First Run",
+      "description": "Skips the welcome screen, search engine selection, and onboarding First Run Experience (FRE) on clean installs.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        },
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Background Sync & JobScheduler Purge",
+      "description": "WARNING: do NOT enable on Vivaldi/a browser without clone-testing - disabling WorkManager/DataTransport/boot receivers can break downloads, sync and notifications. Universal patch: strips RECEIVE_BOOT_COMPLETED and disables boot, package-replacement, and periodic background sync receivers and services in AndroidManifest.xml to eliminate background wakeups and conserve battery.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "stripBootPermission",
+          "title": "stripBootPermission",
+          "description": "Remove android.permission.RECEIVE_BOOT_COMPLETED from AndroidManifest.xml.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableBootReceivers",
+          "title": "disableBootReceivers",
+          "description": "Set android:enabled='false' on broadcast receivers listening for BOOT_COMPLETED, LOCKED_BOOT_COMPLETED, or MY_PACKAGE_REPLACED.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableWorkManager",
+          "title": "disableWorkManager",
+          "description": "Disable AndroidX WorkManager, Google DataTransport, and ProfileInstaller background services and receivers.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripWakeLock",
+          "title": "stripWakeLock",
+          "description": "Remove android.permission.WAKE_LOCK. Default is false to prevent interrupting background audio playback or active downloads.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Universal Offline Mode",
+      "description": "WARNING: do NOT enable on Vivaldi/a browser - revoking INTERNET breaks all browsing. Universal patch for non-browser apps: forces offline execution across any application by revoking INTERNET and network permissions from AndroidManifest.xml and blocking cleartext HTTP traffic at the OS level.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "stripNetworkState",
+          "title": "stripNetworkState",
+          "description": "Also remove ACCESS_NETWORK_STATE and ACCESS_WIFI_STATE permissions. Default is false to prevent SecurityException crashes in apps that query network status without error handling.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripWifiControls",
+          "title": "stripWifiControls",
+          "description": "Remove CHANGE_NETWORK_STATE, CHANGE_WIFI_STATE, CHANGE_WIFI_MULTICAST_STATE, and NEARBY_WIFI_DEVICES permissions.",
+          "required": false,
+          "type": "File",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "stripPush",
+          "title": "stripPush",
+          "description": "Remove Google Cloud Messaging and Firebase Cloud Messaging push receiver permissions (com.google.android.c2dm.permission.RECEIVE).",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripGoogleServices",
+          "title": "stripGoogleServices",
+          "description": "Remove Google Services Framework and account sync permissions (com.google.android.providers.gsf.permission.READ_GSERVICES, android.permission.GET_ACCOUNTS).",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "blockCleartext",
+          "title": "blockCleartext",
+          "description": "Enforce android:usesCleartextTraffic='false' on the application tag in AndroidManifest.xml.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Universal Telemetry Neutralizer",
+      "description": "Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "revokePermissions",
+          "title": "revokePermissions",
+          "description": "Remove AD_ID, Privacy Sandbox attribution/topics/audiences, and Play Install Referrer permissions from AndroidManifest.xml.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableProviders",
+          "title": "disableProviders",
+          "description": "Disable analytics ContentProviders (Google Measurement, Sentry, Facebook, Flurry, Branch, AppsFlyer).",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableServices",
+          "title": "disableServices",
+          "description": "Disable Google Measurement, Google DataTransport, and AppsFlyer background job services.",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableReceivers",
+          "title": "disableReceivers",
+          "description": "Disable install referrer and analytics measurement broadcast receivers (Adjust, AppsFlyer, Google Measurement).",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "injectOptOutFlags",
+          "title": "injectOptOutFlags",
+          "description": "Inject meta-data opt-out entries into application tag (Firebase Analytics, Crashlytics, Performance, AppsFlyer, Sentry).",
+          "required": false,
+          "type": "String",
+          "default": "true",
+          "values": null
+        },
+        {
+          "key": "disableFirebaseInit",
+          "title": "disableFirebaseInit",
+          "description": "Disable com.google.firebase.provider.FirebaseInitProvider. Default is false to prevent issues in apps that depend on Firebase Auth or push notifications.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Disable Background Sync & Periodic Sync",
+      "description": "Prevents Web Background Sync and Periodic Sync APIs from scheduling wakeups and background tasks in Android JobScheduler.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Vivaldi Sync (Java UI)",
+      "description": "Makes Vivaldi Sync login/registration unreachable: sync activities finish immediately and the Settings sync row is hidden. Native host replacement is a separate experimental default-OFF patch (old whole-URL method crashed startup; 1.0.7 Brave-method rewrite clone-test pending). Does not stop native sync for an already-logged-in profile.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi Hosts Blocker Layer (experimental native hosts)",
+      "description": "EXPERIMENTAL, default OFF, clone test pending: Brave-method host-only replacement in libchrome.so (scheme/path preserved, host -> 0.0.0.0 + '/' padding) for update/crash/crashpad/downloads/location/vivaldi.com. Previous whole-URL method crashed startup; this method is not known-to-crash and not proven safe. downloads host block also stops adblock/DDG list updates. Enable only in a clone, one experimental patch at a time.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Vivaldi Sync (experimental native hosts)",
+      "description": "EXPERIMENTAL, default OFF, clone test pending: Brave-method host-only replacement in libchrome.so (scheme/path/port preserved, host -> 0.0.0.0 + '/' padding) for Sync endpoints bifrost/login/stream. Previous whole-URL method crashed startup; this method is not known-to-crash and not proven safe. Java UI Sync block is already default ON; this native layer is extra. Enable only in a clone, one experimental patch at a time.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Vivaldi Telemetry",
+      "description": "Java-level blocks: crash-dump upload, DirectMatch, install referrer, wallpaper polling, UKM, DataTransport schedulers. Native libchrome endpoint redirection is a separate experimental default-OFF patch (old whole-URL method crashed startup; 1.0.7 Brave-method rewrite clone-test pending); by default telemetry endpoints are not redirected.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean Speed Dial Bookmarks",
+      "description": "Removes sponsored commercial affiliate bookmarks, hides the 3-dot customize button on the Start Page.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Close Tabs on Exit",
+      "description": "Prevents tab restoration on startup, ensuring Vivaldi always opens with a clean Start Page session regardless of how the app was terminated.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Vivaldi Prompts & In-App Popups",
+      "description": "Disables in-app donation prompts, search engine switch promos, rate-app popups, background privacy report alarms, default browser promo handlers, and hides the Vivaldia game from the main menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Chromium Tips & Notification Scheduler",
+      "description": "Eliminates periodic background wakeups, native library loading, and in-product promotional tips from Chromium tips scheduler.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Resource Slimmer",
+      "description": "Strips bundled stock wallpapers, sponsored Speed Dial thumbnails, partner favicons, Privacy Sandbox attestations, and hardens declarative preference defaults.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi Startup Performance Optimization",
+      "description": "Bypasses carrier partner customizations and Automotive OEM reflection on cold startup.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: HTTPS-First Always",
+      "description": "Always upgrade connections to HTTPS first, regular and Incognito (https_only_mode_enabled + https_first_mode_incognito_enabled, verified registered in Vivaldi 8.3.4192.96 libchrome). Sites without HTTPS show a warning page. Applied once delayed after profile load; disabling later does NOT revert written values (Vivaldi settings or data clear).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Hard Privacy Defaults",
+      "description": "Search suggestions off, Do Not Track on, alternate error pages and Safe Browsing scout reporting off (Chromium prefs verified in Vivaldi libchrome; Brave-only brave.* prefs excluded, absent here). Applied once delayed; disabling later does NOT revert written values.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: WebRTC IP Leak Protection",
+      "description": "WebRTC IP handling = default_public_interface_only, so sites cannot enumerate local/private IPs via WebRTC. Applied once delayed; disabling later does NOT revert the written value.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Speed: No Preload/Prediction",
+      "description": "Network prediction/preloading off (net.network_prediction_options=2 never), so Vivaldi does not speculatively connect to predicted sites. Applied once delayed; disabling later does NOT revert the written value.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Video Autoplay Off",
+      "description": "Block video/media autoplay (media.block_autoplay=true, verified in Vivaldi libchrome). Videos start only when you tap play; per-site exceptions can still override. Applied once delayed; disabling later does NOT revert the written value.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Block Third-Party Cookies (cookie pref)",
+      "description": "OPT-IN, default OFF: profile.cookie_controls_mode=1 (block third-party cookies). In Brave this persisted value was ANR-suspect; enable alone and clone-bisect first. Disabling later does NOT revert the written value.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: No Translate/Autofill Cloud",
+      "description": "OPT-IN, default OFF: page translate and autofill profile/credit-card features off, so page content and form data are not offered to cloud services. Disabling later does NOT revert written values.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "SafeSearch Always Off + Resilient Secure DNS",
+      "description": "Single DNS owner: sets Secure DNS secure mode with 8 DoH resolvers (Cloudflare/Google/Quad9 (malware-blocking filtered)/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb) so network DNS cannot lock SafeSearch on (forcesafesearch) and one blocked resolver does not break resolution. Write-once logic: your own provider or later Secure DNS change in settings is respected. HONEST LIMIT: if the network blocks DoH endpoints, sites may fail in secure mode - set Settings Secure DNS back to Automatic/Off or use a VPN. Disabling later does NOT revert written values.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Site Access ECH (experimental)",
+      "description": "EXPERIMENTAL, default OFF: enable EncryptedClientHello + UseDnsHttpsSvcb via merged enable-features so SNI is encrypted where sites publish ECH (mostly Cloudflare). Feature strings are weak-evidence in libchrome (same as Brave); efficacy unverified - clone-test and check chrome://version command line. Quic/Alpn variants excluded (absent). Pair with Secure DNS patch.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Parallel Downloading 6 Connections",
+      "description": "Native parallel downloading raised to 6 requests / 256 KB min slice (enable-features ParallelDownloading merged, never overwritten). Helps only HTTP/1.1 Range servers throttling per connection; no gain on HTTP/2/QUIC. For 16-64 threads use ADM/IDM. Clone-test first; untick and re-patch to revert.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Spoof install source",
+      "description": "Installer checks report Google Play (com.android.vending): 6 getInstallerPackageName + 1 getInstallingPackageName call sites verified in Vivaldi 8.3.4192.96. Play-only UI/update prompts may appear.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Spoof default proxy and DNS servers",
+      "description": "OPT-IN, default OFF: system proxy reported as none and DNS server list as empty. In Vivaldi these call sites are functional Chromium net code (ProxyChangeListener, DnsStatus), so this kills system-proxy use and degrades private-DNS status - clone-test alone. Compounds with Secure DNS patch.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Spoof VPN status",
+      "description": "OPT-IN, default OFF: NetworkCapabilities.hasTransport(VPN)=false and hasCapability(NOT_VPN)=true via runtime guard (3+6 call sites verified). Changes Chromium connection-type classification to native - clone-test alone; captive-portal/network-change behaviour may differ.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Spoof USB debugging status",
+      "description": "OPT-IN, default OFF: adb_enabled/debug_app settings read as off in the single verified call site (chrome-command-line gate). Low value; breaks /data/local/tmp/chrome-command-line dev gate.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Privacy Permissions (remainder)",
+      "description": "Strips POST_PROMOTED_NOTIFICATIONS and DEVICE_EXTRAS permissions (verified present; advertising/attribution already stripped by Universal Telemetry Neutralizer - no duplication). Optional categories below default OFF; enabling them can break the named feature.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "stripAicore",
+          "title": "stripAicore",
+          "description": "Remove com.google.android.apps.aicore.service.BIND_SERVICE.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripLocation",
+          "title": "stripLocation",
+          "description": "Remove ACCESS_FINE/COARSE_LOCATION. Breaks site geolocation.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripBluetooth",
+          "title": "stripBluetooth",
+          "description": "Remove Bluetooth permissions. Breaks Web Bluetooth.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripCameraMic",
+          "title": "stripCameraMic",
+          "description": "Remove CAMERA and RECORD_AUDIO. Breaks calls/camera sites.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripBiometric",
+          "title": "stripBiometric",
+          "description": "Remove USE_BIOMETRIC/USE_FINGERPRINT. Breaks biometric unlock.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripQueryAll",
+          "title": "stripQueryAll",
+          "description": "Remove QUERY_ALL_PACKAGES. May break app-link handling.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripStorage",
+          "title": "stripStorage",
+          "description": "Remove READ/WRITE_EXTERNAL_STORAGE.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripInstall",
+          "title": "stripInstall",
+          "description": "Remove REQUEST_INSTALL_PACKAGES. Breaks installing APKs from Vivaldi.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        },
+        {
+          "key": "stripHid",
+          "title": "stripHid",
+          "description": "Remove ACCESS_HID and CAPTURE_KEYBOARD.",
+          "required": false,
+          "type": "String",
+          "default": "false",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Block cleartext traffic (NSC)",
+      "description": "OPT-IN, default OFF: networkSecurityConfig cleartextTrafficPermitted=false (manifest usesCleartextTraffic alone does NOT override NSC). Breaks legacy HTTP sites/local dev servers. Chromium web traffic largely uses its own net stack; this mainly affects Java/GMS traffic - do not oversell.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block user-added CAs (NSC)",
+      "description": "OPT-IN, default OFF: remove user trust-anchors from networkSecurityConfig, keeping system CAs. Breaks your own MITM/filtering CAs if any; gains MITM resistance for Java/GMS traffic (Chromium web cert verification is separate).",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Strip logging (android.util.Log)",
+      "description": "OPT-IN, default OFF: nop all 2,606 android.util.Log emitting invokes (isLoggable/getStackTraceString kept). WARNING: destroys logcat evidence used for crash audits - leave OFF unless you specifically want silent logs.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Wake Locks Off",
+      "description": "OPT-IN, default OFF: nop WakeLock acquire/release (3 acquire sites, all Firebase/GMS - none media/download). Only affects FCM/IID sync wakefulness. Keep WAKE_LOCK permission (stripping it alone risks SecurityException).",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vivaldi: Force Screen Timeout",
+      "description": "OPT-IN, default OFF: View.setKeepScreenOn becomes no-op and FLAG_KEEP_SCREEN_ON (0x80) is masked at the 2 Window.addFlags const sites, so video/screen WakeLock API cannot keep the screen awake. Breaks video keep-awake.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Allow Screenshots",
+      "description": "OPT-IN, default OFF: mask FLAG_SECURE (0x2000) out of Window addFlags/setFlags, allowing screenshots in incognito and password dialogs. Removes that screenshot protection.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vivaldi.browser",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable ads",
+      "description": "Skip 1DM's consent/Appodeal/Smaato/Amazon ad init, banner (including the remote-config banner and browser tab-switch banner) and interstitial display, and the 1DM+ house promo banner/card.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "idm.internet.download.manager",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Increase connection limits",
+      "description": "Raise the download ceilings to 32 simultaneous downloads and 64 parts per download. Move the sliders up in settings after patching; servers may throttle or refuse many connections.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "idm.internet.download.manager",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass PairIP license check",
+      "description": "Skips PairIP / Play license dialog so resigned sideload builds can open.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.release.arylive",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide ads",
+      "description": "Disables interstitials, banners, native ads, Revive ads, home feed ad injectors, sticky HTML ads, player on-pause/vertical slots, IMA video ads and the UMP consent form. Video content keeps playing without an AdsLoader.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.release.arylive",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom branding",
+      "description": "Adds options to change the app icon and app name. Select Original for the real ARY PLUS logo, or Custom for the Morphe-style blue plus.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.release.arylive",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "branding",
+          "title": "branding",
+          "description": "Original keeps the real ARY PLUS icon and name. Custom uses the Morphe-style blue plus icon and the custom app name.",
+          "required": true,
+          "type": "String",
+          "default": "original",
+          "values": null
+        },
+        {
+          "key": "customName",
+          "title": "customName",
+          "description": "App name used only when Branding is set to Custom.",
+          "required": true,
+          "type": "String",
+          "default": "ARY PLUS +",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Fix HLS seek playback",
+      "description": "Remuxes classic MPEG-TS HLS downloads to MP4 so seeking in players has no dark frames, and runs the conversion when the download finishes even if the app is minimized.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove from default browser list",
+      "description": "Stops this app appearing in Android's default-browser / 'open with' list for web links.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable downloader from download menu",
+      "description": "Stops this app offering itself in Android's 'Download file with' list for web downloads.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip splash screen",
+      "description": "Skips the splash screen so the app opens directly to the main screen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fast multi-thread download",
+      "description": "Downloads large files in more parallel parts like ADM/IDM: with Unlock Premium, 12 parts under 50 MiB and 16 parts at 50 MiB+. Only new downloads; existing partials keep their old split. Some servers limit connections, then speed may not increase.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide notification permission popup",
+      "description": "Stops the 'Why do we need permissions?' notification popup. Storage permission popup is kept. Download progress notifications need notification permission allowed in Android settings.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
+      "description": "Marks the app as having the Remove Ads purchase: no ads, no \"Remove Ads\" menu items and no watch-a-video-to-unlock prompts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Ads",
+      "description": "Stops the app from requesting and showing banner ads.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Popup blocker",
+      "description": "Blocks popups and popunder redirects with Allow / Block / Always Block prompts. Adds \"Manage popup rules\" as the last item of the 3-dot menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Use Your Own Host File For Stronger AdBlock",
+      "description": "Replaces res/raw/hosts.txt with a text/host file you select.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "video.downloader.videodownloader",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "hostsFile",
+          "title": "hostsFile",
+          "description": "Text/host file that replaces the built-in res/raw/hosts.txt.",
+          "required": false,
+          "type": "File",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "ADM: Disable ads",
+      "description": "Skip ADM's Appodeal and AppBrain ad setup and display routines, the Disable-ads promo banner, and the Telegram join prompt.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.dv.adm",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "ADM: Increase connection limits",
+      "description": "Raise the download ceilings to 32 simultaneous downloads and 64 connections per download, and set torrent defaults to 500 global and 100 per torrent. Move the sliders up in settings after patching; servers may throttle or refuse many connections.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.dv.adm",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable rating prompts",
+      "description": "Skip ADM's automatic rating prompt. The menu item that opens the same dialog on request is left intact.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.dv.adm",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide upgrade banners",
+      "description": "Hides lapsed-subscription banner, remaining-accounts upgrade text and incognito advert.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide non-essential popovers",
+      "description": "Hides Rate, Connect-more, Play/nightly update and Labels migration popovers. Safety popovers kept.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable remaining feature flags",
+      "description": "Enables undo-send. Polls/delete/disappearing/archive flags are dead columns in 4.70.2.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show Developer Tools",
+      "description": "Opt-in: shows Developer Tools and enables dev mode. Contains destructive tools; bug reports can send logs/plan to Beeper.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Screenshot privacy",
+      "description": "Blocks screenshots/recording and blanks recents preview (FLAG_SECURE), incl. auth WebView and note screens.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable lapsed-account disabling",
+      "description": "Opt-in: composer stays enabled even if server marks account lapsed. Sends are server-visible and may be refused.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Backup / device transfer",
+      "description": "Opt-in: device-to-device transfer only (Android 12+). Cloud backup stays off. Tokens/E2EE keys transfer; restore may break.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "GmsCore support",
+      "description": "Makes Google sign-in and Google services work. Requires MicroG RE. Needed for push notifications through MicroG RE.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "packageName",
+          "description": "Package name of the patched app. Keep the original to install over the existing app. A different name installs next to it, but can break features that are tied to the original package name.",
+          "required": true,
+          "type": "String",
+          "default": "com.beeper.android",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Disable telemetry",
+      "description": "Disables crash reporting and product analytics.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable Premium",
+      "description": "Unlocks Beeper Plus Plus: unlimited accounts and free-tier usage limits. Includes telemetry disabling (analytics carry plan_id).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": null,
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": null,
+          "targets": null
+        }
+      ],
+      "options": []
+    }
+  ]
+}
