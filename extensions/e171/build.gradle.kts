@@ -3,7 +3,7 @@
 // in a compileOnly JAR and must never be included in extensions/e171.mpe.
 
 import org.gradle.api.tasks.compile.JavaCompile
-import org.gradle.jvm.tasks.Jar
+import org.gradle.api.tasks.bundling.Jar
 
 val runtimeSourceDir = rootProject.file("extension-sources/brave-runtime/e171/src")
 val chromiumStubsDir = rootProject.file("extension-sources/brave-runtime/e171/stubs/org/chromium")
