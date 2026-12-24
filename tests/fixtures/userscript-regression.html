@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zee userscript regression fixture</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 20px; }
+    nav { position: relative; z-index: 10000; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    button { padding: 10px 12px; }
+    main { padding: 24px; border: 1px solid #888; border-radius: 10px; }
+    #fixture-wall, #fixture-backdrop, #fixture-modal {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+    }
+    #fixture-wall { background: rgba(0,0,0,.82); color: white; }
+    #fixture-backdrop { background: rgba(0,0,0,.82); }
+    #fixture-modal { background: rgba(0,0,0,.35); }
+    .panel { max-width: 420px; padding: 24px; background: white; color: #111; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <button id="reset">Reset fixture</button>
+    <button id="wall">1. Show adblock wall</button>
+    <button id="orphan">2. Leave black-screen backdrop</button>
+    <button id="modal">3. Show legitimate modal</button>
+    <button id="hidden-modal">4. Hidden content + legitimate modal</button>
+  </nav>
+  <main id="content">
+    <h1>Visible page content</h1>
+    <p>This fixture checks whether the userscript distinguishes an anti-adblock wall from ordinary site UI.</p>
+    <p>When a wall is detected, this content is deliberately hidden to simulate the black-screen failure.</p>
+  </main>
+  <script>
+    const main = document.querySelector('#content');
+    const removeLayers = () => document.querySelectorAll('#fixture-wall,#fixture-backdrop,#fixture-modal').forEach(el => el.remove());
+    const reset = () => {
+      removeLayers();
+      main.style.cssText = '';
+      document.body.className = '';
+    };
+    document.querySelector('#reset').onclick = reset;
+    document.querySelector('#wall').onclick = () => {
+      reset();
+      main.style.opacity = '0';
+      main.style.filter = 'blur(8px)';
+      document.body.classList.add('blurred');
+      const wall = document.createElement('div');
+      wall.id = 'fixture-wall';
+      wall.className = 'adblock-wall';
+      wall.innerHTML = '<div class="panel"><h2>Ad blocker detected</h2><p>Please disable your ad blocker to continue.</p></div>';
+      document.body.appendChild(wall);
+    };
+    document.querySelector('#orphan').onclick = () => {
+      removeLayers();
+      const backdrop = document.createElement('div');
+      backdrop.id = 'fixture-backdrop';
+      document.body.appendChild(backdrop);
+    };
+    document.querySelector('#modal').onclick = () => {
+      reset();
+      const modal = document.createElement('div');
+      modal.id = 'fixture-modal';
+      modal.innerHTML = '<div class="panel"><h2>Site preferences</h2><p>This is a legitimate modal and should stay.</p><button>Close</button></div>';
+      document.body.appendChild(modal);
+    };
+    document.querySelector('#hidden-modal').onclick = () => {
+      reset();
+      main.style.opacity = '0';
+      const modal = document.createElement('div');
+      modal.id = 'fixture-modal';
+      modal.innerHTML = '<div class="panel"><h2>Sign-in required</h2><p>This legitimate dialog should not be removed.</p><button>Continue</button></div>';
+      document.body.appendChild(modal);
+    };
+  </script>
+</body>
+</html>
