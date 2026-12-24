@@ -36,7 +36,7 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 > **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
 
 > [!NOTE]
-> This repository is a **single integrated Morphe source** (`patches-1.1.0.mpp`, 160 patches). Per-app bundles remain in the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as legacy downloads. Add this repo as a source to track releases. A single merged bundle is planned. Patch source code publication is also pending — bundles ship in [`bundles/`](bundles/) and releases for now.
+> This repository is a **single integrated Morphe source** (`patches-1.1.0.mpp`, 160 patches). Per-app bundles remain in the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as legacy downloads. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
 
 ## ✨ Highlights
 
@@ -183,6 +183,15 @@ Bug reports and patch requests are welcome via [Issues](https://github.com/zahid
 ## ⭐ Support
 
 If these patches helped you, **star this repo** ⭐ — it helps other users find it. Sharing the Add-to-Morphe link helps too.
+
+## 🔨 Build from source
+
+```sh
+./gradlew :patches:buildAndroid
+# bundle: patches/build/libs/patches-1.2.0.mpp
+```
+
+Requires JDK 21 and the Android SDK; CI (`.github/workflows/build.yml`) builds the bundle on every push and uploads it as an artifact. Patch source is complete (321 Kotlin files, 160 patches / 105 default ON); some runtime extension `.mpe` files are still prebuilt upstream binaries — see [`PREBUILT.md`](PREBUILT.md) for the honest inventory and [`docs/migration/integration-1.2.0.md`](docs/migration/integration-1.2.0.md) for the verification record. A source-built bundle is only released after test-patching all 7 stock apps (defaults, no `--force`) and device testing.
 
 ## 🙏 Credits
 

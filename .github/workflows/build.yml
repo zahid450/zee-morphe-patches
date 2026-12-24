@@ -1,0 +1,50 @@
+# Build the patch bundle (.mpp) from source on every push/PR/tag and attach
+# it as a workflow artifact. This is the source-build CI; releases are cut
+# separately (release.yml attaches bundles/ to a GitHub release).
+name: Build patches bundle
+
+on:
+  push:
+    branches: [main, dev]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build .mpp
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      # ubuntu-latest ships the Android SDK; the Morphe Gradle plugin needs it
+      # for buildAndroid (extensions are Android modules).
+      - name: Build bundle
+        run: ./gradlew :patches:buildAndroid --no-daemon --console=plain
+
+      - name: Generate patches list (validates PatchListGenerator)
+        run: ./gradlew :patches:generatePatchesList --no-daemon --console=plain
+
+      - name: Show bundle
+        run: ls -lh patches/build/libs/ && unzip -l patches/build/libs/patches-*.mpp | head -n 60
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zee-morphe-patches-mpp
+          path: |
+            patches/build/libs/patches-*.mpp
+            patches-list.json
+          if-no-files-found: error
