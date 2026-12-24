@@ -1,3 +1,13 @@
+# Changelog
+
+## Repository presentation and documentation — 25 Dec 2026
+
+- Reworked the README into a clearer project overview with quick-start instructions, supported-app table, source/build details, testing boundaries and troubleshooting guidance.
+- Replaced the old emoji banner with a lightweight, scalable SVG design.
+- Corrected the distinction between the published integrated 1.1.0 bundle and the Gradle source project configured for 1.2.0.
+- Clarified that CI build success, patch-time verification, device runtime testing and browser regression checks are separate forms of evidence.
+- Added a warning that legacy ARY PLUS and Beeper entries need an access-control / entitlement scope review before they are recommended. This documentation change does not alter or rebuild published bundles.
+
 ## Userscripts fixes — 24 Dec 2026
 
 - Anti-Adblock Wall 1.4.1: reset the per-sweep wall-removal state; inspect orphan full-screen backdrops before removal; only remove a detected backdrop during content restoration after a wall signal.
@@ -6,26 +16,18 @@
 
 ## Userscripts audit — 24 Dec 2026
 
-- Anti-Anti-Adblock 1.1.0, Anti-Adblock Wall 1.4.0, Move2Link+Siendu Cleaner 1.2.0: ChatGPT-refined set audited; genuine fixes integrated (double-onload, insertBefore shim, XHR terminal state, scope separation, ad-only meta-refresh), black-screen backdrop/shadow/content-hidden recovery retained.
+- Anti-Anti-Adblock 1.1.0, Anti-Adblock Wall 1.4.0, Move2Link+Siendu Cleaner 1.2.0: reviewed the scripts for lifecycle, compatibility and scope issues; documented fixes and remaining browser-test requirements.
 
 ## v1.1.0 — integrated bundle
 
-- One compiled `patches-1.1.0.mpp` (160 patches, 105 default ON) merging Brave 2.0.7, Vivaldi 1.1.1, 1DM 1.0.3, ADM 1.0.2, ARY PLUS 1.0.1, Beeper 1.1.1, Video Downloader 1.1.1.
-- Fixed `patches-bundle.json` download_url (was empty — Add to Morphe could not download).
-- 16 duplicate patch names app-prefixed (Vivaldi:/ADM:) so selection/options do not clash.
-- Patch-time verified defaults on all 7 target stocks without force: Brave 59, Vivaldi 23, 1DM 2, ADM 3, ARY 3, Beeper 6, Video 9; 0 failures.
-- Verified on my arm64-v8a android 16 device (per-app bundles).
+- One compiled integrated bundle, patches-1.1.0.mpp: 160 patches / 105 default ON, combining Brave 2.0.7, Vivaldi 1.1.1, 1DM 1.0.3, ADM 1.0.2, ARY PLUS 1.0.1, Beeper 1.1.1 and Video Downloader 1.1.1.
+- Fixed the patches-bundle.json download_url, which had been empty and prevented Add to Morphe from downloading the bundle.
+- Prefixed duplicate patch names with their app labels so patch selection and options do not clash.
+- Patch-time verification: default selections applied to the seven target stock app builds without force; the release record reports zero patch failures.
+- Runtime testing was recorded for per-app builds on an arm64-v8a Android 16 device. This does not establish runtime verification of the integrated bundle itself.
 
-# Changelog
+## v1.0.0 — first public per-app release (24 Dec 2026)
 
-## v1.0.0 (2026-12-24)
-
-First public release of the Zee Morphe Patches collection.
-
-- Zee-Brave 2.0.7 (92 patches, 59 default ON) + external-downloader selection (60)
-- Zee-Vivaldi 1.1.1 (40 patches, 23 default ON), Tier 1 + Tier 2 audit-fixed
-- Zee-IDM 1.0.3, Zee-ADM 1.0.2 (64 parts device-confirmed)
-- Zee-ARY-PLUS 1.0.1, Zee-Beeper 1.1.1, Zee-Video-Downloader 1.1.1
-- Userscripts: anti-anti-adblock, anti-adblock-wall, move2link-siendu-cleaner
-
-Runtime status: all bundles verified on my arm64-v8a android 16 device.
+- Published the initial Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader patch bundles.
+- Included the first versions of the Brave userscripts.
+- 1DM / ADM download splitting and app-specific runtime notes are documented in the corresponding release records.
