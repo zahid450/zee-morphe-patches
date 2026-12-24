@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Move2Link + Siendu Cleaner
 // @namespace    zahid.move2link
-// @version      1.1.0
+// @version      1.2.0
 // @description  Targeted cleaner for move2link.co -> siendu.com download flow: blocks popups/popunders and redirect traps, removes ads, neutralizes anti-adblock detection, unhides black/hidden content, highlights Proceed. Final download navigation is preserved.
 // @match        *://move2link.co/*
 // @match        *://*.move2link.co/*
@@ -21,7 +21,7 @@
 // the final link. It highlights Proceed instead.
 (function(){'use strict';
   if(window.__zeeMove2linkCleaner) return;
-  window.__zeeMove2linkCleaner=1;
+  window.__zeeMove2linkCleaner=1; window.__zeeMove2LinkCleanerV120=true;
   const HOST=location.hostname;
   const FLOW=/(^|\.)(move2link\.co|siendu\.com)$/i;
   const AD_HOST=/(doubleclick|googlesyndication|googleadservices|adservice|adnxs|adsrvr|popads|popcash|propellerads|adsterra|hilltopads|exoclick|juicyads|trafficjunky|clickadu|pushame|notix|richpush|datsun|onclickads|onclkds|my.rtmark|ad-maven|admaven|bidvertiser|yllix|infolinks|taboola|outbrain|mgid|revcontent|zergnet)/i;
@@ -47,10 +47,12 @@
   // Spoof common detection globals before page scripts read them.
   const spoof={canRunAds:true,isAdBlockActive:false,adBlockEnabled:false,
     hasAdBlocker:false,adblockDetected:false,blockAdBlock:false};
+  if(!window.__zeeDetectionLayerV11){ window.__zeeDetectionLayerV11=true;
   for(const k in spoof){
-    try{ Object.defineProperty(window,k,{
-      get:(v=>()=>v)(spoof[k]), set(){}, configurable:true}); }catch(e){}
-  }
+    try{ if(Object.prototype.hasOwnProperty.call(window,k)) continue;
+      Object.defineProperty(window,k,{
+      get:(v=>()=>v)(spoof[k]), set(){}, configurable:true, enumerable:false}); }catch(e){}
+  } }
   // Fake ad-library presence: if hosts/native/filters block the real
   // adsbygoogle.js, detectors checking window.adsbygoogle see it
   // missing -> wall. Provide a harmless stub queue.
@@ -97,7 +99,7 @@
   window.open=function(url){
     try{
       const u=String(url||'');
-      const fresh=Date.now()-lastClick.t<1500;
+      const fresh=Date.now()-lastClick.t<1800;
       if(AD_HOST.test(u)) return fakeWindow();
       if(!fresh||!lastClick.proceed) return fakeWindow();
       // Proceed click: allow flow domains and final destination.
@@ -124,7 +126,9 @@
   function killMetaRefresh(){
     try{
       document.querySelectorAll('meta[http-equiv="refresh" i]')
-        .forEach(m=>m.remove());
+        .forEach(m=>{ const c=m.getAttribute('content')||'';
+          const mm=c.match(/url\s*=\s*['"]?([^;'"]+)/i);
+          if(mm&&AD_HOST.test(mm[1])) m.remove(); });
     }catch(e){}
   }
   // Block beforeunload traps that hijack leaving the page.
