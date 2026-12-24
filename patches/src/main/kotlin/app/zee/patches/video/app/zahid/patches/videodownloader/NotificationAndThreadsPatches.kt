@@ -6,7 +6,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.zahid.patches.spoofsignature.spoofSignaturePatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -26,7 +25,6 @@ val hideNotificationPermissionPopupPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
-    dependsOn(spoofSignaturePatch)
     execute {
         val candidates = mutableListOf<Pair<String, Method>>()
         classDefForEach { cd ->
