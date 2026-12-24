@@ -32,14 +32,20 @@ Some retained settings patches write profile preferences that do not revert when
 
 ## Verification still required
 
-1. Run generatePatchesList followed by buildAndroid and confirm classes.dex exists.
-2. Inspect the resulting MPP: verify no signature/proteus MPE, no excluded patch names/classes, and no duplicate/missing resources.
-3. Check the generated patch list count/defaults and every dependency after exclusions.
-4. Patch-test the supported target APK stocks (defaults, no --force) and compare expected patch counts.
-5. Test patched clones on Android 16 arm64: startup, login/account state, downloads, privacy settings, push/GmsCore, userscript wall fixture, Vivaldi and Beeper flows.
-6. The anti-adblock userscript 1.5.1 is now synchronized between root source and the bundle resource and has Node + MPP CI coverage. Actual Brave website behaviour still requires the manual Android clone fixture/site test.
+Automated gates are complete for the current candidate:
+1. Node userscript regression suite passes and verifies source/resource byte parity.
+2. Headless Chromium fixture passes 8/8, including the synthetic Siendu cleaner scenario.
+3. Gradle generatePatchesList and buildAndroid pass; classes.dex verification passes.
+4. The exact final MPP and its DEX/MPE payloads were inspected; inventory and hashes are recorded below.
 
-The Brave e171 runtime is now a source-built Gradle module in this candidate. Its compile-only Chromium stubs were verified absent from the PR #5 DEX class definitions. The same module configuration is carried into this candidate and must be re-verified by its own CI.
+Still required before release:
+1. Patch-time test the supported target APK stocks (defaults, no --force) and compare actual applications/failures with the 129-patch inventory.
+2. Test patched clones on Android 16 arm64: startup, login/account state, downloads, privacy settings, GmsCore-independent push behaviour, userscript wall fixture, Vivaldi and Beeper flows.
+3. On a Brave clone, test the actual affected live wall site and complete the Move2Link/Siendu flow with the dedicated cleaner enabled. Wait for the site timer and verify Proceed/final navigation remain intact; the Chromium case is synthetic and does not verify the live site.
+
+The Brave e171 runtime is source-built in this candidate. Its final MPE has the four runtime helpers plus generated R entries, and no compile-only Chromium Profile/ProfileManager or Android stub classes.
+
+The root `patches-list.json` and `patches-bundle.json` intentionally still describe published v1.2.1. They must only be regenerated/retargeted when a reviewed v1.2.2 release is actually approved; the candidate's generated 129/87 patch list is inside the CI artifact.
 
 No release tag, GitHub release, or update to the published v1.2.1 branch is made by this candidate branch.
 
@@ -57,16 +63,16 @@ No release tag, GitHub release, or update to the published v1.2.1 branch is made
 ## Opaque upstream extension review limits
 
 - Heval Controls: checked the upstream source for its feature registry and settings logic. Its DEX "premium" string maps an icon name to a star; it is not a purchase or entitlement gate. The upstream source is public but is not yet vendored into this repository.
-- GmsCore support: reviewed the source-built `GmsCoreSupport.java`; no purchase/licence/signature spoofing was found in the inspected source.
+- Beeper GmsCore/MicroG support: removed. Source inspection found it wrote the original Beeper signing SHA-1/package name to MicroG RE manifest metadata (`SPOOFED_PACKAGE_SIGNATURE`), which is signature spoofing even though the patch is intended for FCM compatibility.
 - e171: source-built in this candidate. PR #5 built the module successfully and DEX class-definition inspection confirmed the compile-only Chromium Profile stubs were absent. The final candidate artifact re-verifies this: e171 contains the four runtime helpers plus generated R, with no Profile/ProfileManager or Android stub classes.
 - Other remaining upstream `.mpe` files and native libraries are still prebuilt, and their full source is not vendored here. A DEX/class-name/string scan did not show the audited bypass class patterns in the remaining candidates, but that is not equivalent to a complete source audit or a formal security proof. See `PREBUILT.md`.
 
 ## Candidate verification record
 
 - Latest candidate PR head: `08a808e732c1d67a6e219bb18cb19ae0c5b56bdb` (PR #9).
-- CI run #51688266830: Node userscript regression tests passed; root script and bundled resource byte-parity check passed at version 1.5.1.
-- CI run #51688266884: headless Chromium wall fixture passed 8/8, including the dedicated synthetic Siendu cleaner case that keeps the Proceed control visible.
-- CI run #51688266853: patch-list generation, `:patches:buildAndroid`, and the explicit `classes.dex` verification passed.
+- PR CI run #51689185790 (#98): Node userscript regression tests passed; root script and bundled resource byte-parity check passed at version 1.5.1.
+- PR CI run #51689185820 (#67): headless Chromium wall fixture passed 8/8, including the dedicated synthetic Siendu cleaner case that keeps the Proceed control visible.
+- PR CI run #51689185769 (#95): patch-list generation, `:patches:buildAndroid`, and the explicit `classes.dex` verification passed.
 - Exact final candidate MPP: `patches-1.2.2.mpp`, **3,090,346 bytes**, SHA-256 `53f6fb8a6b102875ef90f9ed74a84ee67bd73fbced311858c226ae5666714387`.
 - MPP contains **862 archive entries**, `classes.dex` (1,834,920 bytes), and DEX header `class_defs_size=1332`.
 - Generated patch inventory: **129 patches / 87 default ON**.
