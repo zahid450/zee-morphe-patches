@@ -8,7 +8,6 @@
 package app.zahid.patches.videodownloader
 
 import app.morphe.patcher.patch.resourcePatch
-import app.zahid.patches.spoofsignature.spoofSignaturePatch
 import app.morphe.patcher.patch.PatchException
 import org.w3c.dom.Element
 
@@ -50,7 +49,6 @@ val videoDownloaderSkipSplashPatch = resourcePatch(
 ) {
     compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
 
-    dependsOn(spoofSignaturePatch)
 
     execute {
         document("AndroidManifest.xml").use { document ->
