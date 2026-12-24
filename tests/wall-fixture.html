@@ -2,8 +2,10 @@
 <main><h1>Content</h1><p>Visible article text for fixture cases.</p></main>
 <button onclick="add('rgba(0,0,0,0.82)')">1 dark backdrop</button>
 <button onclick="add('rgba(0,0,0,0)')">2 transparent overlay</button>
+<button onclick="add('rgba(0,0,0,0.1)')">2b low-alpha overlay</button>
 <button onclick="wall()">3 wall</button>
-<button onclick="document.body.style.opacity=0;add('rgba(40,40,40,0.6)','blur(8px)')">4 grey-blur+hidden</button>
+<button onclick="document.body.style.opacity=0;add('rgba(150,150,150,0.6)','blur(8px)')">4 grey-blur+hidden</button>
+<button onclick="add('rgba(0,0,0,0.9)')">5 near-opaque orphan (click after wall)</button>
 <script>
 function add(bg,blur){const d=document.createElement('div');d.className='modal-backdrop';
 d.style.cssText=`position:fixed;inset:0;background:${bg};${blur?`backdrop-filter:${blur}`:''}`;document.body.append(d);}
