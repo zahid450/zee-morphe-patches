@@ -28,56 +28,7 @@ private fun Method.strings(): Set<String> =
             ((it as? ReferenceInstruction)?.reference as? StringReference)?.string else null
     }?.toSet() ?: emptySet()
 
-// ---- Hide upgrade / lapsed banners ----
-@Suppress("unused")
-val hideUpgradeBannersPatch = bytecodePatch(
-    name = "Hide upgrade banners",
-    description = "Hides lapsed-subscription banner, remaining-accounts upgrade text and incognito advert.",
-) {
-    compatibleWith(COMPATIBILITY_BEEPER)
-    execute {
-        // SubscriptionWarningPopover ctor: force showFrom=dismissAt=-1 (never visible)
-        val pop = mutableClassDefBy(
-            "Lcom/beeper/chat/booper/inbox/view/popover/PopoverKind\$SubscriptionWarningPopover;"
-        )
-        val ctor = pop.methods.singleOrNull {
-            it.name == "<init>" && it.parameterTypes.size == 6 &&
-                it.parameterTypes[1].toString() == "Ljava/time/Instant;" &&
-                it.parameterTypes[2].toString() == "Z" &&
-                it.parameterTypes.drop(3).map(CharSequence::toString) == listOf("J", "J", "J")
-        } ?: throw PatchException("Hide upgrade: SubscriptionWarningPopover ctor not found")
-        if (ctor.implementation?.registerCount != 10)
-            throw PatchException("Hide upgrade: popover ctor registers ${ctor.implementation?.registerCount}, expected 10")
-        ctor.addInstructionsChecked(0, "const-wide/16 v4, -0x1\nconst-wide/16 v6, -0x1")
-
-        // RemainingAccountsUpgradeText -> return-void
-        val screen = mutableClassDefBy(
-            "Lcom/beeper/chat/booper/connect/ui/AddAccountsV2ScreenKt;"
-        )
-        val rem = screen.methods.filter { it.name == "RemainingAccountsUpgradeText" }
-        if (rem.size != 1) throw PatchException("Hide upgrade: RemainingAccountsUpgradeText ${rem.size}, expected 1")
-        rem.single().addInstructionsChecked(0, "return-void")
-
-        // Incognito advert/expired state ctor (ZZZZInteger): advertise=expired=false
-        val types = mutableListOf<String>()
-        classDefForEach { cd ->
-            val all = cd.methods.flatMap { it.strings() }.toSet()
-            if ("State(advertise=" in all && ", expired=" in all && ", optedIn=" in all) types += cd.type
-        }
-        if (types.size != 1) throw PatchException("Hide upgrade: incognito state classes ${types.size}: $types")
-        val state = mutableClassDefBy(types.single())
-        val sctor = state.methods.singleOrNull {
-            it.name == "<init>" && it.parameterTypes.map(CharSequence::toString) ==
-                listOf("Z", "Z", "Z", "Z", "Ljava/lang/Integer;")
-        } ?: throw PatchException("Hide upgrade: incognito state ctor not found")
-        if (sctor.implementation?.registerCount != 6)
-            throw PatchException("Hide upgrade: incognito ctor registers ${sctor.implementation?.registerCount}, expected 6")
-        sctor.addInstructionsChecked(0, "const/4 v1, 0x0\nconst/4 v2, 0x0")
-    }
-}
-
 // ---- Hide non-essential popovers ----
-@Suppress("unused")
 val hidePopoversPatch = bytecodePatch(
     name = "Hide non-essential popovers",
     description = "Hides Rate, Connect-more, Play/nightly update and Labels migration popovers. Safety popovers kept.",
@@ -267,45 +218,6 @@ val screenshotPrivacyPatch = bytecodePatch(
                     "invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V",
             )
         }
-    }
-}
-
-// ---- Lapsed account disabling ----
-@Suppress("unused")
-val disableLapsedDisablingPatch = bytecodePatch(
-    name = "Disable lapsed-account disabling",
-    description = "Opt-in: composer stays enabled even if server marks account lapsed. Sends are server-visible and may be refused.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_BEEPER)
-    execute {
-        val needle = "isDisabledFromLapsedSubscription: opening CV to a disabled account "
-        val found = mutableListOf<Pair<String, String>>()
-        classDefForEach { cd ->
-            for (m in cd.methods) if (needle in m.strings()) found +=
-                cd.type to "${m.name}(${m.parameterTypes.joinToString("")})${m.returnType}"
-        }
-        if (found.size != 1) throw PatchException("Lapsed: methods ${found.size}: $found")
-        val (type, sig) = found.single()
-        val method = mutableClassDefBy(type).methods.single {
-            "${it.name}(${it.parameterTypes.joinToString("")})${it.returnType}" == sig
-        }
-        val insns = method.implementation!!.instructions.toList()
-        val strIndex = insns.indexOfFirst {
-            it.opcode == Opcode.CONST_STRING &&
-                ((it as ReferenceInstruction).reference as StringReference).string == needle
-        }
-        val emitIndex = (strIndex + 1 until insns.size).firstOrNull { i ->
-            val ref = (insns[i] as? ReferenceInstruction)?.reference as? MethodReference
-            insns[i].opcode == Opcode.INVOKE_INTERFACE && ref != null && ref.name == "emit" &&
-                ref.parameterTypes.size == 2
-        } ?: throw PatchException("Lapsed: no emit after log string")
-        val arg = (insns[emitIndex] as FiveRegisterInstruction).registerD
-        if (arg > 255) throw PatchException("Lapsed: emit arg v$arg >255")
-        method.addInstructionsAtControlFlowLabelChecked(
-            emitIndex,
-            "sget-object v$arg, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;",
-        )
     }
 }
 
