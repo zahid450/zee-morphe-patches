@@ -58,12 +58,17 @@ No release tag, GitHub release, or update to the published v1.2.1 branch is made
 
 - Heval Controls: checked the upstream source for its feature registry and settings logic. Its DEX "premium" string maps an icon name to a star; it is not a purchase or entitlement gate. The upstream source is public but is not yet vendored into this repository.
 - GmsCore support: reviewed the source-built `GmsCoreSupport.java`; no purchase/licence/signature spoofing was found in the inspected source.
-- e171: source-built in this candidate. PR #5 built the module successfully and DEX class-definition inspection confirmed the compile-only Chromium Profile stubs were absent. The candidate's own build must still re-verify this.
+- e171: source-built in this candidate. PR #5 built the module successfully and DEX class-definition inspection confirmed the compile-only Chromium Profile stubs were absent. The final candidate artifact re-verifies this: e171 contains the four runtime helpers plus generated R, with no Profile/ProfileManager or Android stub classes.
 - Other remaining upstream `.mpe` files and native libraries are still prebuilt, and their full source is not vendored here. A DEX/class-name/string scan did not show the audited bypass class patterns in the remaining candidates, but that is not equivalent to a complete source audit or a formal security proof. See `PREBUILT.md`.
 
 ## Candidate verification record
 
-- Wall userscript Node regression workflow: passed on candidate head `f7bf9228abb11bf47b1eee0332ddc9429f56c879`.
-- Wall userscript parity is asserted by the regression suite; both source and bundled resource report version 1.5.1.
-- The candidate PR's full `.mpp` build and exact-artifact inspection are still required. Do not treat previous PR6/PR5 artifacts as the final candidate artifact.
-- Patch-time tests against current supported APK stocks and Android 16 arm64 clone/device runtime tests have not yet been performed for this candidate.
+- Latest candidate head: `a00d4ec47812347315631042998c518a0d5fe000`.
+- CI run #62: Node userscript regression tests passed; source and bundled resource byte-parity check passed, both version 1.5.1.
+- CI run #31: headless Chromium browser fixture passed 8/8, including wall+dark backdrop removal, transparent/low-alpha overlay preservation, orphan no-wall preservation, grey-blur removal with hidden-content recovery, colored-blur preservation, flash-and-gone recovery, grace-window boundary, and the dedicated Siendu cleaner preserving the Proceed control.
+- CI run #86: patch-list generation and full Android MPP build passed; the workflow's explicit `classes.dex` verification step passed.
+- Exact MPP: `patches-1.2.2.mpp`, 3,256,048 bytes, SHA-256 `57974e5d6ece1760c45dad357759168c44962c4d1d605fb5c06b921cdc6c3e44`; 898 archive entries, `classes.dex` present, 1,402 DEX class definitions, 130 patches / 87 default ON.
+- MPP has 11 runtime extension payloads: blue, brave, bravemonkey, e171, exacttimes, exp2b, Vivaldi extension, Beeper GmsCore, hevalcontrols, videodownloader, zahid-exr. Removed signature/proteus/kveld/ru payloads are absent.
+- Class-definition scan of the exact MPP and all embedded MPEs found none of the audited PairIP, entitlement unlock, signature-spoof, VPN-mask, Widevine/DRM-spoof, Play-Billing-neutralization, or certificate-trust-bypass class names. Vivaldi MPE has no VpnMask/WindowMask. e171 MPE has no compile-only Android/Chromium stubs.
+- Important scope: the Siendu browser case uses an intercepted synthetic `def.siendu.com` fixture, not the live website. Real-site behaviour remains unverified.
+- Patch-time tests against the supported stock APKs and Android 16 arm64 clone/device runtime tests have not yet been performed for this candidate. Do not tag or release until those manual gates pass.
