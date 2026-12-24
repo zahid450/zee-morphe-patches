@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-Adblock Wall Off (Experimental 2)
 // @namespace    zahid.exp2
-// @version      1.4.0
+// @version      1.5.0
 // @description  Removes anti-adblock walls, restores hidden/blurred/black content and unlocks scroll only when a wall was found, spoofs detection globals. Ads stay blocked.
 // @match        *://*/*
 // @exclude      *://*.janitorai.com/*
@@ -115,9 +115,19 @@
         el.removeAttribute('aria-hidden');
     }catch(e){}
   }
-  function killBackdrops(){
-    // Leftover full-screen fixed layer (dark/blurred, little/no text,
-    // covers viewport) after the text wall is gone = the black screen.
+  // 1.5.0 ALPHA GATE (PR2 findings 2-3): parse alpha; MODALISH naming
+  // alone never qualifies. Wall sweep: dark alpha>=0.3 or blurred
+  // alpha>=0.3. Orphan/grace sweep: near-opaque alpha>=0.85, or
+  // grey-blur promo (blur + alpha>=0.5). Transparent legit overlays stay.
+  function bgAlpha(c){
+    if(!c||c==='transparent') return 0;
+    const m=/rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*(?:,\s*([\d.]+)\s*)?\)/.exec(c);
+    if(!m) return 0;
+    return m[1]===undefined?1:parseFloat(m[1]);
+  }
+  function isDark(c){ return /^rgba?\(\s*(0|[0-9]|[1-9][0-9]|1[0-2][0-9])\s*,\s*(0|[0-9]|[1-9][0-9]|1[0-2][0-9])\s*,\s*(0|[0-9]|[1-9][0-9]|1[0-2][0-9])\b/.test(c||''); }
+  function killBackdrops(orphan){
+    let removed=0;
     try{
       document.querySelectorAll('div,section,aside').forEach(el=>{
         if(NEVER_KILL.test(el.tagName||'')||el.children.length>8) return;
@@ -127,12 +137,16 @@
         if(cs.position!=='fixed') return;
         const r=el.getBoundingClientRect();
         if(r.width<innerWidth*0.9||r.height<innerHeight*0.9) return;
-        const dark=/rgba?\(\s*0\s*,\s*0\s*,\s*0/.test(cs.backgroundColor||'');
+        const a=bgAlpha(cs.backgroundColor), dark=isDark(cs.backgroundColor);
         const blurred=(cs.backdropFilter&&cs.backdropFilter!=='none')||
                       (cs.webkitBackdropFilter&&cs.webkitBackdropFilter!=='none');
-        if(dark||blurred||MODALISH.test((el.className||'')+' '+(el.id||''))) kill(el);
+        const qualifies=orphan
+          ? (dark&&a>=0.85)||(blurred&&a>=0.5)
+          : (dark&&a>=0.3)||(blurred&&a>=0.3);
+        if(qualifies){ kill(el); removed++; }
       });
     }catch(e){}
+    return removed;
   }
   function unlock(){
     try{
@@ -146,7 +160,7 @@
         try{ const r=el.getBoundingClientRect();
           if(r.width>innerWidth*0.5) unhide(el,true); }catch(e){}
       });
-      killBackdrops();
+      killBackdrops(false);
     }catch(e){}
   }
   function contentHidden(){
@@ -183,11 +197,12 @@
     return null;
   }
 
-  let killed=false,lastSweep=0;
+  let lastSweep=0,lastWallAt=0;
+  const GRACE_MS=25000; // bounded backdrop-only grace after a wall
   function sweep(){
     const now=Date.now(); if(now-lastSweep<450) return; lastSweep=now;
     if(!document.body||document.hidden) return;
-    let wallFound=false;
+    let wallFound=false,killed=false;
     try{
       // Cheap pass: elements already named like an adblock wall.
       document.querySelectorAll(
@@ -226,9 +241,9 @@
     // hidden/blurred content + lock classes: that is still a wall.
     // 1.3.0 fresh-page wall: overlay may flash and be gone before
     // first sweep, leaving only hidden/black content, no lock class.
-    if(!wallFound&&contentHidden()) wallFound=true;
-    killBackdrops();
-    if(killed||wallFound) unlock();
+    if(!wallFound&&contentHidden()) wallFound=true; // flash-and-gone / timer re-lock
+    if(killed||wallFound){ lastWallAt=now; unlock(); }
+    else if(lastWallAt&&now-lastWallAt<GRACE_MS) killBackdrops(true); // orphan backdrop only, no blind unlock
   }
 
   // Phase 2: DOM sweeps. Observer-driven, bounded, no polling loop.
