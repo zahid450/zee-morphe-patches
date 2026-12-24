@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const src=fs.readFileSync(__dirname+'/../anti-adblock-wall.user.js','utf8');
+const src=fs.readFileSync(__dirname+'/../userscripts/anti-adblock-wall.user.js','utf8');
 class El{
  constructor(tag,opts={}){this.tagName=tag.toUpperCase();this.children=opts.children||[];this.textContent=opts.text||'';
   this.className=opts.className||'';this.id=opts.id||'';this.parentElement=opts.parent||null;this.shadowRoot=null;
@@ -45,8 +45,13 @@ w=wall();b=backdrop('rgba(0, 0, 0, 0.1)');run([w,b]);assert(!b.removed,'case2b l
 // 3 orphan, no prior wall, visible content: stays
 b=backdrop('rgba(0, 0, 0, 0.9)');run([b]);assert(!b.removed,'case3 no wall');
 // 4 grey-blur promo + hidden content (flash-and-gone)
-b=backdrop('rgba(40, 40, 40, 0.6)',{backdropFilter:'blur(8px)'});
+b=backdrop('rgba(150, 150, 150, 0.6)',{backdropFilter:'blur(8px)'});
 let r=run([b],{opacity:'0'});assert(b.removed,'case4 grey blur');assert(r.body._cs.opacity==='1','case4 unhide');
+// 4b: coloured blur must not be mistaken for the neutral-grey promo layer
+const coloredWall=wall(), coloredEls=[coloredWall], coloredRun=run(coloredEls);
+const coloredBlur=backdrop('rgba(20, 80, 160, 0.7)',{backdropFilter:'blur(8px)'});
+coloredEls.push(coloredBlur);coloredRun.advance(10000);coloredRun.listeners.click();coloredRun.flush();
+assert(!coloredBlur.removed,'case4b coloured blur preserved');
 // 5 grace: wall killed, orphan appears later within 25s
 w=wall();const els=[w];r=run(els);assert(w.removed,'case5 wall');
 b=backdrop('rgba(0, 0, 0, 0.9)');els.push(b);r.advance(10000);
