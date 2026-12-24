@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-Adblock Wall Off (Experimental 2)
 // @namespace    zahid.exp2
-// @version      1.5.0
+// @version      1.5.1
 // @description  Removes anti-adblock walls, restores hidden/blurred/black content and unlocks scroll only when a wall was found, spoofs detection globals. Ads stay blocked.
 // @match        *://*/*
 // @exclude      *://*.janitorai.com/*
