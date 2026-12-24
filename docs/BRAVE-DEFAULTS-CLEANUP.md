@@ -66,3 +66,13 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
   (different class/method). DNS pref single writer now.
 - Social removal: pref helper id 7 slot freed; other helper ids unchanged.
 - Compile/test-patch: CI branch build (local Gradle daemon socket blocked).
+- CI branch build success (run 51686980497), artifact patches-list verified
+  158/101, Brave 70/57, classes.dex present.
+- QC caught unintended No Translate/Autofill Cloud default flip (shared
+  2.0.5 comment string); restored ON, CI re-run success.
+- Test-patch Brave 1.102.72 defaults (hosts patch disabled, its required
+  hosts option not supplied in CLI test): exit 0, 54 applied, single-owner
+  SafeSearch+ECH applied (ECH hooks loader/initialize verified in log).
+- Test-patch Vivaldi defaults (hosts disabled same reason): exit 0,
+  23 applied incl. Battery & OS Listener, Sensor Privacy Guard, Clean Share URL.
+- Device/runtime test pending Zahid clone. Not merged, no release.
