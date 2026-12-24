@@ -35,7 +35,7 @@ jobs:
         run: |
           set -o pipefail
           if ! ./gradlew :patches:buildAndroid --no-daemon --console=plain 2>&1 | tee build.log; then
-            echo "::error::$(tail -n 60 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            echo "::error::$({ grep -E -A 40 'FAILURE:|What went wrong' build.log | head -n 60; grep -E '^e: |error:' build.log | head -n 20; } | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
             exit 1
           fi
 
