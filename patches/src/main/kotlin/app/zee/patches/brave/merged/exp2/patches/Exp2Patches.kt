@@ -369,11 +369,12 @@ val web3OffPatch = bytecodePatch(
 // different, so an unexpected pref state can never crash Brave.
 @Suppress("unused")
 val safeSearchOffPatch = bytecodePatch(
-    name = "SafeSearch Always Off (Secure DNS)",
-    description = "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=8 resilient unfiltered DoH resolvers (Cloudflare/Google/Quad9/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb), single Secure DNS owner, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
+    name = "SafeSearch Always Off + Site Access (ECH + Resilient Secure DNS)",
+    description = "Single owner for SafeSearch-off, resilient Secure DNS and Site Access ECH. SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=8 resilient unfiltered DoH resolvers (Cloudflare/Google/Quad9/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb), single Secure DNS owner, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
+    extendWith("extensions/e171.mpe") // Site Access ECH runtime
     execute {
         val localState = "Lorg/chromium/chrome/browser/prefs/LocalStatePrefs;"
         val getter = Fingerprint(
@@ -516,6 +517,7 @@ val safeSearchOffPatch = bytecodePatch(
             "invoke-static {}, ${loaded.classDef.type}->exp2SafeSearchOff()V",
         )
         println("[Experimental 2] SafeSearch helper injected at $insertIndex (stub=$isStub)")
+        applySiteAccessEch()
     }
 }
 
