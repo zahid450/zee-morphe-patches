@@ -42,3 +42,28 @@ Some retained settings patches write profile preferences that do not revert when
 The Brave e171 runtime is now a source-built Gradle module in this candidate. Its compile-only Chromium stubs were verified absent from the PR #5 DEX class definitions. The same module configuration is carried into this candidate and must be re-verified by its own CI.
 
 No release tag, GitHub release, or update to the published v1.2.1 branch is made by this candidate branch.
+
+
+## Additional audit findings and cleanup
+
+- Removed WebView Safe Browsing disabling and developer-options/USB-state masking.
+- Removed the Kveld extension payload after DEX inspection found a compiled `SpoofSignaturePatch` helper alongside the Play Store update helper. The only source consumer of that runtime module was removed as well.
+- Removed the RU extension payload after DEX inspection found its `VpnMask` helper; the remaining unused VPN instruction-flow helper was removed.
+- Removed Vivaldi's unused `VpnMask` and `WindowMask` runtime classes after their corresponding Vivaldi patches were removed.
+- Removed Video Downloader's premium-coupled fast multi-thread part expansion. Retained HLS seeking, manifest cleanup, notification-popup cleanup and popup blocking without signature-spoof dependencies.
+- SafeSearch/DoH override patches are default OFF in Brave and Vivaldi, with descriptions warning that they may override family, school or network content-filtering policies. These settings write preferences once and do not automatically restore them when unticked.
+- The anti-adblock wall 1.5.1 script is byte-identical in `userscripts/` and `patches/src/main/resources/`; a Node test enforces parity.
+
+## Opaque upstream extension review limits
+
+- Heval Controls: checked the upstream source for its feature registry and settings logic. Its DEX "premium" string maps an icon name to a star; it is not a purchase or entitlement gate. The upstream source is public but is not yet vendored into this repository.
+- GmsCore support: reviewed the source-built `GmsCoreSupport.java`; no purchase/licence/signature spoofing was found in the inspected source.
+- e171: source-built in this candidate. PR #5 built the module successfully and DEX class-definition inspection confirmed the compile-only Chromium Profile stubs were absent. The candidate's own build must still re-verify this.
+- Other remaining upstream `.mpe` files and native libraries are still prebuilt, and their full source is not vendored here. A DEX/class-name/string scan did not show the audited bypass class patterns in the remaining candidates, but that is not equivalent to a complete source audit or a formal security proof. See `PREBUILT.md`.
+
+## Candidate verification record
+
+- Wall userscript Node regression workflow: passed on candidate head `f7bf9228abb11bf47b1eee0332ddc9429f56c879`.
+- Wall userscript parity is asserted by the regression suite; both source and bundled resource report version 1.5.1.
+- The candidate PR's full `.mpp` build and exact-artifact inspection are still required. Do not treat previous PR6/PR5 artifacts as the final candidate artifact.
+- Patch-time tests against current supported APK stocks and Android 16 arm64 clone/device runtime tests have not yet been performed for this candidate.
