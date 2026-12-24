@@ -1,3 +1,11 @@
+## v1.1.0 — integrated bundle
+
+- One compiled `patches-1.1.0.mpp` (160 patches, 105 default ON) merging Brave 2.0.7, Vivaldi 1.1.1, 1DM 1.0.3, ADM 1.0.2, ARY PLUS 1.0.1, Beeper 1.1.1, Video Downloader 1.1.1.
+- Fixed `patches-bundle.json` download_url (was empty — Add to Morphe could not download).
+- 16 duplicate patch names app-prefixed (Vivaldi:/ADM:) so selection/options do not clash.
+- Patch-time verified defaults on all 7 target stocks without force: Brave 59, Vivaldi 23, 1DM 2, ADM 3, ARY 3, Beeper 6, Video 9; 0 failures.
+- Verified on my arm64-v8a android 16 device (per-app bundles).
+
 # Changelog
 
 ## v1.0.0 (2026-12-24)
