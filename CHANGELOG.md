@@ -2,9 +2,9 @@
 
 - Removes source patches that report paid subscription/purchase entitlements as active, bypass PairIP licensing, spoof application signatures/install source, spoof Widevine security level, weaken screenshot/TLS trust controls, disable Play Billing, or falsify app environment/security signals (emulator, USB debugging, VPN, proxy/DNS).
 - Removes matching extension payloads signature.mpe and proteus.mpe where the candidate no longer has source references.
-- Removes Beeper lapsed-account gate modification and upsell concealment. Keeps non-entitlement Beeper settings patches.
+- Removes Beeper lapsed-account gate modification, upsell concealment, and the opt-in GmsCore/MicroG FCM signature-metadata patch. Beeper itself remains supported; MicroG-based push compatibility is not included in this safe candidate.
 - Video Downloader popup-blocker code is retained, but purchase-unlock and remove-ads entitlement patches and their signature-spoof dependency are removed.
-- Candidate CI passed: 130 patches / 87 default ON; full Android MPP build includes `classes.dex`; exact artifact DEX class scan found none of the audited entitlement/signature/security-bypass classes. Wall Node tests and headless Chromium fixture passed (8/8). The MPP is not released. Patch-time tests on supported APK stocks and Android clone-device tests are still required.
+- Candidate CI passed: 129 patches / 87 default ON; full Android MPP build includes `classes.dex`; exact artifact DEX class scan found none of the audited entitlement/signature/security-bypass classes. Wall Node tests and headless Chromium fixture passed (8/8). The MPP is not released. Patch-time tests on supported APK stocks and Android clone-device tests are still required.
 - Full rationale and remaining validation limits: docs/audit/SAFE-1.2.2-REMOVALS.md.
 
 ## v1.2.1 — fix: classes.dex missing, Morphe Manager could not load v1.2.0 (25 Dec 2026)
