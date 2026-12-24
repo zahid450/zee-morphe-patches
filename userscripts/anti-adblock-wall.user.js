@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-Adblock Wall Off (Experimental 2)
 // @namespace    zahid.exp2
-// @version      1.5.1
+// @version      1.5.2
 // @description  Removes anti-adblock walls, restores hidden/blurred/black content and unlocks scroll only when a wall was found, spoofs detection globals. Ads stay blocked.
 // @match        *://*/*
 // @exclude      *://*.janitorai.com/*
@@ -146,9 +146,15 @@
         if(el.querySelector&&el.querySelector('form,input,button,a,[role="button"]')) return;
         if((el.textContent||'').trim().length>80) return;
         const cs=getComputedStyle(el);
-        if(cs.position!=='fixed') return;
+        if(cs.position!=='fixed'&&cs.position!=='absolute') return;
         const r=el.getBoundingClientRect();
         if(r.width<innerWidth*0.9||r.height<innerHeight*0.9) return;
+        const name=(el.className||'')+' '+(el.id||'');
+        const namedBackdrop=MODALISH.test(name);
+        const z=parseInt(cs.zIndex,10);
+        // Absolute layers are accepted only when their name or z-index
+        // identifies them as an overlay; ordinary positioned content stays.
+        if(cs.position==='absolute'&&!namedBackdrop&&!(Number.isFinite(z)&&z>=100)) return;
         const a=bgAlpha(cs.backgroundColor), dark=isDark(cs.backgroundColor);
         const blurred=(cs.backdropFilter&&cs.backdropFilter!=='none')||
                       (cs.webkitBackdropFilter&&cs.webkitBackdropFilter!=='none');
@@ -212,8 +218,35 @@
     return null;
   }
 
-  let lastSweep=0,lastWallAt=0;
+  let lastSweep=0,lastWallAt=0,wallSeen=false;
   const GRACE_MS=25000; // bounded backdrop-only grace after a wall
+  function noteWall(){
+    wallSeen=true;
+    lastWallAt=Date.now();
+  }
+  function mutationContainsWall(node,target){
+    if(!node) return false;
+    const text=node.nodeType===3?(node.nodeValue||''):
+      (node.textContent||'').slice(0,1000);
+    if(!isWallText(text)) return false;
+    const candidates=[];
+    if(node.nodeType===1) candidates.push(node);
+    if(node.parentElement) candidates.push(node.parentElement);
+    if(target&&target.nodeType===1) candidates.push(target);
+    return candidates.some(el=>{
+      const role=el.getAttribute&&el.getAttribute('role');
+      const name=(el.className||'')+' '+(el.id||'');
+      return role==='dialog'||role==='alertdialog'||
+        MODALISH.test(name)||!!overlayOf(el);
+    });
+  }
+  function rememberWallMutations(records){
+    for(const record of records||[]){
+      for(const node of [...(record.addedNodes||[]),...(record.removedNodes||[])]){
+        if(mutationContainsWall(node,record.target)){ noteWall(); return; }
+      }
+    }
+  }
   function sweep(){
     const now=Date.now(); if(now-lastSweep<450) return; lastSweep=now;
     if(!document.body||document.hidden) return;
@@ -227,7 +260,10 @@
       ).forEach(el=>{
         if(NEVER_KILL.test(el.tagName||'')) return;
         const t=(el.textContent||'').slice(0,1000);
-        if(isWallText(t)){ kill(el); killed=true; wallFound=true; }
+        if(isWallText(t)){
+          const overlay=overlayOf(el);
+          if(overlay){ kill(overlay); killed=true; wallFound=true; noteWall(); }
+        }
       });
       // Text-node walk (capped) for walls with generic class names.
       if(document.createTreeWalker){ // 1.2.0: re-added walls too, not only first
@@ -237,10 +273,11 @@
           const parent=node.parentElement;
           if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(parent.tagName||'')) continue;
           if(!isWallText(node.nodeValue||'')) continue;
-          wallFound=true;
           const overlay=overlayOf(parent);
-          if(overlay){ kill(overlay); killed=true; }
-          break; // one wall per sweep; observer re-sweeps if more appear
+          if(overlay){
+            kill(overlay); killed=true; wallFound=true; noteWall();
+            break; // one wall per sweep; observer re-sweeps if more appear
+          }
         }
       }
     }catch(e){}
@@ -249,15 +286,20 @@
       document.querySelectorAll('*').forEach(host=>{
         const root=host.shadowRoot; if(!root) return;
         const t=(root.textContent||'').slice(0,1000);
-        if(isWallText(t)){ kill(host); killed=true; wallFound=true; }
+        if(isWallText(t)){
+          const overlay=overlayOf(host);
+          if(overlay){ kill(overlay); killed=true; wallFound=true; noteWall(); }
+        }
       });
     }catch(e){}
     // Shields may have removed the overlay before us, leaving only the
     // hidden/blurred content + lock classes: that is still a wall.
     // 1.3.0 fresh-page wall: overlay may flash and be gone before
     // first sweep, leaving only hidden/black content, no lock class.
-    if(!wallFound&&contentHidden()) wallFound=true; // flash-and-gone / timer re-lock
-    if(killed||wallFound){ lastWallAt=now; unlock(); }
+    // A hidden body alone is not proof of an anti-adblock wall. Only
+    // recover hidden content after this page has supplied wall evidence.
+    if(!wallFound&&wallSeen&&contentHidden()) wallFound=true; // flash-and-gone / timer re-lock
+    if(killed||wallFound){ noteWall(); unlock(); }
     else if(lastWallAt&&now-lastWallAt<GRACE_MS) killBackdrops(true); // orphan backdrop only, no blind unlock
   }
 
@@ -278,14 +320,20 @@
     // (debounced, cheap sweep), renewed sweeps on interaction, and
     // shadow-DOM walls are scanned too.
     let queued=false;
-    const obs=new MutationObserver(()=>{
-      if(queued) return; queued=true;
-      setTimeout(()=>{ queued=false; sweep(); },500);
+    const queueSweep=delay=>{
+      if(queued) return;
+      queued=true;
+      setTimeout(()=>{ queued=false; sweep(); },delay);
+    };
+    const obs=new MutationObserver(records=>{
+      // Keep a signal if a wall is added and removed before the next sweep.
+      rememberWallMutations(records);
+      queueSweep(500);
     });
     obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});
-    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sweep(); });
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) queueSweep(0); });
     ['click','touchend','scroll'].forEach(ev=>
-      document.addEventListener(ev,()=>setTimeout(sweep,600),{passive:true,capture:true}));
+      document.addEventListener(ev,()=>queueSweep(600),{passive:true,capture:true}));
   }
   if(document.readyState==='loading')
     document.addEventListener('DOMContentLoaded',start,{once:true});
