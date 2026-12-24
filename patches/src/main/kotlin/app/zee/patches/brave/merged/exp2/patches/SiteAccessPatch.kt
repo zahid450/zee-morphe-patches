@@ -40,7 +40,7 @@ package exp2.patches
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.BytecodePatchContext
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -97,16 +97,9 @@ private fun saIsLibraryInitialize(method: Method, loaderClass: String): Boolean 
     }
 }
 
-@Suppress("unused")
-val siteAccessPatch = bytecodePatch(
-    name = "Site Access (ECH)",
-    description = "Enables Encrypted Client Hello (ECH) + HTTPS DNS records (EncryptedClientHello, EncryptedClientHelloQuic, UseDnsHttpsSvcb, UseDnsHttpsSvcbAlpn via merged enable-features) so the site name in the TLS handshake is encrypted where the site supports ECH (mostly Cloudflare-fronted sites) - this is what ISP SNI filtering resets on. Secure DNS is owned solely by SafeSearch Always Off (Secure DNS) with 8 resilient resolvers; this patch no longer writes DNS prefs (single-owner, Zahid 25 Dec). HONEST LIMIT: sites without ECH whose name the ISP resets will still not open reliably - those need a VPN/WARP/Psiphon/Tor tunnel. Clone-test first.",
-    default = true,
-) {
-    compatibleWith(Constants.COMPATIBILITY_BRAVE)
-    extendWith("extensions/e171.mpe")
-
-    execute {
+// Single-owner merge (Zahid 25 Dec): ECH task now owned by
+// SafeSearch Always Off + Site Access patch; no separate patch.
+internal fun BytecodePatchContext.applySiteAccessEch() {
         // --- ECH feature hooks (same window as ParallelDownload) ---
         val loaders = mutableListOf<Method>()
         classDefForEach { classDef ->
@@ -181,5 +174,4 @@ val siteAccessPatch = bytecodePatch(
         )
 
         // Secure DNS single-owner: SafeSearch patch only (25 Dec).
-    }
 }
