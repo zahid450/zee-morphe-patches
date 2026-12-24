@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-Anti-Adblock (general)
 // @namespace    zahid.antianti
-// @version      1.1.0
+// @version      1.1.1
 // @description  Reusable anti-anti-adblock layer: bait alive, fake ad globals, spoofed ad-script load + bait network success, wall/promo/backdrop removal, unblur. Stealth everywhere; aggressive clean only on allowlisted wall sites (move2link/siendu). Brave privacy defaults stay intact globally.
 // @match        *://*/*
 // @exclude      *://*.janitorai.com/*
@@ -35,7 +35,9 @@
 // Risks: fetch/XHR spoof only for known ad-check URLs; script-load
 // spoof only for known ad hosts; never spoof first-party APIs.
 (function(){'use strict';
-  if(window.__zeeAntiAnti) return; // cleaner may set marker first; shims still needed, wrapped-markers prevent doubles window.__zeeAntiAnti=1; window.__zeeDetectionLayerV11=true;
+  if(window.__zeeAntiAnti) return; // cleaner may set marker first; shims still needed.
+  window.__zeeAntiAnti=1;
+  window.__zeeDetectionLayerV11=true;
   const HOST=location.hostname;
   const AGGRESSIVE=/(^|\.)(move2link\.co|siendu\.com)$/i.test(HOST);
   const AD_HOST=/(doubleclick|googlesyndication|googleadservices|adservice|pagead|adsbygoogle|adnxs|adsrvr|popads|popcash|propellerads|adsterra|hilltopads|exoclick|juicyads|clickadu|onclickads|onclkds|admaven|bidvertiser|taboola|outbrain|mgid|revcontent)/i;
@@ -89,27 +91,35 @@
   try{
     const origOpen=XMLHttpRequest.prototype.open;
     const origSend=XMLHttpRequest.prototype.send;
-    if(!origOpen.__zeeWrapped)XMLHttpRequest.prototype.open=function(m,u){
-      this.__zeeAdCheck=AD_HOST.test(String(u||''));
-      return origOpen.apply(this,arguments);
-    };
-    if(!origSend.__zeeWrapped)XMLHttpRequest.prototype.send=function(){
-      if(this.__zeeAdCheck){
-        const xhr=this;
-        setTimeout(()=>{try{
-          const vals={readyState:4,status:200,statusText:'OK',
-            responseText:'',response:'',responseURL:''};
-          for(const k in vals){try{Object.defineProperty(xhr,k,
-            {configurable:true,get:(v=>()=>v)(vals[k])});}catch(e){}}
-          // dispatchEvent invokes on* handlers; do not call them too.
-          xhr.dispatchEvent(new Event('readystatechange'));
-          xhr.dispatchEvent(new Event('load'));
-          xhr.dispatchEvent(new Event('loadend'));
-        }catch(e){}},0);
-        return;
-      }
-      return origSend.apply(this,arguments);
-    };
+    if(!origOpen.__zeeWrapped){
+      const wrappedOpen=function(m,u){
+        this.__zeeAdCheck=AD_HOST.test(String(u||''));
+        return origOpen.apply(this,arguments);
+      };
+      wrappedOpen.__zeeWrapped=true;
+      XMLHttpRequest.prototype.open=wrappedOpen;
+    }
+    if(!origSend.__zeeWrapped){
+      const wrappedSend=function(){
+        if(this.__zeeAdCheck){
+          const xhr=this;
+          setTimeout(()=>{try{
+            const vals={readyState:4,status:200,statusText:'OK',
+              responseText:'',response:'',responseURL:''};
+            for(const k in vals){try{Object.defineProperty(xhr,k,
+              {configurable:true,get:(v=>()=>v)(vals[k])});}catch(e){}}
+            // dispatchEvent invokes on* handlers; do not call them too.
+            xhr.dispatchEvent(new Event('readystatechange'));
+            xhr.dispatchEvent(new Event('load'));
+            xhr.dispatchEvent(new Event('loadend'));
+          }catch(e){}},0);
+          return;
+        }
+        return origSend.apply(this,arguments);
+      };
+      wrappedSend.__zeeWrapped=true;
+      XMLHttpRequest.prototype.send=wrappedSend;
+    }
   }catch(e){}
 
   function kill(el){try{el.remove();}
@@ -143,7 +153,7 @@
           el.classList.remove(c);});
     }catch(e){}
   }
-  function promoBackdrop(){
+  function promoBackdrop(wallEvidence){
     let found=false;
     try{document.querySelectorAll('div,section,aside,a').forEach(el=>{
       if(NEVER.test(el.tagName||'')||el.id==='zee-bait')return;
@@ -172,9 +182,13 @@
       const transparent=parseFloat(cs.opacity)<0.05||bg==='rgba(0, 0, 0, 0)';
       const promo=PROMO.test(txt)||!!(el.querySelector&&
         el.querySelector('img[alt*="promo" i],img[alt*="shopee" i],img[alt*="move2link" i]'));
-      // Stealth: only with wall/promo signature. Aggressive: any
-      // covering grey/blur/transparent layer on allowlisted sites.
-      if(cover&&(greyDark||blurred||transparent)&&(AGGRESSIVE||promo||blurred)){
+      // A blurred layer is not wall evidence by itself. On ordinary sites,
+      // remove it only after this sweep found an explicit wall or the layer
+      // has a known promo signature. Broad cleanup remains allowlist-only.
+      const evidence=AGGRESSIVE||promo||wallEvidence;
+      if(cover&&evidence&&(greyDark||blurred||transparent)){
+        if(!AGGRESSIVE&&!promo&&el.querySelector&&
+           el.querySelector('form,input,textarea,select,button,[role="button"]')) return;
         kill(el);found=true;}
       else if(promo&&txt.length<600&&(cover||blurred||highZ)){
         kill(el);found=true;}
@@ -183,7 +197,7 @@
   }
   function sweep(){
     if(!document.body||document.hidden)return;
-    ensureBait();let killed=false;
+    ensureBait();let killed=false,wallFound=false;
     try{
       document.querySelectorAll('div,section,aside,dialog').forEach(el=>{
         if(NEVER.test(el.tagName||''))return;
@@ -195,15 +209,15 @@
           const pos=getComputedStyle(node).position;
           if(pos==='fixed'||pos==='absolute'){overlay=node;break;}
           node=node.parentElement;}
-        kill(overlay||el);killed=true;
+        kill(overlay||el);killed=true;wallFound=true;
       });
       document.querySelectorAll('*').forEach(h=>{
         const root=h.shadowRoot;if(!root)return;
         const t=(root.textContent||'').slice(0,800);
-        if(WALL.test(t)&&PLEA.test(t)){kill(h);killed=true;}
+        if(WALL.test(t)&&PLEA.test(t)){kill(h);killed=true;wallFound=true;}
       });
     }catch(e){}
-    if(promoBackdrop())killed=true;
+    if(promoBackdrop(wallFound))killed=true;
     if(killed||AGGRESSIVE){
       unhide(document.documentElement,false);
       unhide(document.body,false);
