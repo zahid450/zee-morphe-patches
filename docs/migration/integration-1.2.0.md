@@ -52,3 +52,22 @@ from the Gradle source in this repo.
   Java, plugin download impossible); GitHub Actions CI is the build path.
   Compile/list success is not runtime success: CI bundle must still
   test-patch all 7 stocks (defaults, no --force) and be device-tested.
+
+## CI + test-patch results (25 Dec 2026)
+
+- GitHub Actions `buildAndroid` + `generatePatchesList`: SUCCESS
+  (run 51652332652, commit 64caa90). CI notices: `patches-1.2.0.mpp`
+  15 .mpe, 4 userscripts, 2 native libs, 778 classes;
+  patches-list version 1.2.0, 160 patches, 105 default ON.
+  Fixes needed on the way: `-Xcontext-parameters` compiler flag, and
+  `Type.getTypeName()` replaced (not in Android API 26, AnimalSniffer).
+- Locally assembled bundle from the same source classes, test-patched
+  defaults with morphe-desktop, no `--force`, unsigned:
+  Brave 60 applied with the 2.0.5 defaults options file (hosts option is
+  required; 59 defaults + external-downloader selection), Vivaldi 23,
+  1DM 2, ADM 3, ARY PLUS 3, Beeper 6, Video Downloader 9 — all exit 0,
+  matching merged 1.1.0 verification counts.
+- The CI artifact itself could not be downloaded through the API helper
+  (artifact download redirects are refused), so the exact CI .mpp has not
+  been test-patched locally or device-tested. No v1.2.0 release yet:
+  download the CI artifact, test-patch/device-test it, then release.
