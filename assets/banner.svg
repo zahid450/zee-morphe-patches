@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset=".55" stop-color="#1E3A8A"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+<rect width="1200" height="300" rx="24" fill="url(#g)"/>
+<circle cx="1050" cy="40" r="180" fill="#38BDF8" opacity=".18"/><circle cx="90" cy="280" r="150" fill="#A78BFA" opacity=".18"/>
+<text x="600" y="128" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="72" font-weight="800" fill="#FFFFFF">🧩 Zee Morphe Patches</text>
+<text x="600" y="185" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#BFDBFE">Privacy · Speed · Ad-blocking — no root needed</text>
+<text x="600" y="235" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#E0E7FF">Brave · Vivaldi · 1DM · ADM · ARY PLUS · Beeper · Video Downloader</text>
+</svg>
