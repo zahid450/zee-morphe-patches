@@ -166,9 +166,12 @@ val vivaldiDisablePromptsPatch = bytecodePatch(
                 definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
                 strings = listOf("rate_vivaldi", "default_browser_promo"),
             )
-            val removePrefMethod = fpMainSettings.originalClassDef.methods.firstOrNull {
+            val removePrefCandidates = fpMainSettings.originalClassDef.methods.filter {
                 it.parameterTypes == listOf("Ljava/lang/String;") && it.returnType == "V"
-            }?.name
+            }
+            // Uniqueness enforced (stock 8.3.4192.96: exactly one, Q0);
+            // ambiguous shape must fail loudly, not pick first.
+            val removePrefMethod = removePrefCandidates.singleOrNull()?.name
             if (removePrefMethod != null) {
                 val fpOnStart = Fingerprint(
                     definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
