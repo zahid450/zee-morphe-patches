@@ -18,7 +18,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
-import app.zahid.patches.spoofsignature.spoofSignaturePatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
@@ -40,113 +39,6 @@ private fun Method.callsTo(definingClass: String, name: String): Boolean =
         it.definingClass == definingClass && it.name == name
     }
 
-@Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
-    name = "Unlock Premium",
-    description = "Marks the app as having the Remove Ads purchase: no ads, " +
-        "no \"Remove Ads\" menu items and no watch-a-video-to-unlock prompts.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
-    dependsOn(spoofSignaturePatch)
-
-    execute {
-        // State singleton: static T:self, int A, static (Context)self that
-        // sput-objects T and reads MMKV + JSONObject (Lew0; in 2.8.0).
-        val candidates = mutableListOf<Pair<String, Method>>()
-        classDefForEach { cd ->
-            val hasT = cd.fields.any {
-                it.name == "T" && it.type == cd.type &&
-                    AccessFlags.STATIC.isSet(it.accessFlags)
-            }
-            val hasA = cd.fields.any { it.name == "A" && it.type == "I" }
-            if (!hasT || !hasA) return@classDefForEach
-            cd.methods.filter {
-                AccessFlags.STATIC.isSet(it.accessFlags) &&
-                    it.returnType == cd.type &&
-                    it.parameterTypes == listOf("Landroid/content/Context;") &&
-                    it.refs().filterIsInstance<FieldReference>().any { f ->
-                        f.definingClass == cd.type && f.name == "T"
-                    } && it.callsTo("Lcom/tencent/mmkv/MMKV;", "e")
-            }.forEach { candidates.add(cd.type to it) }
-        }
-        if (candidates.size != 1) {
-            throw PatchException(
-                "Video Downloader 2.8.0: expected 1 app-state singleton, found ${candidates.size}",
-            )
-        }
-        val (type, found) = candidates.single()
-        val method = mutableClassDefBy(type).methods.single {
-            it.name == found.name && it.parameterTypes == found.parameterTypes &&
-                it.returnType == found.returnType
-        }
-        val sputIndex = method.instructions.indexOfFirst {
-            it.opcode == Opcode.SPUT_OBJECT &&
-                ((it as? ReferenceInstruction)?.reference as? FieldReference)
-                    ?.let { f -> f.definingClass == type && f.name == "T" } == true
-        }
-        if (sputIndex < 0) throw PatchException("Video Downloader: singleton sput-object not found")
-        val instanceReg = (method.instructions[sputIndex] as OneRegisterInstruction).registerA
-        val valueReg = if (instanceReg == 1) 2 else 1
-        // A: 0=free, 2=removeads purchase (never revoked by billing check).
-        method.addInstructions(
-            sputIndex + 1,
-            """
-                const/4 v$valueReg, 0x2
-                iput v$valueReg, v$instanceReg, $type->A:I
-            """,
-        )
-    }
-}
-
-@Suppress("unused")
-val removeAdsPatch = bytecodePatch(
-    name = "Remove Ads",
-    description = "Stops the app from requesting and showing banner ads.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
-    dependsOn(unlockPremiumPatch)
-    dependsOn(spoofSignaturePatch)
-
-    execute {
-        // Banner class: (Activity)Z + (Activity,ViewGroup)Z, both reading
-        // the app-state purchase field A (Lep4;->F/G in 2.8.0; its subclass
-        // delegates to these via invoke-super, so patching here covers it).
-        val candidates = mutableListOf<String>()
-        classDefForEach { cd ->
-            fun readsPurchase(m: Method) = m.refs().filterIsInstance<FieldReference>()
-                .any { it.name == "A" && it.type == "I" }
-            val load = cd.methods.singleOrNull {
-                it.returnType == "Z" &&
-                    it.parameterTypes == listOf("Landroid/app/Activity;") && readsPurchase(it)
-            }
-            val show = cd.methods.singleOrNull {
-                it.returnType == "Z" && it.parameterTypes == listOf(
-                    "Landroid/app/Activity;", "Landroid/view/ViewGroup;",
-                ) && readsPurchase(it)
-            }
-            if (load != null && show != null) candidates.add(cd.type)
-        }
-        if (candidates.size != 1) {
-            throw PatchException(
-                "Video Downloader 2.8.0: expected 1 banner class, found ${candidates.size}",
-            )
-        }
-        val cls = mutableClassDefBy(candidates.single())
-        listOf(
-            listOf("Landroid/app/Activity;"),
-            listOf("Landroid/app/Activity;", "Landroid/view/ViewGroup;"),
-        ).forEach { params ->
-            val m = cls.methods.single { it.returnType == "Z" && it.parameterTypes == params }
-            if ((m.implementation?.registerCount ?: 0) < 1) {
-                throw PatchException("Video Downloader: banner method has no local register")
-            }
-            m.addInstructions(0, "const/4 v0, 0x0\nreturn v0")
-        }
-    }
-}
-
 private const val EXT = "Lapp/ftl/extension/videodownloader"
 private const val MAIN_TABS = "Lvideo/downloader/videodownloader/activity/MainTabsActivity;"
 
@@ -159,7 +51,6 @@ val popupBlockerPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
-    dependsOn(spoofSignaturePatch)
     extendWith("extensions/videodownloader.mpe")
 
     execute {
