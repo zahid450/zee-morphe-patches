@@ -31,3 +31,6 @@ All remaining prebuilt files are byte-identical to the shipped merged bundle
 Vendoring the upstream extension sources with credit is future work; until
 then this project is **source-complete for patches, partially prebuilt for
 runtime extensions** — it does not claim full source reproducibility.
+
+
+Audit note (safe v1.2.2 candidate): the upstream Heval Controls source was inspected for the runtime UI/registry. Its DEX string `premium` is used only by `Icons.java` to select a star icon for a feature name; the inspected feature registry/settings code contains no purchase, licence or subscription entitlement implementation. The upstream source is not yet vendored here, so the module remains prebuilt and is not claimed as fully source-reproducible.
