@@ -118,7 +118,7 @@ The v1.1.0 release notes record patch-time checks for the seven target app build
 
 The Gradle source project is configured for bundle version **1.2.0**. Its build workflow runs the source build and patch-list generation; it does not automatically test-patch all seven stock APKs or perform Android runtime tests. A newly built bundle must pass those release checks before it is presented as a verified release.
 
-The userscript regression tests added in the current review branch are structural Node tests. The browser fixture and Brave Android test still need manual execution. See [the browser regression checklist](tests/USERSCRIPT-BROWSER-REGRESSION.md) and [the repository audit](docs/REPOSITORY-AUDIT-2026-12-24.md).
+The userscript regression tests added in the current review branch are structural Node tests. The browser fixture and Brave Android test still need manual execution. See [the browser regression checklist](tests/USERSCRIPT-BROWSER-REGRESSION.md), [the repository audit](docs/REPOSITORY-AUDIT-2026-12-24.md), and [the repository quality review](docs/REPOSITORY-QUALITY-REVIEW-2026-12-25.md) for completed changes and outstanding work.
 
 ## Build from source
 
