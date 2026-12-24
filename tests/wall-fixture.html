@@ -1,8 +1,9 @@
 <!doctype html><meta name=viewport content="width=device-width"><title>Wall fixture</title>
 <main><h1>Content</h1><p>Visible article text for fixture cases.</p></main>
-<button onclick="add('rgba(0,0,0,0.82)')">1 dark backdrop</button>
-<button onclick="add('rgba(0,0,0,0)')">2 transparent overlay</button>
-<button onclick="add('rgba(0,0,0,0.1)')">2b low-alpha overlay</button>
+<button onclick="wall();add('rgba(0,0,0,0.82)')">1 wall+dark backdrop</button>
+<button onclick="wall();add('rgba(0,0,0,0)')">2 wall+transparent overlay</button>
+<button onclick="wall();add('rgba(0,0,0,0.1)')">2b wall+low-alpha overlay</button>
+<button onclick="wall();add('rgba(20,80,160,0.7)','blur(8px)')">4b wall+coloured blur</button>
 <button onclick="wall()">3 wall</button>
 <button onclick="document.body.style.opacity=0;add('rgba(150,150,150,0.6)','blur(8px)')">4 grey-blur+hidden</button>
 <button onclick="flashAndHide()">5 flash-and-gone hidden content</button>
