@@ -14,7 +14,7 @@ group = "app.zee"
 
 // Bundle version. Kept in sync with gradle.properties; pinned here so the
 // bundle is never "-unspecified" if the properties file is absent.
-version = "1.2.0"
+version = "1.2.1"
 
 kotlin {
     compilerOptions {
@@ -61,6 +61,11 @@ tasks {
         description = "Build patch with patch list"
 
         dependsOn(build)
+        // buildAndroid dexes the bundle in place (adds classes.dex, which
+        // Morphe Manager requires). This task depends on `build` -> `jar`,
+        // so running it after buildAndroid would re-run jar and strip the
+        // dex (the v1.2.0 bug). Always finish dexed, whatever the order.
+        finalizedBy("buildAndroid")
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
