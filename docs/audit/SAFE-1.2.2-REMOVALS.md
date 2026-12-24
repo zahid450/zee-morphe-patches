@@ -74,6 +74,10 @@ No release tag, GitHub release, or update to the published v1.2.1 branch is made
 - Patch-time tests against the supported stock APKs and Android 16 arm64 clone/device runtime tests have not yet been performed for this candidate. Do not tag or release until those manual gates pass.
 
 
+## Beeper GmsCore signature metadata removed
+
+The optional Beeper GmsCore support patch was default OFF, but its shared patch helper writes the original Beeper signing SHA-1 and package name into MicroG RE manifest metadata (the MicroG `SPOOFED_PACKAGE_SIGNATURE` / `SPOOFED_PACKAGE_NAME` mechanism). This is a compatibility path for FCM on re-signed Beeper builds, not a Beeper Premium unlock, but it is still signature spoofing. To keep the safe candidate free of signature-spoofing capabilities, the Beeper GmsCore patch, shared helper sources, SHA-1 fingerprint, Java runtime helper and `extensions/gmscore.mpe` module were removed. Beeper itself remains supported; MicroG-based push compatibility is no longer offered by this candidate.
+
 ## Residual DEX strings classified
 
 The exact MPP's DEX string scan also found three strings that initially looked concerning. Their owners and source definitions were checked:
