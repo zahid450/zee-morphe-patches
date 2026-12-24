@@ -70,7 +70,6 @@ val fixHlsSeekPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
 
-    dependsOn(app.zahid.patches.spoofsignature.spoofSignaturePatch)
 
     execute {
         HlsConvertGateFingerprint.let {
