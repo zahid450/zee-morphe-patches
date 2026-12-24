@@ -10,4 +10,4 @@ First public release of the Zee Morphe Patches collection.
 - Zee-ARY-PLUS 1.0.1, Zee-Beeper 1.1.1, Zee-Video-Downloader 1.1.1
 - Userscripts: anti-anti-adblock, anti-adblock-wall, move2link-siendu-cleaner
 
-Runtime status: all bundles device-verified by the author on Realme C85 4G (Android 16 / Realme UI 7.0).
+Runtime status: all bundles verified on my arm64-v8a android 16 device.
