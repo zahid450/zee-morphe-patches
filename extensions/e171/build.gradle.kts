@@ -3,25 +3,18 @@
 // be included in the packaged extension dex.
 
 import org.gradle.api.tasks.compile.JavaCompile
-import org.gradle.api.tasks.bundling.Jar
 
 val runtimeSourceDir = rootProject.file("extension-sources/brave-runtime/e171/src")
 val chromiumStubsDir = rootProject.file("extension-sources/brave-runtime/e171/stubs/org/chromium")
+val chromiumStubsClassesDir = layout.buildDirectory.dir("intermediates/chromium-stubs/classes")
 
-val compileChromiumStubs by tasks.registering(JavaCompile::class) {
+val compileChromiumStubs = tasks.register<JavaCompile>("compileChromiumStubs") {
     source(fileTree(chromiumStubsDir) { include("**/*.java") })
-    destinationDirectory.set(layout.buildDirectory.dir("intermediates/chromium-stubs/classes"))
+    destinationDirectory.set(chromiumStubsClassesDir)
     // These stubs reference only one another. An explicitly empty classpath
     // avoids Gradle's unset-classpath validation error.
     classpath = files()
     options.release.set(8)
-}
-
-val chromiumStubsJar by tasks.registering(Jar::class) {
-    dependsOn(compileChromiumStubs)
-    archiveFileName.set("e171-chromium-compile-only-stubs.jar")
-    destinationDirectory.set(layout.buildDirectory.dir("intermediates/chromium-stubs"))
-    from(compileChromiumStubs.map { it.destinationDirectory })
 }
 
 extension {
@@ -39,6 +32,7 @@ configurations.configureEach {
 
 dependencies {
     // Compile against Brave's injected Profile APIs, but never package the
-    // local method stubs into the runtime extension dex.
-    compileOnly(chromiumStubsJar.flatMap { it.archiveFile })
+    // local stub classes into the runtime extension dex. builtBy orders
+    // compilation without resolving a task-output Provider at configuration time.
+    compileOnly(files(chromiumStubsClassesDir).builtBy(compileChromiumStubs))
 }
