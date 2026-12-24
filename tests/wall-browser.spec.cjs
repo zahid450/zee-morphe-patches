@@ -7,6 +7,7 @@ const { chromium } = require("playwright");
 
 const fixture = pathToFileURL(path.join(__dirname, "wall-fixture.html")).href;
 const source = fs.readFileSync(path.join(__dirname, "../userscripts/anti-adblock-wall.user.js"), "utf8");
+const sienduSource = fs.readFileSync(path.join(__dirname, "../userscripts/move2link-siendu-cleaner.user.js"), "utf8");
 const bundled = fs.readFileSync(path.join(__dirname, "../patches/src/main/resources/anti-adblock-wall.user.js"), "utf8");
 assert.equal(bundled, source, "the script shipped in the MPP must match the reviewed source");
 
@@ -81,6 +82,28 @@ test("flash-and-gone wall restores hidden page content", async () => {
   await page.close();
 });
 
+test("Siendu cleaner removes its wall and promo layers but preserves the Proceed step", async () => {
+  const page = await browser.newPage();
+  const html = "<!doctype html><meta name=\"viewport\" content=\"width=device-width\">" +
+    "<main id=\"step-content\"><h1>Step 1/3</h1><p>Wait for the timer, then continue to the final link.</p><button id=\"proceed\">Proceed Now</button></main>" +
+    "<div class=\"adblock-overlay\" style=\"position:fixed;inset:20%;background:white\">Access Blocked — Please disable your ad blocker</div>" +
+    "<div class=\"promo-backdrop\" style=\"position:fixed;inset:0;background:rgba(70,70,70,.6);backdrop-filter:blur(8px)\"></div>" +
+    "<div class=\"click-under\" style=\"position:fixed;inset:0;background:rgba(0,0,0,0);opacity:.01\"></div>";
+  await page.route("https://def.siendu.com/**", route =>
+    route.fulfill({ status: 200, contentType: "text/html", body: html })
+  );
+  await page.addInitScript(sienduSource);
+  await page.goto("https://def.siendu.com/fixture");
+  await page.waitForFunction(() =>
+    !document.querySelector(".adblock-overlay") &&
+    !document.querySelector(".promo-backdrop") &&
+    !document.querySelector(".click-under")
+  );
+  assert.equal(await page.locator("#step-content").isVisible(), true);
+  assert.equal(await page.locator("#proceed").isVisible(), true);
+  assert.equal(await page.locator("#proceed").textContent(), "Proceed Now");
+  await page.close();
+});
 test("orphan backdrop is removed inside grace but preserved after expiry", async () => {
   const page = await freshPage();
   await click(page, "3 wall");
