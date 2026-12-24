@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag (e.g. v1.0.0)
+        description: Release tag (e.g. v1.2.1)
         required: true
 permissions:
   contents: write
@@ -12,14 +12,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Attach bundles to release
+      - name: Attach ONLY the versioned integrated bundle to release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view "${{ inputs.tag }}" >/dev/null 2>&1; then
-            gh release upload "${{ inputs.tag }}" bundles/*.mpp bundles/*.json --clobber
+          set -euo pipefail
+          TAG="${{ inputs.tag }}"
+          VERSION="${TAG#v}"
+          ASSET="bundles/patches-${VERSION}.mpp"
+          if [ ! -f "$ASSET" ]; then
+            echo "::error::$ASSET not found in repo - commit the verified CI bundle first"
+            ls -lh bundles/ || true
+            exit 1
+          fi
+          python3 - "$ASSET" <<'PYEOF'
+          import zipfile, sys
+          names = zipfile.ZipFile(sys.argv[1]).namelist()
+          if 'classes.dex' not in names:
+              print('::error::%s has NO classes.dex - Morphe Manager cannot load it, refusing to release' % sys.argv[1])
+              sys.exit(1)
+          print(sys.argv[1], 'classes.dex present,', len(names), 'entries')
+          PYEOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
           else
-            gh release create "${{ inputs.tag }}" bundles/*.mpp bundles/*.json \
-              --title "Zee Morphe Patches ${{ inputs.tag }}" \
+            gh release create "$TAG" "$ASSET" \
+              --title "Zee Morphe Patches $TAG" \
               --notes-file CHANGELOG.md
           fi
+          echo "Release $TAG assets:"
+          gh release view "$TAG" --json assets --jq '.assets[].name'
