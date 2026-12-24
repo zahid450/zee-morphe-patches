@@ -115,7 +115,8 @@
         el.removeAttribute('aria-hidden');
     }catch(e){}
   }
-  function killBackdrops(){
+  function killBackdrops(remove=true){
+    let found=false;
     // Leftover full-screen fixed layer (dark/blurred, little/no text,
     // covers viewport) after the text wall is gone = the black screen.
     try{
@@ -130,9 +131,13 @@
         const dark=/rgba?\(\s*0\s*,\s*0\s*,\s*0/.test(cs.backgroundColor||'');
         const blurred=(cs.backdropFilter&&cs.backdropFilter!=='none')||
                       (cs.webkitBackdropFilter&&cs.webkitBackdropFilter!=='none');
-        if(dark||blurred||MODALISH.test((el.className||'')+' '+(el.id||''))) kill(el);
+        if(dark||blurred||MODALISH.test((el.className||'')+' '+(el.id||''))){
+          found=true;
+          if(remove) kill(el);
+        }
       });
     }catch(e){}
+    return found;
   }
   function unlock(){
     try{
@@ -183,11 +188,11 @@
     return null;
   }
 
-  let killed=false,lastSweep=0;
+  let lastSweep=0;
   function sweep(){
     const now=Date.now(); if(now-lastSweep<450) return; lastSweep=now;
     if(!document.body||document.hidden) return;
-    let wallFound=false;
+    let wallFound=false,killed=false;
     try{
       // Cheap pass: elements already named like an adblock wall.
       document.querySelectorAll(
@@ -226,8 +231,9 @@
     // hidden/blurred content + lock classes: that is still a wall.
     // 1.3.0 fresh-page wall: overlay may flash and be gone before
     // first sweep, leaving only hidden/black content, no lock class.
-    if(!wallFound&&contentHidden()) wallFound=true;
-    killBackdrops();
+    // Treat an orphan backdrop as a wall signal only when page content
+    // is also hidden. Inspect first; remove it only inside unlock().
+    if(!wallFound&&contentHidden()&&killBackdrops(false)) wallFound=true;
     if(killed||wallFound) unlock();
   }
 
