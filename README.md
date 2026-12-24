@@ -8,7 +8,11 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 
 ## Add to Morphe
 
-### [➕ Add to Morphe Manager](https://morphe.software/add-source?github=zahid450/zee-morphe-patches&name=Zee%20Morphe%20Patches)
+<p align="center">
+  <a href="https://morphe.software/add-source?github=zahid450/zee-morphe-patches&name=Zee%20Morphe%20Patches">
+    <img src="assets/add-to-morphe.svg" alt="Add to Morphe" width="480">
+  </a>
+</p>
 
 Open the link on the phone that runs Morphe Manager. Morphe asks before adding anything.
 
