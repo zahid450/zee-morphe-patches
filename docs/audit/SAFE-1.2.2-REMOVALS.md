@@ -72,3 +72,14 @@ No release tag, GitHub release, or update to the published v1.2.1 branch is made
 - Class-definition scan of the exact MPP and all embedded MPEs found none of the audited PairIP, entitlement unlock, signature-spoof, VPN-mask, Widevine/DRM-spoof, Play-Billing-neutralization, or certificate-trust-bypass class names. Vivaldi MPE has no VpnMask/WindowMask. e171 MPE has no compile-only Android/Chromium stubs.
 - Important scope: the Siendu browser case uses an intercepted synthetic `def.siendu.com` fixture, not the live website. Real-site behaviour remains unverified.
 - Patch-time tests against the supported stock APKs and Android 16 arm64 clone/device runtime tests have not yet been performed for this candidate. Do not tag or release until those manual gates pass.
+
+
+## Residual DEX strings classified
+
+The exact MPP's DEX string scan also found three strings that initially looked concerning. Their owners and source definitions were checked:
+
+- **Moises / PairIP wording** is in `zahid.dmoniak.patches.shared.Constants`, in the `COMPATIBILITY_MOISES` display description for package `ai.moises`. It states that v2.72.0 is the recommended target and versions 2.73+ are protected by Google Play PairIP. It is compatibility metadata only; the candidate patch list has no registered patch targeting `ai.moises`. No PairIP/Play licence check patch for Moises is included.
+- **Table Notes / entitlement field wording** is in `zahid.proteus.patches.shared.Constants`, in the `TABLE_NOTES_COMPATIBILITY` description for package `vivekagarwal.playwithdb`. The string says the app's R8 field names were verified at patch time. The generated candidate patch list contains no patch targeting that package, so this is an unused compatibility description, not an entitlement override patch in the candidate.
+- **`com.psiphon3.subscription`** is the package-name field of the `PSIPHON_COMPATIBILITY` metadata object for Psiphon Pro. The generated candidate patch list contains no patch targeting that package. The separate Psiphon mention in Site Access is only in the description's list of VPN/tunnel examples.
+
+These strings are therefore metadata only in this candidate; they do not correspond to included patches that alter those apps' licences, subscriptions or entitlements.
