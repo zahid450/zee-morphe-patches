@@ -63,16 +63,20 @@ No release tag, GitHub release, or update to the published v1.2.1 branch is made
 
 ## Candidate verification record
 
-- Latest candidate head: `a00d4ec47812347315631042998c518a0d5fe000`.
-- CI run #62: Node userscript regression tests passed; source and bundled resource byte-parity check passed, both version 1.5.1.
-- CI run #31: headless Chromium browser fixture passed 8/8, including wall+dark backdrop removal, transparent/low-alpha overlay preservation, orphan no-wall preservation, grey-blur removal with hidden-content recovery, colored-blur preservation, flash-and-gone recovery, grace-window boundary, and the dedicated Siendu cleaner preserving the Proceed control.
-- CI run #86: patch-list generation and full Android MPP build passed; the workflow's explicit `classes.dex` verification step passed.
-- The previously inspected MPP (before removal of the optional Beeper GmsCore/MicroG signature-metadata path) was 3,256,048 bytes with 898 archive entries, `classes.dex`, 1,402 DEX classes, 130 patches / 87 default ON. That artifact is superseded; the current safe candidate needs a fresh MPP build and DEX inspection. Expected patch count is 129 / 87 default ON; exact size/hash are pending.
-- MPP has 11 runtime extension payloads: blue, brave, bravemonkey, e171, exacttimes, exp2b, Vivaldi extension, Beeper GmsCore, hevalcontrols, videodownloader, zahid-exr. Removed signature/proteus/kveld/ru payloads are absent.
-- The preceding candidate class-definition scan found none of the audited PairIP, entitlement unlock, signature-spoof, VPN-mask, Widevine/DRM-spoof, Play-Billing-neutralization, or certificate-trust-bypass class names. The GmsCore/MicroG metadata code was a later discovered exception and has now been removed; the current candidate still requires a fresh DEX scan. Vivaldi MPE has no VpnMask/WindowMask. e171 MPE has no compile-only Android/Chromium stubs.
-- Important scope: the Siendu browser case uses an intercepted synthetic `def.siendu.com` fixture, not the live website. Real-site behaviour remains unverified.
-- Patch-time tests against the supported stock APKs and Android 16 arm64 clone/device runtime tests have not yet been performed for this candidate. Do not tag or release until those manual gates pass.
-
+- Latest candidate PR head: `08a808e732c1d67a6e219bb18cb19ae0c5b56bdb` (PR #9).
+- CI run #51688266830: Node userscript regression tests passed; root script and bundled resource byte-parity check passed at version 1.5.1.
+- CI run #51688266884: headless Chromium wall fixture passed 8/8, including the dedicated synthetic Siendu cleaner case that keeps the Proceed control visible.
+- CI run #51688266853: patch-list generation, `:patches:buildAndroid`, and the explicit `classes.dex` verification passed.
+- Exact final candidate MPP: `patches-1.2.2.mpp`, **3,090,346 bytes**, SHA-256 `53f6fb8a6b102875ef90f9ed74a84ee67bd73fbced311858c226ae5666714387`.
+- MPP contains **862 archive entries**, `classes.dex` (1,834,920 bytes), and DEX header `class_defs_size=1332`.
+- Generated patch inventory: **129 patches / 87 default ON**.
+- Runtime MPE count: **10** — blue, brave, bravemonkey, e171, exacttimes, exp2b, Vivaldi `extension.mpe`, hevalcontrols, videodownloader and zahid-exr. No `gmscore.mpe`, `signature.mpe`, `proteus.mpe`, `kveld.mpe` or `ru.mpe`.
+- The exact `classes.dex` contains no `SPOOFED_PACKAGE_SIGNATURE`, `SPOOFED_PACKAGE_NAME` or `BEEPER_SIGNATURE_SHA1` strings. Class-definition scans across the MPP and all 10 MPEs found none of the audited PairIP, premium-entitlement unlock, signature-spoof, VPN-mask, Widevine/DRM-spoof, Play-Billing-neutralization or certificate-bypass classes.
+- e171 MPE has its four runtime helpers plus generated `R` entries and no compile-only Chromium `Profile`/`ProfileManager` or Android stub classes. Vivaldi MPE has no `VpnMask`/`WindowMask`.
+- Heval Controls remains prebuilt. Its upstream source was inspected: the DEX string `premium` is an icon key mapped to a star by `Icons.java`, not a purchase/entitlement gate. The upstream source is not vendored, so it is not claimed to be fully source-reproducible.
+- Other remaining upstream MPEs/native libraries are still prebuilt; DEX/class-name scans are not equivalent to full upstream source audits or a formal security proof. See `PREBUILT.md`.
+- Important scope: the Siendu browser case uses an intercepted synthetic `def.siendu.com` fixture, not the live website. Live-site/network/timer/final-token behaviour remains unverified.
+- Patch-time tests against the supported stock APKs and Android 16 arm64 clone/device runtime tests have **not** been performed for this candidate. Do not tag or release until those manual gates pass.
 
 ## Beeper GmsCore signature metadata removed
 
