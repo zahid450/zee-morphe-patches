@@ -22,6 +22,14 @@ async function newAntiAntiPage(browser) {
   return page;
 }
 
+async function newCombinedPage(browser) {
+  const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+  await page.setContent("<!doctype html><html><head></head><body><main id='content'>Visible content</main></body></html>");
+  await page.addScriptTag({ content: script });
+  await page.addScriptTag({ content: antiAntiScript });
+  return page;
+}
+
 async function waitForSweep(page) {
   // MutationObserver debounce is 500ms; allow an extra event-loop margin.
   await page.waitForTimeout(850);
@@ -324,7 +332,41 @@ async function evaluate(page, expression) {
       await page.close();
     }
 
-    console.log(`wall and userscript browser regression: ${passed.length}/14 passed`);
+    // 14. Both installed userscripts must cooperate on the same page.
+    {
+      const page = await newCombinedPage(browser);
+      await page.evaluate(() => {
+        document.body.style.opacity = "0";
+        const wall = document.createElement("div");
+        wall.className = "adblock-overlay";
+        wall.style.cssText = "position:fixed;inset:10%;z-index:9999;background:white";
+        wall.textContent = "Please disable your ad blocker";
+        document.body.append(wall);
+        const backdrop = document.createElement("div");
+        backdrop.className = "modal-backdrop";
+        backdrop.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.82)";
+        document.body.append(backdrop);
+      });
+      await waitForSweep(page);
+      const result = await evaluate(page, () => ({
+        wall: !!document.querySelector(".adblock-overlay"),
+        backdrop: !!document.querySelector(".modal-backdrop"),
+        bodyOpacity: getComputedStyle(document.body).opacity,
+        antiAntiMarker: window.__zeeAntiAnti,
+        wallMarker: window.__exp2AntiAdblock
+      }));
+      assert.deepEqual(result, {
+        wall: false,
+        backdrop: false,
+        bodyOpacity: "1",
+        antiAntiMarker: 1,
+        wallMarker: 1
+      });
+      passed.push("both userscripts cooperate on the same page");
+      await page.close();
+    }
+
+    console.log(`wall and userscript browser regression: ${passed.length}/15 passed`);
     for (const name of passed) console.log(`PASS: ${name}`);
   } finally {
     await browser.close();
