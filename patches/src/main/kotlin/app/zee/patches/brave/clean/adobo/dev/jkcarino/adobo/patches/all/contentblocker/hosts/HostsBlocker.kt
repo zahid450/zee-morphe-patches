@@ -155,17 +155,14 @@ class HostsBlocker private constructor(
                 // 0.0.0.0 example.com     -> example.com
                 // https://example.com/ads -> example.com
                 // http://ads.example.com  -> ads.example.com
-                val host =
-                    extractHost(
-                        trimmed
-                            .substringAfter(SPACE_CHAR)
-                            .trim()
-                    ) ?: continue
-
-                if (host in RESERVED_HOSTNAMES) continue
-
-                if (isHostValid(host)) {
-                    out.add(host.lowercase())
+                // Whitespace-tokenize (space/tab), multiple domains per line:
+                // 0.0.0.0 a.com b.com / 127.0.0.1\tc.com / plain d.com
+                for (token in trimmed.split(Regex("\\s+"))) {
+                    val host = extractHost(token) ?: continue
+                    if (host in RESERVED_HOSTNAMES) continue
+                    if (isHostValid(host)) {
+                        out.add(host.lowercase())
+                    }
                 }
             }
         }
