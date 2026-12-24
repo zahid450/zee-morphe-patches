@@ -1,0 +1,74 @@
+========================================================================
+Zee Morphe Patches — third-party notices
+========================================================================
+
+This project is licensed under the GNU General Public License v3.0
+(GPL-3.0). It contains patch and runtime-extension code derived from the
+GPL-3.0 Morphe patch collections below. Original authors retain their
+copyright; file headers naming the upstream source are preserved.
+Modifications by Zahid Usman (Zee): package renames to zahid.* / exp2x.*,
+retargeting to specific app versions, subset selection, default changes,
+and merging into one bundle.
+
+Morphe NOTICE (GPLv3 Section 7 terms, as received with the upstream code)
+-------------------------------------------------------------------------
+7c. Project Name Restriction: this license does not grant permission to
+use the name "Morphe", or any name, logo, or branding confusingly similar,
+as the name or primary identifying mark of any modified version, fork, or
+derivative work. References to Morphe are permitted solely for descriptive
+compatibility purposes (e.g. "patches for use with Morphe"), provided they
+are accurate, do not suggest authorship by the Morphe project, and appear
+only in a secondary or descriptive context.
+7b. Preservation of notices: derivative works must preserve this NOTICE
+and the attribution notices below and provide them to the software user.
+
+Upstream patch/extension collections (all GPL-3.0 unless noted)
+----------------------------------------------------------------
+- heval99/Heval-Morphe-Patches (v3.6.0) — Brave, BraveMonkey userscripts,
+  ExactTimes, Heval Controls, GmsCore support, SignatureSpoof extensions;
+  Brave/Truecaller/etc. patches.
+  - Heval Controls framework is based on SysAdminDoc/HushMessenger
+    (GPL-3.0, commit 5ae3ddf0acb1c56bf2330e5cfcc172df47dfb98f), modified
+    by heval99 on 2026-10-14; per-file headers name the original files.
+  - Brave userscripts (BraveMonkey) are based on
+    Alastor-Kaneki/Morphe-Patches (GPL-3.0-or-later, copyright 2026
+    Alastor Kaneki, commit b99843d), modified by heval99 on 2026-11-23.
+    Parts of its userscript metadata parser, URL families and installer
+    behaviour are adapted from Violentmonkey (MIT, copyright (c) 2017
+    Gerald; full MIT text in heval99's NOTICE, reproduced in the repo
+    history of this file's source).
+- zimza1abim/blue-morphe-patches (v0.7.2) — Brave custom-font/external-
+  downloader/search-icon extension (app.fontism.extension.brave) and the
+  native font engine source (native/brave/font, engine 2.3.3-brave2).
+- kveld9/kveld-morphe-patches (v2.14.0; ChromiumExtension from v1.46.0) —
+  BraveExtension, DisablePlayStoreUpdatesPatch, SpoofSignaturePatch,
+  ChromiumExtension runtime classes; Brave/Vivaldi patches.
+- ineednotitle/Proteus-Patches (v2.5.0, GPL-3.0-only) — InstallSourceHelper
+  and SignatureHookApp runtime classes; Brave privacy/signature patches.
+- Basil-AS/ru-apps-patches (v1.5.0-beta.3) — VpnMask runtime class;
+  VPN-status spoof patches.
+- BlazeFTL/FTL-Patches (v1.43.7.6) — Video Downloader popup extension
+  (app.ftl.extension.videodownloader) and SignatureHookApp
+  (app.ftl.extension.signature); Video Downloader patches.
+- jkennethcarino/adobo, dh6k/morphe-patches, SatanMerde/D-moniakPatches,
+  beepboopmachine/brave-patches, Wagg13/Wagg13Patch_Morphe — patch code
+  as credited in individual file headers.
+
+Third-party libraries (binary or dependency form)
+----------------------------------------------------------------
+- ShadowHook (ByteDance, bytedance/android-inline-hook), MIT License —
+  libshadowhook.so shipped prebuilt; shadowhook.h header vendored with
+  the blue native font source. Copyright (c) ByteDance.
+- AndroidHiddenApiBypass (LSPosed), Apache License 2.0, copyright
+  2021-2025 LSPosed — org.lsposed.hiddenapibypass:hiddenapibypass:4.3,
+  used by the signature extension; obtained from Maven Central, not
+  vendored as a jar.
+
+Source-built and prebuilt binaries (see PREBUILT.md)
+----------------------------------------------------------------
+The ru extension (Basil-AS VpnMask) is built from vendored source in
+extensions/ru/. Until each remaining module in docs/VENDORING.md is wired
+and verified, the bundle still ships their prebuilt runtime extensions
+(.mpe dex files) and native libraries (.so) built by the upstream authors
+above, byte-identical to the shipped merged bundle. Their copyright and
+license terms are as stated here.
