@@ -11,6 +11,7 @@ val chromiumStubsDir = rootProject.file("extension-sources/brave-runtime/e171/st
 val compileChromiumStubs by tasks.registering(JavaCompile::class) {
     source(fileTree(chromiumStubsDir) { include("**/*.java") })
     destinationDirectory.set(layout.buildDirectory.dir("intermediates/chromium-stubs/classes"))
+    classpath = files()
     options.release.set(8)
 }
 
