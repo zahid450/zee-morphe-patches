@@ -32,13 +32,23 @@ jobs:
       # ubuntu-latest ships the Android SDK; the Morphe Gradle plugin needs it
       # for buildAndroid (extensions are Android modules).
       - name: Build bundle
-        run: ./gradlew :patches:buildAndroid --no-daemon --console=plain
+        run: |
+          set -o pipefail
+          ./gradlew :patches:buildAndroid --no-daemon --console=plain 2>&1 | tee build.log
 
       - name: Generate patches list (validates PatchListGenerator)
         run: ./gradlew :patches:generatePatchesList --no-daemon --console=plain
 
       - name: Show bundle
         run: ls -lh patches/build/libs/ && unzip -l patches/build/libs/patches-*.mpp | head -n 60
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
 
       - name: Upload bundle artifact
         uses: actions/upload-artifact@v4

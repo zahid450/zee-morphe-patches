@@ -16,6 +16,14 @@ group = "app.zee"
 // bundle is never "-unspecified" if the properties file is absent.
 version = "1.2.0"
 
+kotlin {
+    compilerOptions {
+        // Heval/proteus-derived sources use context parameters
+        // (same flag as heval99/kveld9/blue upstream builds, GPL-3.0).
+        freeCompilerArgs.add("-Xcontext-parameters")
+    }
+}
+
 patches {
     about {
         name = "Zee Morphe Patches"
