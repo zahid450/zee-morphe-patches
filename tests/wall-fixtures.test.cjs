@@ -76,4 +76,4 @@ assert(r.body._cs.opacity==='1','case9 flash-and-gone restored');
 // 10: named absolute-positioned backdrop is removed after a wall
 w=wall();b=backdrop('rgba(0, 0, 0, 0.9)',{position:'absolute'});
 r=run([w,b]);assert(w.removed&&b.removed,'case10 absolute backdrop');
-console.log('wall fixtures: 10 cases passed');
+console.log('wall fixtures: 10/10 cases passed');
