@@ -1,0 +1,32 @@
+name: Validate repository
+on:
+  push:
+    branches:
+      - main
+      - "review/**"
+      - "fix/**"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check userscript syntax
+        run: |
+          set -euo pipefail
+          for file in userscripts/*.user.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+      - name: Run userscript regression tests
+        run: node --test tests/*.test.cjs
+      - name: Validate JSON files
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            python -m json.tool "$file" >/dev/null
+          done < <(find . -type f -name '*.json' -not -path './.git/*' -print0)
