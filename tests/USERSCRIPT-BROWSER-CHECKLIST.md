@@ -10,3 +10,17 @@ Enable only anti-adblock-wall.user.js 1.5.1 in Brave clone. For each case reload
 7. Use the fixture's timer re-lock button: body is re-hidden after 31 seconds and restored on the next sweep.
 8. move2link/siendu: script inactive there (cleaner owns DOM).
 Record pass/fail per case; Node fixtures (wall-fixtures.test.cjs 8/8) do not replace this.
+
+
+## Move2Link / Siendu flow (separate script)
+
+The generic `anti-adblock-wall.user.js` deliberately excludes `move2link.co` and `siendu.com`. Those hosts are handled by `move2link-siendu-cleaner.user.js`; enabling only the generic wall script will not test or fix those pages.
+
+1. In a Brave clone, enable **Move2Link + Siendu Cleaner** for the Move2Link/Siendu flow.
+2. Open the affected Siendu step page (for example, `def.siendu.com`).
+3. Confirm the access-blocked wall, full-screen promo backdrop and invisible click-under layer disappear.
+4. Confirm the legitimate **Proceed Now** control remains visible and usable.
+5. Wait for the site's own step timer; the cleaner must not skip it or bypass the token flow.
+6. Click Proceed and verify the expected next step/final destination works.
+
+The Chromium CI fixture tests a synthetic `https://def.siendu.com/` page and confirms the wall/promo layers are removed while the Proceed control stays. It does not test the live site's network, timers or final-link token; those require the Android clone check above.
