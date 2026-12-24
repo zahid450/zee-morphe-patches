@@ -15,9 +15,10 @@ jobs:
       - name: Attach ONLY the versioned integrated bundle to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          TAG="${{ inputs.tag }}"
+          TAG="$INPUT_TAG"
           VERSION="${TAG#v}"
           ASSET="bundles/patches-${VERSION}.mpp"
           if [ ! -f "$ASSET" ]; then
