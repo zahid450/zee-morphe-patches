@@ -8,7 +8,7 @@ import org.gradle.api.tasks.bundling.Jar
 val runtimeSourceDir = rootProject.file("extension-sources/brave-runtime/e171/src")
 val chromiumStubsDir = rootProject.file("extension-sources/brave-runtime/e171/stubs/org/chromium")
 val chromiumStubsClassesDir = layout.buildDirectory.dir("intermediates/chromium-stubs/classes")
-val chromiumStubsJarFile = layout.buildDirectory.file("intermediates/chromium-stubs/e171-chromium-stubs.jar").get().asFile
+val chromiumStubsJarFile = layout.buildDirectory.dir("intermediates/chromium-stubs").get().file("e171-chromium-stubs.jar").asFile
 
 val compileChromiumStubs = tasks.register<JavaCompile>("compileChromiumStubs") {
     source(fileTree(chromiumStubsDir) { include("**/*.java") })
@@ -19,7 +19,8 @@ val compileChromiumStubs = tasks.register<JavaCompile>("compileChromiumStubs") {
 
 val chromiumStubsJar = tasks.register<Jar>("chromiumStubsJar") {
     dependsOn(compileChromiumStubs)
-    archiveFile.set(chromiumStubsJarFile)
+    archiveFileName.set("e171-chromium-stubs.jar")
+    destinationDirectory.set(layout.buildDirectory.dir("intermediates/chromium-stubs"))
     from(compileChromiumStubs.map { it.destinationDirectory })
 }
 
