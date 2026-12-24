@@ -3,7 +3,6 @@ package app.template.patches.beeper.experimental
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
-import app.template.patches.beeper.premium.SdkAccountCapsFingerprint
 import app.template.patches.shared.Constants.COMPATIBILITY_BEEPER
 import app.template.patches.shared.addInstructionsAtControlFlowLabelChecked
 import app.template.patches.shared.addInstructionsChecked
@@ -93,94 +92,6 @@ val hidePopoversPatch = bytecodePatch(
         }
         // ConnectMoreAccounts: verified dead/unreachable in 4.70.2, no producer to hook.
     }
-}
-
-@Suppress("unused")
-val enableRemainingFlagsPatch = bytecodePatch(
-    name = "Enable remaining feature flags",
-    description = "Enables undo-send. Polls/delete/disappearing/archive flags are dead columns in 4.70.2.",
-) {
-    compatibleWith(COMPATIBILITY_BEEPER)
-    execute { forceBooleanFlagAndSeed("undo-send", "Enable remaining flags") }
-}
-
-@Suppress("unused")
-val developerToolsPatch = bytecodePatch(
-    name = "Show Developer Tools",
-    description = "Opt-in: shows Developer Tools and enables dev mode. Contains destructive tools; bug reports can send logs/plan to Beeper.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_BEEPER)
-    execute { forceBooleanFlagAndSeed("show-developer-tools", "Developer Tools") }
-}
-
-// Shared flag force+seed, mirroring Enable Premium's proven pattern.
-private fun app.morphe.patcher.patch.BytecodePatchContext.forceBooleanFlagAndSeed(key: String, label: String) {
-    // 1.0.2: drop any stale fingerprint match from an earlier patch run in the same
-    // process (Manager re-patch); re-resolving finds the same mutable method in-run,
-    // so Enable Premium's edits to it are preserved. Same guard GmsCore already uses.
-    SdkAccountCapsFingerprint.clearMatch()
-    val caps = SdkAccountCapsFingerprint.method
-    val insns = caps.implementation!!.instructions.toList()
-    val keyIndex = insns.indexOfFirst {
-        it.opcode == Opcode.CONST_STRING &&
-            ((it as ReferenceInstruction).reference as StringReference).string == key
-    }
-    if (keyIndex < 0) throw PatchException("$label: flag \"$key\" not found")
-    // flow field
-    val fieldIndex = (keyIndex + 1 until minOf(keyIndex + 25, insns.size)).firstOrNull { i ->
-        insns[i].opcode == Opcode.IGET_OBJECT &&
-            ((insns[i] as ReferenceInstruction).reference as FieldReference).definingClass == caps.definingClass
-    } ?: throw PatchException("$label: no flow field after \"$key\"")
-    val field = (insns[fieldIndex] as ReferenceInstruction).reference as FieldReference
-    // write call
-    val callIndex = (keyIndex + 1 until minOf(keyIndex + 32, insns.size)).firstOrNull { i ->
-        val ref = (insns[i] as? ReferenceInstruction)?.reference as? MethodReference
-        insns[i].opcode == Opcode.INVOKE_STATIC && ref != null && ref.returnType == "V" &&
-            ref.parameterTypes.size == 3 && ref.parameterTypes[0].toString() == "Z" &&
-            ref.parameterTypes[2].toString() == "Ljava/lang/Object;"
-    } ?: (keyIndex + 1 until minOf(keyIndex + 32, insns.size)).firstOrNull { i ->
-        val ref = (insns[i] as? ReferenceInstruction)?.reference as? MethodReference
-        insns[i].opcode == Opcode.INVOKE_STATIC && ref != null && ref.name == "valueOf" &&
-            ref.definingClass == "Ljava/lang/Boolean;" &&
-            ref.parameterTypes.map(CharSequence::toString) == listOf("Z")
-    } ?: throw PatchException("$label: no flag write after \"$key\"")
-    val reg = (insns[callIndex] as FiveRegisterInstruction).registerC
-    if (reg > 15) throw PatchException("$label: flag register v$reg >15")
-    caps.addInstructionsAtControlFlowLabelChecked(callIndex, "const/4 v$reg, 0x1")
-    // seed in constructor via flow setter discovered after max-accounts
-    val setterIndex = run {
-        val mk = insns.indexOfFirst {
-            it.opcode == Opcode.CONST_STRING &&
-                ((it as ReferenceInstruction).reference as StringReference).string == "max-accounts"
-        }
-        (mk + 1 until minOf(mk + 32, insns.size)).firstOrNull { i ->
-            val ref = (insns[i] as? ReferenceInstruction)?.reference as? MethodReference
-            insns[i].opcode == Opcode.INVOKE_VIRTUAL && ref != null &&
-                ref.definingClass == field.type && ref.returnType == "Z" &&
-                ref.parameterTypes.map(CharSequence::toString) ==
-                listOf("Ljava/lang/Object;", "Ljava/lang/Object;")
-        } ?: throw PatchException("$label: no flow setter")
-    }
-    val setter = (insns[setterIndex] as ReferenceInstruction).reference as MethodReference
-    val init = mutableClassDefBy(caps.definingClass).methods.singleOrNull {
-        it.name == "<init>" && it.parameterTypes.isEmpty()
-    } ?: throw PatchException("$label: SDK constructor not found")
-    val rc = init.implementation?.registerCount ?: throw PatchException("$label: ctor no impl")
-    if (rc < 4) throw PatchException("$label: ctor registers $rc")
-    val thisReg = rc - 1
-    val initInsns = init.implementation!!.instructions.toList()
-    val ret = initInsns.lastIndex
-    if (initInsns[ret].opcode != Opcode.RETURN_VOID) throw PatchException("$label: ctor no return-void end")
-    init.requireNoBranchTargetAt(ret, "$label flag seed")
-    init.addInstructionsChecked(
-        ret,
-        "iget-object v0, v$thisReg, ${field.definingClass}->${field.name}:${field.type}\n" +
-            "const/4 v1, 0x0\n" +
-            "sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;\n" +
-            "invoke-virtual {v0, v1, v2}, ${field.type}->${setter.name}" +
-            "(Ljava/lang/Object;Ljava/lang/Object;)Z",
-    )
 }
 
 // ---- Screenshot privacy ----
