@@ -44,11 +44,26 @@ jobs:
 
       - name: Show bundle
         run: |
-          ls -lh patches/build/libs/
-          unzip -l patches/build/libs/patches-*.mpp > bundle-contents.txt
-          cat bundle-contents.txt
-          echo "::notice::Bundle contents: $(grep -cE 'extensions/.*\.mpe' bundle-contents.txt) mpe, $(grep -cE '\.user\.js' bundle-contents.txt) userscripts, $(grep -cE '\.so$' bundle-contents.txt) native libs"
-          python3 -c "import json; d=json.load(open('patches-list.json')); p=d['patches']; print('::notice::patches-list.json version', d['version'], 'patches', len(p), 'default ON', sum(1 for x in p if x['default']))"
+          ls -lh patches/build/libs/ || true
+          python3 - <<'PYEOF' || true
+          import zipfile, glob, json, os
+          mpp = sorted(glob.glob('patches/build/libs/patches-*.mpp'))[-1]
+          names = zipfile.ZipFile(mpp).namelist()
+          print(mpp, len(names), 'entries')
+          for n in names:
+              if not n.endswith('.class'):
+                  print(' ', n)
+          print('::notice::Bundle', os.path.basename(mpp),
+                sum(1 for n in names if n.startswith('extensions/') and n.endswith('.mpe')), 'mpe,',
+                sum(1 for n in names if n.endswith('.user.js')), 'userscripts,',
+                sum(1 for n in names if n.endswith('.so')), 'native libs,',
+                sum(1 for n in names if n.endswith('.class')), 'classes')
+          for cand in ['patches-list.json', '../patches-list.json', 'patches/patches-list.json']:
+              if os.path.exists(cand):
+                  d = json.load(open(cand)); p = d.get('patches', [])
+                  print('::notice::patches-list', cand, 'version', d.get('version'),
+                        'patches', len(p), 'default ON', sum(1 for x in p if x.get('default')))
+          PYEOF
 
       - name: Upload build log
         if: always()
