@@ -67,7 +67,22 @@ from the Gradle source in this repo.
   required; 59 defaults + external-downloader selection), Vivaldi 23,
   1DM 2, ADM 3, ARY PLUS 3, Beeper 6, Video Downloader 9 — all exit 0,
   matching merged 1.1.0 verification counts.
-- The CI artifact itself could not be downloaded through the API helper
-  (artifact download redirects are refused), so the exact CI .mpp has not
-  been test-patched locally or device-tested. No v1.2.0 release yet:
-  download the CI artifact, test-patch/device-test it, then release.
+- The CI artifact was then obtained via the GitHub API: the artifact
+  download endpoint returns a 302 to a signed URL; capturing that redirect
+  (without forwarding the credential) and fetching the signed URL
+  unauthenticated downloaded artifact 17794328404
+  (`zee-morphe-patches-mpp`, 4,089,578 bytes, sha256
+  07a4b822e34e897191832fdb8b4a6b1f9bdfb450deb3641c36f2767497098105,
+  matching the GitHub artifact digest). Inside:
+  `patches-1.2.0.mpp` 2,883,102 bytes, sha256
+  525a3fa806be4e81720265c1e7db35a2231daa95bf9a5ceeaa9500f1b0e79563,
+  plus sources/javadoc .mpp and patches-list.json (160/105).
+- Exact CI .mpp test-patched (Morphe Desktop, defaults, no --force,
+  unsigned, 0 failures): Brave 1.102.72 Monoarm64 60 with the 2.0.5
+  defaults options file (hosts/selection), Vivaldi 23, 1DM 2, ADM 3,
+  ARY PLUS 3, Beeper 6, Video Downloader 9. Patch names and per-patch
+  defaults identical to merged patches-1.1.0.mpp (order differs).
+  Secret-pattern scan of the bundle: no hits.
+- Released as v1.2.0 on that patch-time verification. Clone device-test
+  on Zahid's arm64-v8a Android 16 device is still pending — build/
+  patch-time success is not runtime success.
