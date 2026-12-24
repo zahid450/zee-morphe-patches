@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-Adblock Wall Off (Experimental 2)
 // @namespace    zahid.exp2
-// @version      1.5.2
+// @version      1.5.3
 // @description  Removes anti-adblock walls, restores hidden/blurred/black content and unlocks scroll only when a wall was found, spoofs detection globals. Ads stay blocked.
 // @match        *://*/*
 // @exclude      *://*.janitorai.com/*
@@ -184,8 +184,23 @@
       killBackdrops(false);
     }catch(e){}
   }
+  function hasVisibleInteractiveDialog(){
+    try{
+      return [...document.querySelectorAll(
+        'dialog[open],[role="dialog"],[role="alertdialog"],[aria-modal="true"]'
+      )].some(el=>{
+        const cs=getComputedStyle(el), rect=el.getBoundingClientRect();
+        if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<0.1||
+           rect.width<1||rect.height<1) return false;
+        return !!el.querySelector('form,input,button,a,[role="button"]');
+      });
+    }catch(e){ return false; }
+  }
   function contentHidden(){
     try{
+      // A legitimate interactive modal can hide its underlying page.
+      // Do not interpret that page-level hidden state as a reappeared wall.
+      if(hasVisibleInteractiveDialog()) return false;
       const els=[document.body,document.querySelector('main,[role="main"],article,#content')];
       return els.some(el=>{
         if(!el) return false;
