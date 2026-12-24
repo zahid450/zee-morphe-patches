@@ -14,7 +14,7 @@ group = "app.zee"
 
 // Bundle version. Kept in sync with gradle.properties; pinned here so the
 // bundle is never "-unspecified" if the properties file is absent.
-version = "1.2.1"
+version = "1.2.2"
 
 kotlin {
     compilerOptions {
