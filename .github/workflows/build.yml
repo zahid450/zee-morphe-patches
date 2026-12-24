@@ -34,7 +34,10 @@ jobs:
       - name: Build bundle
         run: |
           set -o pipefail
-          ./gradlew :patches:buildAndroid --no-daemon --console=plain 2>&1 | tee build.log
+          if ! ./gradlew :patches:buildAndroid --no-daemon --console=plain 2>&1 | tee build.log; then
+            echo "::error::$(tail -n 60 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
 
       - name: Generate patches list (validates PatchListGenerator)
         run: ./gradlew :patches:generatePatchesList --no-daemon --console=plain
