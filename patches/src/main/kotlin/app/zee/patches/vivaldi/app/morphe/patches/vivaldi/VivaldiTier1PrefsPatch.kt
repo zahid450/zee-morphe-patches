@@ -368,8 +368,8 @@ val vivaldiNoTranslateAutofillPatch = bytecodePatch(
 @Suppress("unused")
 val vivaldiSecureDnsPatch = bytecodePatch(
     name = "SafeSearch Always Off + Resilient Secure DNS",
-    description = "Single DNS owner: sets Secure DNS secure mode with 8 DoH resolvers (Cloudflare/Google/Quad9 (malware-blocking filtered)/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb) so network DNS cannot lock SafeSearch on (forcesafesearch) and one blocked resolver does not break resolution. Write-once logic: your own provider or later Secure DNS change in settings is respected. HONEST LIMIT: if the network blocks DoH endpoints, sites may fail in secure mode - set Settings Secure DNS back to Automatic/Off or use a VPN. Disabling later does NOT revert written values.",
-    default = true,
+    description = "OPT-IN, default OFF. Overrides network-enforced SafeSearch using Secure DNS with public DoH resolvers. This may bypass family, school or network content-filtering policies. Write-once logic respects your own provider and later setting changes; disabling later does NOT revert written values.",
+    default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_VIVALDI)
     execute {
