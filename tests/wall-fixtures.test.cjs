@@ -1,5 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const src=fs.readFileSync(__dirname+'/../userscripts/anti-adblock-wall.user.js','utf8');
+const bundledSrc=fs.readFileSync(__dirname+'/../patches/src/main/resources/anti-adblock-wall.user.js','utf8');
+assert.strictEqual(bundledSrc,src,'the .mpp resource must match the reviewed userscript source');
 class El{
  constructor(tag,opts={}){this.tagName=tag.toUpperCase();this.children=opts.children||[];this.textContent=opts.text||'';
   this.className=opts.className||'';this.id=opts.id||'';this.parentElement=opts.parent||null;this.shadowRoot=null;
