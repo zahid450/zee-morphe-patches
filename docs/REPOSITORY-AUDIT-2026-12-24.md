@@ -18,14 +18,15 @@ Reviewed:
 2. **README consistency.** Clarified that the integrated bundle is the primary Morphe source, per-app bundles are fallback downloads, and the integrated bundle's patch-time verification is distinct from per-app runtime testing.
 3. **Userscript troubleshooting.** Added guidance to test overlapping userscripts one at a time rather than enabling all broad-scope scripts together.
 
-## Findings requiring follow-up
+## Findings and fixes on this branch
 
 ### High priority — userscript lifecycle and scope
 
-- **General Anti-Anti-Adblock idempotence guard is broken.** In `anti-anti-adblock.user.js`, the assignment to `window.__zeeAntiAnti` appears after a `//` comment on the same line as the early-return guard. It is therefore commented out, so the script never sets its own guard. Re-injection can repeat prototype wrapping and observers.
-- **Anti-Adblock Wall keeps a sticky state.** `killed` is declared outside `sweep()` and set to `true`, but is not reset at the start of later sweeps. After one wall is detected, later sweeps continue to run the unlock path even when no wall remains.
-- **Backdrop removal is not gated by wall detection.** `killBackdrops()` is called on every sweep before the `killed || wallFound` check. Its broad full-screen dark/blur/modal heuristic can remove legitimate overlays unrelated to ad-block detection.
-- **Hidden-content heuristic can over-trigger.** `contentHidden()` treats generic hidden/transparent/blurred main content as evidence of an anti-adblock wall. Sites legitimately hide content during loading, transitions, consent flows, or app state changes.
+- **Fixed: General Anti-Anti-Adblock idempotence guard.** The initialization assignment was accidentally commented out on the same line as the early-return guard. It now sets `window.__zeeAntiAnti` explicitly before installing wrappers.
+- **Fixed: XHR wrapper idempotence.** Both wrapped `XMLHttpRequest.open` and `send` functions now carry the `__zeeWrapped` marker, matching the existing fetch/DOM insertion guards.
+- **Fixed: Anti-Adblock Wall sticky state.** The `killed` flag is now local to each `sweep()`, so one detected wall cannot keep triggering restoration on later sweeps.
+- **Fixed: unconditional backdrop removal.** Backdrops are first inspected without removal. An orphan backdrop only counts as a recovery signal when page content is also hidden; actual backdrop removal happens inside `unlock()`, after a wall signal has been established.
+- **Remaining limitation:** `contentHidden()` is still a heuristic. The combined hidden-content + orphan-backdrop condition is narrower than hidden-content alone, but can still misclassify a site that intentionally hides its main content behind a full-screen dark/blurred modal. The browser fixture below includes this negative case and should be run before merging.
 
 ### Medium priority — overlapping global scripts
 
@@ -51,7 +52,10 @@ Reviewed:
 ## Verification status
 
 - Repository metadata and source files: inspected through the connected GitHub repository.
-- Release workflow and README: edited on this branch only.
-- JavaScript syntax/runtime: not executed in a browser or local JS runtime during this audit.
+- Release workflow, README, and userscript fixes: committed on this branch only.
+- Structural regression tests: added under `tests/userscripts-regression.test.cjs`; GitHub Actions is configured to run them.
+- Browser fixture: added at `tests/fixtures/userscript-regression.html` for wall recovery, orphan-backdrop recovery, ordinary modal preservation, and hidden-content/modal negative cases. Serve the repository over localhost and run one userscript at a time.
+- GitHub Actions results: pending; do not treat test files existing as proof the workflow passed.
+- Actual Brave/Android runtime: not tested in this session. The fixture must still be exercised in a real browser, especially the black-screen recovery case.
 - `.mpp` compilation, patch application, and Android runtime behavior: not tested.
 - `main`: unchanged by this review branch.
