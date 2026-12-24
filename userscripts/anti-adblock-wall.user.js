@@ -125,7 +125,19 @@
     if(!m) return 0;
     return m[1]===undefined?1:parseFloat(m[1]);
   }
-  function isDark(c){ return /^rgba?\(\s*(0|[0-9]|[1-9][0-9]|1[0-2][0-9])\s*,\s*(0|[0-9]|[1-9][0-9]|1[0-2][0-9])\s*,\s*(0|[0-9]|[1-9][0-9]|1[0-2][0-9])\b/.test(c||''); }
+  function rgbChannels(c){
+    const m=/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/.exec(c||'');
+    return m?[Number(m[1]),Number(m[2]),Number(m[3])]:null;
+  }
+  function isDark(c){
+    const rgb=rgbChannels(c);
+    return !!rgb&&rgb.every(v=>v<=129);
+  }
+  function isGrey(c){
+    const rgb=rgbChannels(c);
+    return !!rgb&&Math.max(...rgb)-Math.min(...rgb)<=24&&
+      (rgb[0]+rgb[1]+rgb[2])/3<=190;
+  }
   function killBackdrops(orphan){
     let removed=0;
     try{
@@ -140,9 +152,12 @@
         const a=bgAlpha(cs.backgroundColor), dark=isDark(cs.backgroundColor);
         const blurred=(cs.backdropFilter&&cs.backdropFilter!=='none')||
                       (cs.webkitBackdropFilter&&cs.webkitBackdropFilter!=='none');
+        // A blurred layer must be neutral grey; coloured app overlays
+        // are not evidence of an anti-adblock backdrop.
+        const greyBlur=isGrey(cs.backgroundColor)&&blurred;
         const qualifies=orphan
-          ? (dark&&a>=0.85)||(blurred&&a>=0.5)
-          : (dark&&a>=0.3)||(blurred&&a>=0.3);
+          ? (dark&&a>=0.85)||(greyBlur&&a>=0.5)
+          : (dark&&a>=0.3)||(greyBlur&&a>=0.3);
         if(qualifies){ kill(el); removed++; }
       });
     }catch(e){}
