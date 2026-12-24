@@ -21,17 +21,12 @@ val chromiumStubsJar by tasks.registering(Jar::class) {
     from(compileChromiumStubs.map { it.destinationDirectory })
 }
 
-plugins {
-    // The Morphe settings plugin discovers each directory under extensions/.
-}
-
 extension {
     name = "extensions/e171.mpe"
 }
 
 android {
     namespace = "zee.brave.e171"
-
     sourceSets.getByName("main").java.srcDir(runtimeSourceDir)
 }
 
