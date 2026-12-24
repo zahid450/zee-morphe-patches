@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" alt="Zee Morphe Patches" width="100%">
 </p>
 
-> **v1.1.0 — one integrated bundle.** This repo is now a single Morphe source: add it once and Morphe Manager downloads `patches-1.1.0.mpp` (160 patches for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper, Video Downloader) automatically. Per-app bundles in `bundles/` are legacy. Verified on my arm64-v8a android 16 device.
+> **v1.1.0 — integrated bundle.** Add this repository once as a Morphe source; Morphe Manager downloads `patches-1.1.0.mpp` (160 patches across seven apps). Standalone per-app bundles remain available as fallback downloads. Per-app runtime testing was performed on an arm64-v8a Android 16 device; the integrated bundle has patch-time verification, but its runtime verification should be reported separately.
 
 
 <p align="center">
@@ -36,7 +36,7 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 > **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
 
 > [!NOTE]
-> This repository is a **single integrated Morphe source** (`patches-1.1.0.mpp`, 160 patches). Per-app bundles remain in the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as legacy downloads. Add this repo as a source to track releases. A single merged bundle is planned. Patch source code publication is also pending — bundles ship in [`bundles/`](bundles/) and releases for now.
+> This repository's primary distribution is the **integrated Morphe source** (`patches-1.1.0.mpp`, 160 patches). Standalone per-app bundles remain in [`bundles/`](bundles/) and the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as fallback downloads. The Kotlin/Java patch source and a reproducible build project are not yet published; the repository currently distributes compiled bundles and userscripts.
 
 ## ✨ Highlights
 
@@ -124,7 +124,7 @@ In [`userscripts/`](userscripts/) for Brave's built-in Userscripts tab:
 ## 📲 How to install
 
 1. Install [Morphe Manager](https://morphe.software) on your Android device.
-2. Tap **Add to Morphe** above, or download the `.mpp` for your app from the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) and import it as a local source.
+2. Tap **Add to Morphe** above to use the integrated source. Alternatively, download a standalone per-app `.mpp` from the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) and import it as a local source.
 3. Get a clean, supported version of the target app (exact versions in the table). **Never patch an already-patched APK.**
 4. Select the patches — defaults are the tested set — then patch and install. Uninstall the original first unless you patch a clone, because the signature changes.
 5. Keep the bundle file: updating a patched app means patching the new stock version again.
@@ -141,7 +141,7 @@ No. Morphe patches the APK on-device and you install the result like any app.
 <details>
 <summary><b>Why per-app bundles instead of one?</b></summary>
 
-Each bundle targets one app version exactly, which keeps fingerprints strict and failures loud. A merged bundle is planned once the collection stabilises.
+The integrated source is the primary option and combines patches for all seven supported apps. The standalone per-app bundles are retained as fallback downloads for users who prefer to import only one app's patches.
 
 </details>
 
@@ -173,7 +173,7 @@ No. Anything validated on a server (cloud sync, server-checked subscriptions) ca
 | Fingerprint mismatch | Wrong app version or already-patched APK. Use clean stock at the target version. |
 | App crashes on open | Test defaults only in a clone. Note which extra patches were ON. |
 | Ads still show | Check the app's own bundle is selected and universal duplicates are OFF. |
-| Black screen on a download site | Enable the userscripts; if still black, turn Shields off for that site only. |
+| Black screen on a download site | Test one relevant userscript at a time. The general and wall scripts overlap on many sites; use the Move2Link cleaner only on its supported domains. If the site still fails, disable the scripts and test Shields settings for that site separately. |
 | Still stuck | [Open an issue](https://github.com/zahid450/zee-morphe-patches/issues/new/choose) with app version, bundle version, selected patches and a crash log. |
 
 ## 🤝 Contributing
