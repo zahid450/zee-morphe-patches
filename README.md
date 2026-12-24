@@ -2,6 +2,9 @@
   <img src="assets/banner.svg" alt="Zee Morphe Patches" width="100%">
 </p>
 
+> **v1.1.0 — one integrated bundle.** This repo is now a single Morphe source: add it once and Morphe Manager downloads `patches-1.1.0.mpp` (160 patches for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper, Video Downloader) automatically. Per-app bundles in `bundles/` are legacy. Verified on my arm64-v8a android 16 device.
+
+
 <p align="center">
   <a href="https://github.com/zahid450/zee-morphe-patches/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/zahid450/zee-morphe-patches?style=for-the-badge&logo=github"></a>
   <a href="https://github.com/zahid450/zee-morphe-patches/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/zahid450/zee-morphe-patches/total?style=for-the-badge&logo=github"></a>
