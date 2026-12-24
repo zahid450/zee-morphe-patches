@@ -5,10 +5,20 @@
 <button onclick="add('rgba(0,0,0,0.1)')">2b low-alpha overlay</button>
 <button onclick="wall()">3 wall</button>
 <button onclick="document.body.style.opacity=0;add('rgba(150,150,150,0.6)','blur(8px)')">4 grey-blur+hidden</button>
-<button onclick="add('rgba(0,0,0,0.9)')">5 near-opaque orphan (click after wall)</button>
+<button onclick="flashAndHide()">5 flash-and-gone hidden content</button>
+<button onclick="add('rgba(0,0,0,0.9)')">6 near-opaque orphan (click after wall)</button>
+<button onclick="setTimeout(()=>document.body.style.opacity=0,31000)">7 timer re-lock (31s)</button>
 <script>
 function add(bg,blur){const d=document.createElement('div');d.className='modal-backdrop';
 d.style.cssText=`position:fixed;inset:0;background:${bg};${blur?`backdrop-filter:${blur}`:''}`;document.body.append(d);}
 function wall(){const d=document.createElement('div');d.className='adblock-overlay';
 d.style.cssText='position:fixed;inset:20%;background:#fff';d.textContent='Please disable your ad blocker';document.body.append(d);}
+
+function flashAndHide(){
+  document.body.style.opacity=0;
+  const d=document.createElement('div');d.className='adblock-overlay';
+  d.style.cssText='position:fixed;inset:20%;background:#fff';
+  d.textContent='Please disable your ad blocker';document.body.append(d);
+  setTimeout(()=>d.remove(),50);
+}
 </script>
