@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="76" viewBox="0 0 480 76" role="img" aria-label="Add to Morphe">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.45" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E40AF"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-40%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E3A8A" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="474" height="70" rx="18" fill="url(#g)" filter="url(#s)"/>
+  <rect x="3" y="3" width="474" height="34" rx="18" fill="#FFFFFF" opacity="0.14"/>
+  <circle cx="48" cy="38" r="22" fill="#FFFFFF" opacity="0.18"/>
+  <path d="M48 26v24M36 38h24" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <text x="84" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="1.5" fill="#FFFFFF">ADD TO MORPHE</text>
+  <text x="85" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4" fill="#DBEAFE">Tap to add Zee Morphe Patches as a source</text>
+</svg>
