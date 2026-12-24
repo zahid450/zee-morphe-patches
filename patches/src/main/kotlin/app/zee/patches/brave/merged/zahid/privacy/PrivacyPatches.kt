@@ -438,7 +438,7 @@ val speedDefaultsPatch = bytecodePatch(
 val noTranslateAutofillPatch = bytecodePatch(
     name = "No Translate/Autofill Cloud",
     description = "Page translate and autofill profile/credit-card features off, so page content and form data are not offered to cloud services. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
-    default = false, // Zahid 25 Dec: general default OFF, opt-in
+    default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
     extendWith("extensions/zahid-exr.mpe")
