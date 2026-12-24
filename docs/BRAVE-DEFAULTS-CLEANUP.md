@@ -13,10 +13,11 @@ Overlap: both wrote the SAME pref (`dns_over_https.templates`) — duplicate
 ownership, order-dependent. Difference: SafeSearch set mode+templates
 (write-once); Site Access only upgraded templates when mode already secure,
 plus ECH flags.
-**Resolution:** SafeSearch patch is now single DNS owner with all 8 resilient
-unfiltered resolvers merged in (AdGuard **unfiltered** subdomain, not the
-ad-blocking default). Site Access renamed **Site Access (ECH)**, DNS helper
-removed, ECH kept. No function lost.
+**Resolution (single owner, both tasks):** one patch **SafeSearch Always Off +
+Site Access (ECH + Resilient Secure DNS)** owns all three tasks: SafeSearch-off,
+8 resilient unfiltered resolvers (AdGuard **unfiltered** subdomain), and ECH
+feature hooks (applySiteAccessEch merged into owner execute, e171 runtime).
+Separate Site Access patch removed. No function lost.
 
 ## Duplicates — exact names, same work?
 Each pair = one Brave-dedicated patch + one shared Brave+Vivaldi patch, both
@@ -43,7 +44,25 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
 
 ## Counts
 - Before: 160 patches / 105 default ON; Brave-compatible 75 / 64 default ON.
-- After: **159 patches / 102 default ON**; Brave-compatible **71 / 58 default ON**
-  (Social removed −1/−1, Anti-Adblock OFF −1, Cookies OFF −1, shared-3 Brave
-  compatibility removed −3 Brave patches/−3 Brave defaults; Vivaldi unchanged).
+- After: **158 patches / 101 default ON**; Brave-compatible **70 / 57 default ON**
+  (Social removed −1/−1, Site Access merged into owner −1/−1, Anti-Adblock OFF −1,
+  Cookies OFF −1, shared-3 Brave compatibility removed −3 Brave/−3 defaults;
+  Vivaldi unchanged).
 - No premium/security patch removed or weakened.
+
+## Master QC (inspect first)
+- Battery: stock Brave 1.102.72 classes2.dex Lji1; onReceive registers=14,
+  holder Lmi1;, status Lhi1; ctor() no-arg fields b:Z c/d/e:D. Shared
+  spec-default logic expects ctor(I) — porting it to Brave would fail loud /
+  crash-risk, so Brave keeps device-verified return-void; Vivaldi keeps
+  spec-default. Unique-function merge NOT done here, documented honestly.
+- Sensor: Brave Block Motion Sensors is superset (hasSensorType+create with
+  JniRawPtr release); shared Guard hasSensorType only. No loss.
+- Share: Strip tracking (clipboard+share-sheet+plain-text hooks) superset of
+  Clean Share URL (share-intent+clipboard). No loss for Brave.
+- ECH merge clash check: owner now extendWith e171 (same extension other
+  Exp2 patches use, already merged in bundle); applySiteAccessEch hooks
+  LibraryLoader only, no pref writes, no clash with SafeSearch helper
+  (different class/method). DNS pref single writer now.
+- Social removal: pref helper id 7 slot freed; other helper ids unchanged.
+- Compile/test-patch: CI branch build (local Gradle daemon socket blocked).
