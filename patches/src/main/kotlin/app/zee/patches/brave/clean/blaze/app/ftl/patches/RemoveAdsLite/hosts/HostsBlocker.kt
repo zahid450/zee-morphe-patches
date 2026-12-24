@@ -145,15 +145,15 @@ class HostsBlocker private constructor(
                 // 0.0.0.0 example.com     -> host=example.com, path=null
                 // https://example.com/ads -> host=example.com, path=/ads
                 // http://ads.example.com  -> host=ads.example.com, path=null
-                val entry = trimmed.substringAfter(SPACE_CHAR).trim()
-                val uri = toUri(entry) ?: continue
-                val host = uri.host?.lowercase() ?: continue
-
-                if (host in RESERVED_HOSTNAMES) continue
-                if (!isHostValid(host)) continue
-
-                val path = uri.path?.takeIf { it.isNotEmpty() && it != "/" }
-                out[host] = path
+                // Whitespace-tokenize (space/tab), multiple domains per line.
+                for (entry in trimmed.split(Regex("\\s+"))) {
+                    val uri = toUri(entry) ?: continue
+                    val host = uri.host?.lowercase() ?: continue
+                    if (host in RESERVED_HOSTNAMES) continue
+                    if (!isHostValid(host)) continue
+                    val path = uri.path?.takeIf { it.isNotEmpty() && it != "/" }
+                    out[host] = path
+                }
             }
         }
 
