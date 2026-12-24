@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-Anti-Adblock (general)
 // @namespace    zahid.antianti
-// @version      1.0.0
+// @version      1.1.0
 // @description  Reusable anti-anti-adblock layer: bait alive, fake ad globals, spoofed ad-script load + bait network success, wall/promo/backdrop removal, unblur. Stealth everywhere; aggressive clean only on allowlisted wall sites (move2link/siendu). Brave privacy defaults stay intact globally.
 // @match        *://*/*
 // @exclude      *://*.janitorai.com/*
@@ -35,7 +35,7 @@
 // Risks: fetch/XHR spoof only for known ad-check URLs; script-load
 // spoof only for known ad hosts; never spoof first-party APIs.
 (function(){'use strict';
-  if(window.__zeeAntiAnti) return; window.__zeeAntiAnti=1;
+  if(window.__zeeAntiAnti) return; // cleaner may set marker first; shims still needed, wrapped-markers prevent doubles window.__zeeAntiAnti=1; window.__zeeDetectionLayerV11=true;
   const HOST=location.hostname;
   const AGGRESSIVE=/(^|\.)(move2link\.co|siendu\.com)$/i.test(HOST);
   const AD_HOST=/(doubleclick|googlesyndication|googleadservices|adservice|pagead|adsbygoogle|adnxs|adsrvr|popads|popcash|propellerads|adsterra|hilltopads|exoclick|juicyads|clickadu|onclickads|onclkds|admaven|bidvertiser|taboola|outbrain|mgid|revcontent)/i;
@@ -45,57 +45,66 @@
   const NEVER=/^(HTML|BODY|MAIN|ARTICLE|HEADER|NAV|FOOTER|FORM)$/;
 
   // --- globals + adsbygoogle stub (script-load check) ---
-  const spoof={canRunAds:true,isAdBlockActive:false,adblock:false,
-    adBlockEnabled:false,hasAdBlocker:false,__adblock:false,
-    adblockDetected:false};
-  for(const k in spoof){try{Object.defineProperty(window,k,
-    {get:(v=>()=>v)(spoof[k]),set(){},configurable:true});}catch(e){}}
+  const spoof={canRunAds:true,isAdBlockActive:false,
+    adBlockEnabled:false,hasAdBlocker:false,adblockDetected:false};
+  for(const k in spoof){try{
+    if(Object.prototype.hasOwnProperty.call(window,k)) continue;
+    Object.defineProperty(window,k,
+    {get:(v=>()=>v)(spoof[k]),set(){},configurable:true,enumerable:false});}catch(e){}}
   try{if(!window.adsbygoogle){const q=[];q.push=()=>1;q.loaded=true;
     Object.defineProperty(window,'adsbygoogle',
       {get:()=>q,set(){},configurable:true});}}catch(e){}
 
   // --- script load spoof: ad script inserted -> fake success ---
   try{
-    const origAppend=Node.prototype.appendChild;
-    Node.prototype.appendChild=function(node){
-      try{
-        if(node&&node.tagName==='SCRIPT'&&AD_HOST.test(node.src||'')){
-          setTimeout(()=>{try{node.dispatchEvent(new Event('load'));
-            if(typeof node.onload==='function')node.onload();}catch(e){}},0);
-          return node; // not inserted: no real ad code runs
-        }
-      }catch(e){}
-      return origAppend.call(this,node);
+    const shim=(name)=>{
+      const orig=Node.prototype[name];
+      if(typeof orig!=='function'||orig.__zeeWrapped) return;
+      const wrapped=function(node){
+        try{
+          if(node&&node.tagName==='SCRIPT'&&AD_HOST.test(node.src||'')){
+            // dispatchEvent('load') also invokes node.onload; calling
+            // it manually too would fire handlers twice (ChatGPT audit).
+            setTimeout(()=>{try{node.dispatchEvent(new Event('load'));}catch(e){}},0);
+            return node; // not inserted: no real ad code runs
+          }
+        }catch(e){}
+        return orig.apply(this,arguments);
+      };
+      wrapped.__zeeWrapped=true; Node.prototype[name]=wrapped;
     };
+    shim('appendChild'); shim('insertBefore');
   }catch(e){}
 
   // --- network bait check: fetch/XHR to ad URL -> fake 200 ---
   try{
     const origFetch=window.fetch;
-    if(origFetch)window.fetch=function(input,init){
+    if(origFetch&&!origFetch.__zeeWrapped){const wf=function(input,init){
       const u=String((input&&input.url)||input||'');
       if(AD_HOST.test(u))return Promise.resolve(
         new Response('',{status:200,statusText:'OK'}));
       return origFetch.apply(this,arguments);
-    };
+    }; wf.__zeeWrapped=true; window.fetch=wf;}
   }catch(e){}
   try{
     const origOpen=XMLHttpRequest.prototype.open;
     const origSend=XMLHttpRequest.prototype.send;
-    XMLHttpRequest.prototype.open=function(m,u){
+    if(!origOpen.__zeeWrapped)XMLHttpRequest.prototype.open=function(m,u){
       this.__zeeAdCheck=AD_HOST.test(String(u||''));
       return origOpen.apply(this,arguments);
     };
-    XMLHttpRequest.prototype.send=function(){
+    if(!origSend.__zeeWrapped)XMLHttpRequest.prototype.send=function(){
       if(this.__zeeAdCheck){
         const xhr=this;
         setTimeout(()=>{try{
-          Object.defineProperty(xhr,'readyState',{get:()=>4});
-          Object.defineProperty(xhr,'status',{get:()=>200});
-          Object.defineProperty(xhr,'responseText',{get:()=>''});
-          if(typeof xhr.onreadystatechange==='function')xhr.onreadystatechange();
-          if(typeof xhr.onload==='function')xhr.onload();
+          const vals={readyState:4,status:200,statusText:'OK',
+            responseText:'',response:'',responseURL:''};
+          for(const k in vals){try{Object.defineProperty(xhr,k,
+            {configurable:true,get:(v=>()=>v)(vals[k])});}catch(e){}}
+          // dispatchEvent invokes on* handlers; do not call them too.
+          xhr.dispatchEvent(new Event('readystatechange'));
           xhr.dispatchEvent(new Event('load'));
+          xhr.dispatchEvent(new Event('loadend'));
         }catch(e){}},0);
         return;
       }
@@ -113,7 +122,7 @@
         b.setAttribute('aria-hidden','true');document.body.appendChild(b);}
       b.style.cssText='position:absolute!important;left:-9999px!important;'+
         'top:0!important;width:300px!important;height:250px!important;'+
-        'display:block!important;visibility:visible!important;opacity:1!important;';
+        'display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;';
     }catch(e){}
   }
   function unhide(el,content){
