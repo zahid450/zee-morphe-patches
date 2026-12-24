@@ -1,3 +1,9 @@
+## Userscripts fixes — 24 Dec 2026
+
+- Anti-Adblock Wall 1.4.1: reset the per-sweep wall-removal state; inspect orphan full-screen backdrops before removal; only remove a detected backdrop during content restoration after a wall signal.
+- General Anti-Anti-Adblock 1.1.1: restore the missing initialization guard and add idempotence markers to XHR wrappers.
+- Added structural regression tests and a browser fixture/manual checklist for black-screen recovery and legitimate-modal preservation. Browser/device verification remains pending.
+
 ## Userscripts audit — 24 Dec 2026
 
 - Anti-Anti-Adblock 1.1.0, Anti-Adblock Wall 1.4.0, Move2Link+Siendu Cleaner 1.2.0: ChatGPT-refined set audited; genuine fixes integrated (double-onload, insertBefore shim, XHR terminal state, scope separation, ad-only meta-refresh), black-screen backdrop/shadow/content-hidden recovery retained.
