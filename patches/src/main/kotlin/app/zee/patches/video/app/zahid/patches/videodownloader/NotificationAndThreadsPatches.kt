@@ -7,6 +7,11 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
+
+private fun Method.literals(): List<Int> =
+    implementation?.instructions?.filterIsInstance<NarrowLiteralInstruction>()
+        ?.map { it.narrowLiteral } ?: emptyList()
 
 @Suppress("unused")
 val hideNotificationPermissionPopupPatch = bytecodePatch(
