@@ -15,5 +15,6 @@ Enable anti-adblock-wall.user.js 1.5.3 and anti-anti-adblock.user.js 1.1.1 in a 
 12. General Anti-Anti-Adblock: a blurred settings/modal overlay on an ordinary website, without a wall or known promo, stays visible.
 13. General Anti-Anti-Adblock: an explicit adblock wall and its dark backdrop are removed.
 14. Inject General Anti-Anti-Adblock twice: no duplicated XHR wrappers; the global guard markers stay set.
-15. move2link/siendu: check the targeted cleaner flow still works (the wall script is excluded on these domains).
+15. Load both userscripts together on a wall page: wall/backdrop removed, content restored, both global markers set.
+16. move2link/siendu: check the targeted cleaner flow still works (the wall script is excluded on these domains).
 Record pass/fail per case; the Node fixtures and headless Chromium suite do not replace this Android browser test.
