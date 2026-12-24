@@ -1,6 +1,14 @@
 # Build the patch bundle (.mpp) from source on every push/PR/tag and attach
 # it as a workflow artifact. This is the source-build CI; releases are cut
-# separately (release.yml attaches bundles/ to a GitHub release).
+# separately (release.yml attaches only bundles/patches-<version>.mpp).
+#
+# ORDER MATTERS (v1.2.0 bug): buildAndroid dexes the jar in place, adding
+# classes.dex that Morphe Manager (Android) requires. generatePatchesList
+# depends on `build` -> `jar`; running it AFTER buildAndroid re-runs jar
+# (its output was mutated) and strips classes.dex, leaving a JVM-only
+# bundle Desktop can load but Manager rejects ("no patches Morphe can
+# load"). So: generatePatchesList FIRST, buildAndroid LAST, then a hard
+# classes.dex gate before upload.
 name: Build patches bundle
 
 on:
@@ -31,7 +39,10 @@ jobs:
 
       # ubuntu-latest ships the Android SDK; the Morphe Gradle plugin needs it
       # for buildAndroid (extensions are Android modules).
-      - name: Build bundle
+      - name: Generate patches list first (validates PatchListGenerator)
+        run: ./gradlew :patches:generatePatchesList --no-daemon --console=plain
+
+      - name: Build bundle (buildAndroid LAST - adds classes.dex)
         run: |
           set -o pipefail
           if ! ./gradlew :patches:buildAndroid --no-daemon --console=plain 2>&1 | tee build.log; then
@@ -39,30 +50,40 @@ jobs:
             exit 1
           fi
 
-      - name: Generate patches list (validates PatchListGenerator)
-        run: ./gradlew :patches:generatePatchesList --no-daemon --console=plain
-
-      - name: Show bundle
+      - name: Verify bundle has classes.dex and stage exact artifact
         run: |
-          ls -lh patches/build/libs/ || true
-          python3 - <<'PYEOF' || true
-          import zipfile, glob, json, os
-          mpp = sorted(glob.glob('patches/build/libs/patches-*.mpp'))[-1]
-          names = zipfile.ZipFile(mpp).namelist()
-          print(mpp, len(names), 'entries')
-          for n in names:
-              if not n.endswith('.class'):
-                  print(' ', n)
-          print('::notice::Bundle', os.path.basename(mpp),
-                sum(1 for n in names if n.startswith('extensions/') and n.endswith('.mpe')), 'mpe,',
-                sum(1 for n in names if n.endswith('.user.js')), 'userscripts,',
-                sum(1 for n in names if n.endswith('.so')), 'native libs,',
-                sum(1 for n in names if n.endswith('.class')), 'classes')
-          for cand in ['patches-list.json', '../patches-list.json', 'patches/patches-list.json']:
-              if os.path.exists(cand):
-                  d = json.load(open(cand)); p = d.get('patches', [])
-                  print('::notice::patches-list', cand, 'version', d.get('version'),
-                        'patches', len(p), 'default ON', sum(1 for x in p if x.get('default')))
+          ls -lh patches/build/libs/
+          python3 - <<'PYEOF'
+          import zipfile, json, os, re, shutil, sys
+          version = None
+          for line in open('gradle.properties'):
+              m = re.match(r'\s*version\s*=\s*(\S+)', line)
+              if m:
+                  version = m.group(1)
+          assert version, 'no version in gradle.properties'
+          mpp = f'patches/build/libs/patches-{version}.mpp'
+          assert os.path.exists(mpp), f'missing {mpp}'
+          z = zipfile.ZipFile(mpp)
+          names = z.namelist()
+          dex = [n for n in names if n == 'classes.dex' or re.fullmatch(r'classes\d+\.dex', n)]
+          print(mpp, len(names), 'entries, dex:', dex,
+                'classes:', sum(1 for n in names if n.endswith('.class')),
+                'mpe:', sum(1 for n in names if n.startswith('extensions/') and n.endswith('.mpe')))
+          if not dex:
+              print('::error::Bundle has NO classes.dex - Morphe Manager cannot load it. '
+                    'buildAndroid must run after generatePatchesList/build.')
+              sys.exit(1)
+          pc = z.read('META-INF/morphe/patch-classes').decode().splitlines()
+          print('patch-classes lines:', len(pc))
+          d = json.load(open('patches-list.json'))
+          p = d.get('patches', [])
+          print('::notice::patches-list version', d.get('version'),
+                'patches', len(p), 'default ON', sum(1 for x in p if x.get('default')))
+          assert d.get('version') == version, (d.get('version'), version)
+          os.makedirs('dist', exist_ok=True)
+          shutil.copy(mpp, f'dist/patches-{version}.mpp')
+          shutil.copy('patches-list.json', 'dist/patches-list.json')
+          print('::notice::Staged dist/patches-%s.mpp with %s' % (version, dex))
           PYEOF
 
       - name: Upload build log
@@ -78,6 +99,6 @@ jobs:
         with:
           name: zee-morphe-patches-mpp
           path: |
-            patches/build/libs/patches-*.mpp
-            patches-list.json
+            dist/patches-*.mpp
+            dist/patches-list.json
           if-no-files-found: error
