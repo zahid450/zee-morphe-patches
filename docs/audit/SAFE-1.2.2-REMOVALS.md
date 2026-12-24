@@ -39,4 +39,6 @@ Some retained settings patches write profile preferences that do not revert when
 5. Test patched clones on Android 16 arm64: startup, login/account state, downloads, privacy settings, push/GmsCore, userscript wall fixture, Vivaldi and Beeper flows.
 6. The anti-adblock userscript 1.5.1 is now synchronized between root source and the bundle resource and has Node + MPP CI coverage. Actual Brave website behaviour still requires the manual Android clone fixture/site test.
 
+The Brave e171 runtime is now a source-built Gradle module in this candidate. Its compile-only Chromium stubs were verified absent from the PR #5 DEX class definitions. The same module configuration is carried into this candidate and must be re-verified by its own CI.
+
 No release tag, GitHub release, or update to the published v1.2.1 branch is made by this candidate branch.
