@@ -21,6 +21,8 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+      - name: Run userscript regression tests
+        run: node --test tests/*.test.cjs
       - name: Validate JSON files
         run: |
           set -euo pipefail
