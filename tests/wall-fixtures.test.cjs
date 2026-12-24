@@ -59,4 +59,4 @@ r.listeners.click();r.flush();assert(b.removed,'case5 grace orphan');
 // 6 after grace expiry orphan stays
 w=wall();const els2=[w];r=run(els2);b=backdrop('rgba(0, 0, 0, 0.9)');els2.push(b);
 r.advance(30000);r.listeners.click();r.flush();assert(!b.removed,'case6 grace expired');
-console.log('wall fixtures: 7/7 pass');
+console.log('wall fixtures: 8/8 pass');
