@@ -6,13 +6,11 @@ import org.gradle.api.tasks.compile.JavaCompile
 
 val runtimeSourceDir = rootProject.file("extension-sources/brave-runtime/e171/src")
 val chromiumStubsDir = rootProject.file("extension-sources/brave-runtime/e171/stubs/org/chromium")
-val chromiumStubsClassesDir = layout.buildDirectory.dir("intermediates/chromium-stubs/classes")
+val chromiumStubsClassesDir = layout.buildDirectory.dir("intermediates/chromium-stubs/classes").get().asFile
 
 val compileChromiumStubs = tasks.register<JavaCompile>("compileChromiumStubs") {
     source(fileTree(chromiumStubsDir) { include("**/*.java") })
     destinationDirectory.set(chromiumStubsClassesDir)
-    // These stubs reference only one another. An explicitly empty classpath
-    // avoids Gradle's unset-classpath validation error.
     classpath = files()
     options.release.set(8)
 }
@@ -31,8 +29,15 @@ configurations.configureEach {
 }
 
 dependencies {
-    // Compile against Brave's injected Profile APIs, but never package the
-    // local stub classes into the runtime extension dex. builtBy orders
-    // compilation without resolving a task-output Provider at configuration time.
+    // This directory is added to javac's compile classpath only. The task
+    // dependency guarantees it exists before javac starts. compileOnly
+    // prevents these local API stubs from entering the packaged dex.
     compileOnly(files(chromiumStubsClassesDir).builtBy(compileChromiumStubs))
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    if (name.endsWith("JavaWithJavac")) {
+        dependsOn(compileChromiumStubs)
+        classpath = files(classpath, chromiumStubsClassesDir)
+    }
 }
