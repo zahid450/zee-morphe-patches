@@ -370,8 +370,8 @@ val web3OffPatch = bytecodePatch(
 @Suppress("unused")
 val safeSearchOffPatch = bytecodePatch(
     name = "SafeSearch Always Off (Secure DNS)",
-    description = "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=Cloudflare/Google/Quad9 DoH, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
-    default = true,
+    description = "OPT-IN, default OFF. Overrides network-enforced SafeSearch by switching to public DNS-over-HTTPS resolvers and setting search-provider SafeSearch preferences. This may bypass family, school or network content-filtering policies. If enabled, your Secure DNS setting is changed once; disabling later does NOT revert written values, so restore Settings > Privacy > Secure DNS manually.",
+    default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
     execute {
