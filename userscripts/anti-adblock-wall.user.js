@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-Adblock Wall Off (Experimental 2)
 // @namespace    zahid.exp2
-// @version      1.3.0
+// @version      1.4.0
 // @description  Removes anti-adblock walls, restores hidden/blurred/black content and unlocks scroll only when a wall was found, spoofs detection globals. Ads stay blocked.
 // @match        *://*/*
 // @exclude      *://*.janitorai.com/*
@@ -20,6 +20,10 @@
 // @exclude      *://*.tiktok.com/*
 // @exclude      *://*.paypal.com/*
 // @exclude      *://*.stripe.com/*
+// @exclude      *://move2link.co/*
+// @exclude      *://*.move2link.co/*
+// @exclude      *://siendu.com/*
+// @exclude      *://*.siendu.com/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
@@ -55,6 +59,7 @@
 (function(){'use strict';
   const BLOCKED=/(^|\.)(janitorai\.com|aistudio\.google\.com|gemini\.google\.com|chatgpt\.com|claude\.ai|facebook\.com|instagram\.com|whatsapp\.com|github\.com|x\.com|twitter\.com|tiktok\.com|paypal\.com|stripe\.com)$/;
   if(BLOCKED.test(location.hostname)) return;
+  if(/(^|\.)(move2link\.co|siendu\.com)$/i.test(location.hostname)) return; // cleaner owns DOM there
   if(window.__exp2AntiAdblock) return;
   window.__exp2AntiAdblock=1;
 
@@ -62,10 +67,11 @@
   // page scripts read them.
   const spoof={canRunAds:true,isAdBlockActive:false,
     adBlockEnabled:false,hasAdBlocker:false};
-  for(const k in spoof){
+  if(!window.__zeeDetectionLayerV11) for(const k in spoof){
     try{
+      if(Object.prototype.hasOwnProperty.call(window,k)) continue;
       Object.defineProperty(window,k,{
-        get:(v=>()=>v)(spoof[k]), set(){}, configurable:true});
+        get:(v=>()=>v)(spoof[k]), set(){}, configurable:true, enumerable:false});
     }catch(e){}
   }
 
@@ -114,7 +120,8 @@
     // covers viewport) after the text wall is gone = the black screen.
     try{
       document.querySelectorAll('div,section,aside').forEach(el=>{
-        if(NEVER_KILL.test(el.tagName||'')||el.children.length>5) return;
+        if(NEVER_KILL.test(el.tagName||'')||el.children.length>8) return;
+        if(el.querySelector&&el.querySelector('form,input,button,a,[role="button"]')) return;
         if((el.textContent||'').trim().length>80) return;
         const cs=getComputedStyle(el);
         if(cs.position!=='fixed') return;
@@ -176,17 +183,17 @@
     return null;
   }
 
-  let killed=false;
+  let killed=false,lastSweep=0;
   function sweep(){
+    const now=Date.now(); if(now-lastSweep<450) return; lastSweep=now;
     if(!document.body||document.hidden) return;
     let wallFound=false;
     try{
       // Cheap pass: elements already named like an adblock wall.
       document.querySelectorAll(
-        'div[id*=adblock i],div[class*=adblock i],section[id*=adblock i],'+
-        'section[class*=adblock i],aside[id*=adblock i],aside[class*=adblock i],'+
-        'dialog[id*=adblock i],dialog[class*=adblock i],'+
-        '[role="alertdialog"][class*=adblock i]'
+        '[id*="adblock" i],[class*="adblock" i],dialog,[role="dialog"],'+
+        '[role="alertdialog"],[class*="overlay" i],[id*="overlay" i],'+
+        '[class*="modal" i],[id*="modal" i]'
       ).forEach(el=>{
         if(NEVER_KILL.test(el.tagName||'')) return;
         const t=(el.textContent||'').slice(0,1000);
