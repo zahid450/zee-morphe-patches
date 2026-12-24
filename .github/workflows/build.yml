@@ -35,7 +35,7 @@ jobs:
         run: |
           set -o pipefail
           if ! ./gradlew :patches:buildAndroid --no-daemon --console=plain 2>&1 | tee build.log; then
-            echo "::error::$({ cat patches/build/reports/animalsniffer/patches.text 2>/dev/null | head -n 40; grep -E -A 15 'FAILURE:|What went wrong' build.log | head -n 25; grep -E '^e: |error:' build.log | head -n 20; } | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            echo "::error::$({ find patches/build/reports -type f 2>/dev/null; cat patches/build/reports/animalsniffer/* 2>/dev/null | head -n 40; grep -E -A 15 'FAILURE:|What went wrong' build.log | head -n 25; grep -E '^e: |error:' build.log | head -n 20; } | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
             exit 1
           fi
 
