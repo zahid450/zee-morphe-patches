@@ -104,9 +104,12 @@ val vivaldiBlockSyncJavaPatch = bytecodePatch(
             definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
             strings = listOf("rate_vivaldi", "default_browser_promo"),
         )
-        val removePrefMethod = fpMain.originalClassDef.methods.firstOrNull {
+        val removePrefCandidates = fpMain.originalClassDef.methods.filter {
             it.parameterTypes == listOf("Ljava/lang/String;") && it.returnType == "V"
-        }?.name ?: throw PatchException("MainSettings remove-preference (String)V method not found")
+        }
+        // Uniqueness enforced (stock 8.3.4192.96: exactly one, Q0);
+        // ambiguous shape must fail loudly, not pick first.
+        val removePrefMethod = removePrefCandidates.singleOrNull()?.name ?: throw PatchException("MainSettings remove-preference (String)V method not found")
         val fpOnStart = Fingerprint(
             definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
             name = "onStart",
