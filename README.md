@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" alt="Zee Morphe Patches" width="100%">
 </p>
 
-> **v1.1.0 — one integrated bundle.** This repo is now a single Morphe source: add it once and Morphe Manager downloads `patches-1.1.0.mpp` (160 patches for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper, Video Downloader) automatically. Per-app bundles in `bundles/` are legacy. Verified on my arm64-v8a android 16 device.
+> **v1.2.0 — one integrated bundle, built from source in CI.** This repo is a single Morphe source: add it once and Morphe Manager downloads `patches-1.2.0.mpp` (160 patches, 105 default ON, for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper, Video Downloader) automatically. Per-app bundles in `bundles/` are legacy. The exact CI bundle was patch-time verified on all 7 target stocks (defaults, no `--force`; Brave with the 2.0.5 defaults/selection options file for hosts). Clone device-test of v1.2.0 on my arm64-v8a Android 16 device is still pending — test in a clone first.
 
 
 <p align="center">
@@ -36,7 +36,7 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 > **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
 
 > [!NOTE]
-> This repository is a **single integrated Morphe source** (`patches-1.1.0.mpp`, 160 patches). Per-app bundles remain in the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as legacy downloads. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
+> This repository is a **single integrated Morphe source** (`patches-1.2.0.mpp`, 160 patches, 105 default ON). Per-app bundles remain in the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as legacy downloads. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
 
 ## ✨ Highlights
 
@@ -191,7 +191,7 @@ If these patches helped you, **star this repo** ⭐ — it helps other users fin
 # bundle: patches/build/libs/patches-1.2.0.mpp
 ```
 
-Requires JDK 21 and the Android SDK; CI (`.github/workflows/build.yml`) builds the bundle on every push and uploads it as an artifact. Patch source is complete (321 Kotlin files, 160 patches / 105 default ON); some runtime extension `.mpe` files are still prebuilt upstream binaries — see [`PREBUILT.md`](PREBUILT.md) for the honest inventory and [`docs/migration/integration-1.2.0.md`](docs/migration/integration-1.2.0.md) for the verification record. A source-built bundle is only released after test-patching all 7 stock apps (defaults, no `--force`) and device testing.
+Requires JDK 21 and the Android SDK; CI (`.github/workflows/build.yml`) builds the bundle on every push and uploads it as an artifact. Patch source is complete (321 Kotlin files, 160 patches / 105 default ON); some runtime extension `.mpe` files are still prebuilt upstream binaries — see [`PREBUILT.md`](PREBUILT.md) for the honest inventory and [`docs/migration/integration-1.2.0.md`](docs/migration/integration-1.2.0.md) for the verification record. v1.2.0 is the first source-built release: the exact CI artifact (run 51652332652) was downloaded, hash-verified and test-patched on all 7 stock apps (defaults, no `--force`) before release; clone device-testing is still pending and stated in the release notes.
 
 ## 🙏 Credits
 
