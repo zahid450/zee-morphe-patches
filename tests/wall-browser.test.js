@@ -5,11 +5,20 @@ const { chromium } = require("playwright");
 
 const scriptPath = path.resolve(__dirname, "../userscripts/anti-adblock-wall.user.js");
 const script = fs.readFileSync(scriptPath, "utf8");
+const antiAntiPath = path.resolve(__dirname, "../userscripts/anti-anti-adblock.user.js");
+const antiAntiScript = fs.readFileSync(antiAntiPath, "utf8");
 
 async function newPage(browser) {
   const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
   await page.setContent("<!doctype html><html><head></head><body><main id='content'>Visible content</main></body></html>");
   await page.addScriptTag({ content: script });
+  return page;
+}
+
+async function newAntiAntiPage(browser) {
+  const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+  await page.setContent("<!doctype html><html><head></head><body><main id='content'>Visible content</main></body></html>");
+  await page.addScriptTag({ content: antiAntiScript });
   return page;
 }
 
@@ -249,7 +258,73 @@ async function evaluate(page, expression) {
       await page.close();
     }
 
-    console.log(`wall browser regression: ${passed.length}/11 passed`);
+    // 11. General Anti-Anti-Adblock must preserve a legitimate blurred modal
+    // on an ordinary site when no wall or promo was detected.
+    {
+      const page = await newAntiAntiPage(browser);
+      await page.evaluate(() => {
+        const modal = document.createElement("div");
+        modal.className = "modal-backdrop";
+        modal.style.cssText = "position:fixed;inset:0;z-index:1000;background:rgba(150,150,150,.6);backdrop-filter:blur(8px)";
+        modal.innerHTML = "<section><p>Privacy settings</p><button>Continue</button></section>";
+        document.body.append(modal);
+      });
+      await waitForSweep(page);
+      assert.equal(await evaluate(page, () => !!document.querySelector(".modal-backdrop")), true);
+      passed.push("Anti-Anti-Adblock preserves unrelated blurred interactive modal");
+      await page.close();
+    }
+
+    // 12. General Anti-Anti-Adblock still removes a real wall and dark backdrop.
+    {
+      const page = await newAntiAntiPage(browser);
+      await page.evaluate(() => {
+        const wall = document.createElement("div");
+        wall.className = "adblock-overlay";
+        wall.style.cssText = "position:fixed;inset:10%;z-index:9999";
+        wall.textContent = "Please disable your ad blocker";
+        document.body.append(wall);
+        const bg = document.createElement("div");
+        bg.className = "modal-backdrop";
+        bg.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.82)";
+        document.body.append(bg);
+      });
+      await waitForSweep(page);
+      const result = await evaluate(page, () => ({
+        wall: !!document.querySelector(".adblock-overlay"),
+        backdrop: !!document.querySelector(".modal-backdrop")
+      }));
+      assert.deepEqual(result, { wall: false, backdrop: false });
+      passed.push("Anti-Anti-Adblock removes a wall-associated dark backdrop");
+      await page.close();
+    }
+
+    // 13. Re-injection is idempotent: globals and XHR wrappers are installed once.
+    {
+      const page = await newAntiAntiPage(browser);
+      await page.evaluate(() => {
+        window.__xhrOpenBeforeSecondRun = XMLHttpRequest.prototype.open;
+        window.__xhrSendBeforeSecondRun = XMLHttpRequest.prototype.send;
+      });
+      await page.addScriptTag({ content: antiAntiScript });
+      const result = await evaluate(page, () => ({
+        marker: window.__zeeAntiAnti,
+        detectionMarker: window.__zeeDetectionLayerV11,
+        openSame: window.__xhrOpenBeforeSecondRun === XMLHttpRequest.prototype.open,
+        sendSame: window.__xhrSendBeforeSecondRun === XMLHttpRequest.prototype.send,
+        openWrapped: XMLHttpRequest.prototype.open.__zeeWrapped === true,
+        sendWrapped: XMLHttpRequest.prototype.send.__zeeWrapped === true
+      }));
+      assert.deepEqual(result, {
+        marker: 1, detectionMarker: true,
+        openSame: true, sendSame: true,
+        openWrapped: true, sendWrapped: true
+      });
+      passed.push("Anti-Anti-Adblock reinjection is idempotent");
+      await page.close();
+    }
+
+    console.log(`wall and userscript browser regression: ${passed.length}/14 passed`);
     for (const name of passed) console.log(`PASS: ${name}`);
   } finally {
     await browser.close();
