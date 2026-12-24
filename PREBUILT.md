@@ -19,14 +19,12 @@ upstream extension source is not vendored in this repo yet:
 | `extensions/brave.mpe`, `extensions/bravemonkey.mpe`, `extensions/exacttimes.mpe`, `extensions/hevalcontrols.mpe` | heval99/Heval-Morphe-Patches (GPL-3.0) |
 | `extensions/exp2b.mpe`, `extensions/e171.mpe`, `extensions/zahid-exr.mpe` | Zee-original Brave runtime; source retained in `extension-sources/brave-runtime/` (manual rebuild, not a Gradle module yet) |
 | `extensions/kveld.mpe` | kveld9/kveld-morphe-patches (GPL-3.0) |
-| `extensions/proteus.mpe` | ineednotitle/Proteus-Patches (GPL-3.0) |
 | `extensions/ru.mpe` | Basil-AS/ru-apps-patches (GPL-3.0) |
-| `extensions/signature.mpe` | Dex union of heval `SignatureSpoof` + BlazeFTL FTL `SignatureHookApp` (both GPL-3.0), as merged in patches-1.1.0 |
 | `extensions/videodownloader.mpe` | BlazeFTL/FTL-Patches (GPL-3.0) |
 | `brave/native/arm64-v8a/libfontism_brave_233.so`, `helium/native/arm64-v8a/libshadowhook.so` | Native helpers shipped with the Brave font patches (upstream binaries) |
 | `*.user.js` (4 files) | Zee userscripts bundled for the Brave Userscripts patch |
 
-All prebuilt files are byte-identical to the shipped merged bundle
+All remaining prebuilt files are byte-identical to the shipped merged bundle
 `patches-1.1.0.mpp` (md5-verified at integration time, 24 Dec 2026).
 Vendoring the upstream extension sources with credit is future work; until
 then this project is **source-complete for patches, partially prebuilt for
