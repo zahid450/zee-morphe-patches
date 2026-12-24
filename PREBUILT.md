@@ -1,12 +1,10 @@
 # Prebuilt inputs (honest inventory)
 
 The patch source in `patches/src/main/kotlin/` is complete and compiles as one
-module. Three extension modules are built from source in this repo:
+module. Two extension modules are built from source in this repo:
 
 - `extensions/vivaldi` -> `extensions/extension.mpe` (Vivaldi runtime;
   `ChromiumExtension.java` by kveld9, GPL-3.0, credit in file)
-- `extensions/beeper` -> `extensions/gmscore.mpe` (heval GmsCore support
-  source, GPL-3.0; also used by the Brave GmsCore patch)
 - `extensions/e171` -> `extensions/e171.mpe` (Zee-original Brave runtime:
   AntiAdblock, DelayedPrefTask2, ParallelDownload, SiteAccess; source is
   retained in `extension-sources/brave-runtime/e171/src/`; compile-only
