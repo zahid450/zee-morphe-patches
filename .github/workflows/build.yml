@@ -43,7 +43,12 @@ jobs:
         run: ./gradlew :patches:generatePatchesList --no-daemon --console=plain
 
       - name: Show bundle
-        run: ls -lh patches/build/libs/ && unzip -l patches/build/libs/patches-*.mpp | head -n 60
+        run: |
+          ls -lh patches/build/libs/
+          unzip -l patches/build/libs/patches-*.mpp > bundle-contents.txt
+          cat bundle-contents.txt
+          echo "::notice::Bundle contents: $(grep -cE 'extensions/.*\.mpe' bundle-contents.txt) mpe, $(grep -cE '\.user\.js' bundle-contents.txt) userscripts, $(grep -cE '\.so$' bundle-contents.txt) native libs"
+          python3 -c "import json; d=json.load(open('patches-list.json')); p=d['patches']; print('::notice::patches-list.json version', d['version'], 'patches', len(p), 'default ON', sum(1 for x in p if x['default']))"
 
       - name: Upload build log
         if: always()
