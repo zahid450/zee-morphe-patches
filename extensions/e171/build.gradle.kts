@@ -3,16 +3,24 @@
 // be included in the packaged extension dex.
 
 import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.api.tasks.bundling.Jar
 
 val runtimeSourceDir = rootProject.file("extension-sources/brave-runtime/e171/src")
 val chromiumStubsDir = rootProject.file("extension-sources/brave-runtime/e171/stubs/org/chromium")
-val chromiumStubsClassesDir = layout.buildDirectory.dir("intermediates/chromium-stubs/classes").get().asFile
+val chromiumStubsClassesDir = layout.buildDirectory.dir("intermediates/chromium-stubs/classes")
+val chromiumStubsJarFile = layout.buildDirectory.file("intermediates/chromium-stubs/e171-chromium-stubs.jar").get().asFile
 
 val compileChromiumStubs = tasks.register<JavaCompile>("compileChromiumStubs") {
     source(fileTree(chromiumStubsDir) { include("**/*.java") })
     destinationDirectory.set(chromiumStubsClassesDir)
     classpath = files()
     options.release.set(8)
+}
+
+val chromiumStubsJar = tasks.register<Jar>("chromiumStubsJar") {
+    dependsOn(compileChromiumStubs)
+    archiveFile.set(chromiumStubsJarFile)
+    from(compileChromiumStubs.map { it.destinationDirectory })
 }
 
 extension {
@@ -29,15 +37,8 @@ configurations.configureEach {
 }
 
 dependencies {
-    // This directory is added to javac's compile classpath only. The task
-    // dependency guarantees it exists before javac starts. compileOnly
-    // prevents these local API stubs from entering the packaged dex.
-    compileOnly(files(chromiumStubsClassesDir).builtBy(compileChromiumStubs))
-}
-
-tasks.withType<JavaCompile>().configureEach {
-    if (name.endsWith("JavaWithJavac")) {
-        dependsOn(compileChromiumStubs)
-        classpath = files(classpath, chromiumStubsClassesDir)
-    }
+    // Use a normal compileOnly JAR dependency with an explicit build task.
+    // Android javac sees Profile/ProfileManager, while the app extension
+    // packaging never dexes these compile-only stub classes.
+    add("compileOnly", files(chromiumStubsJarFile).builtBy(chromiumStubsJar))
 }
