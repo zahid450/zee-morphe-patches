@@ -49,8 +49,15 @@ private val tryBlocksField: Field? = run {
             ) return@firstOrNull false
             val generic = f.genericType as? ParameterizedType ?: return@firstOrNull false
             val arg = generic.actualTypeArguments.firstOrNull() ?: return@firstOrNull false
-            arg.typeName == BuilderTryBlock::class.java.name ||
-                arg.typeName.startsWith("${BuilderTryBlock::class.java.name}<")
+            // Type.getTypeName() is not in Android API 26 (AnimalSniffer);
+            // resolve the class name directly instead. Same semantics:
+            // plain BuilderTryBlock or BuilderTryBlock<...> parameterized.
+            val argName = when (arg) {
+                is Class<*> -> arg.name
+                is ParameterizedType -> (arg.rawType as? Class<*>)?.name
+                else -> null
+            }
+            argName == BuilderTryBlock::class.java.name
         }
         ?.apply { isAccessible = true }
 }
