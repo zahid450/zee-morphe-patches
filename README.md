@@ -36,7 +36,7 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 > **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
 
 > [!NOTE]
-> This repository is a **collection of per-app bundles**, not one merged bundle. Download the exact `.mpp` for your app from the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest), or add this repo as a source to track releases. A single merged bundle is planned. Patch source code publication is also pending — bundles ship in [`bundles/`](bundles/) and releases for now.
+> This repository is a **single integrated Morphe source** (`patches-1.1.0.mpp`, 160 patches). Per-app bundles remain in the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as legacy downloads. Add this repo as a source to track releases. A single merged bundle is planned. Patch source code publication is also pending — bundles ship in [`bundles/`](bundles/) and releases for now.
 
 ## ✨ Highlights
 
