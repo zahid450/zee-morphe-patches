@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" alt="Zee Morphe Patches" width="100%">
 </p>
 
-> **v1.2.0 — one integrated bundle, built from source in CI.** This repo is a single Morphe source: add it once and Morphe Manager downloads `patches-1.2.0.mpp` (160 patches, 105 default ON, for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper, Video Downloader) automatically. Per-app bundles in `bundles/` are legacy. The exact CI bundle was patch-time verified on all 7 target stocks (defaults, no `--force`; Brave with the 2.0.5 defaults/selection options file for hosts). Clone device-test of v1.2.0 on my arm64-v8a Android 16 device is still pending — test in a clone first.
+> **v1.2.1 — one integrated bundle, built from source in CI.** This repo is a single Morphe source: add it once and Morphe Manager downloads `patches-1.2.1.mpp` (160 patches, 105 default ON, for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper, Video Downloader) automatically. v1.2.1 fixes v1.2.0, which Manager could not load (CI bundle was missing `classes.dex`); the release now contains only the integrated bundle. Patch-time verified (list-patches 160/105, ADM test-patch; same patch code as v1.2.0, which was verified on all 7 target stocks). Clone device-test on my arm64-v8a Android 16 device is still pending — test in a clone first.
 
 
 <p align="center">
@@ -36,7 +36,7 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 > **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
 
 > [!NOTE]
-> This repository is a **single integrated Morphe source** (`patches-1.2.0.mpp`, 160 patches, 105 default ON). Per-app bundles remain in the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) as legacy downloads. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
+> This repository is a **single integrated Morphe source** (`patches-1.2.1.mpp`, 160 patches, 105 default ON). Per-app legacy bundles remain in `bundles/` in the repo; releases contain only the integrated bundle. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
 
 ## ✨ Highlights
 
@@ -187,11 +187,12 @@ If these patches helped you, **star this repo** ⭐ — it helps other users fin
 ## 🔨 Build from source
 
 ```sh
-./gradlew :patches:buildAndroid
-# bundle: patches/build/libs/patches-1.2.0.mpp
+./gradlew :patches:generatePatchesList   # first
+./gradlew :patches:buildAndroid          # LAST - adds classes.dex Manager needs
+# bundle: patches/build/libs/patches-1.2.1.mpp (must contain classes.dex)
 ```
 
-Requires JDK 21 and the Android SDK; CI (`.github/workflows/build.yml`) builds the bundle on every push and uploads it as an artifact. Patch source is complete (321 Kotlin files, 160 patches / 105 default ON); some runtime extension `.mpe` files are still prebuilt upstream binaries — see [`PREBUILT.md`](PREBUILT.md) for the honest inventory and [`docs/migration/integration-1.2.0.md`](docs/migration/integration-1.2.0.md) for the verification record. v1.2.0 is the first source-built release: the exact CI artifact (run 51652332652) was downloaded, hash-verified and test-patched on all 7 stock apps (defaults, no `--force`) before release; clone device-testing is still pending and stated in the release notes.
+Requires JDK 21 and the Android SDK; CI (`.github/workflows/build.yml`) builds the bundle on every push and uploads it as an artifact. Patch source is complete (321 Kotlin files, 160 patches / 105 default ON); some runtime extension `.mpe` files are still prebuilt upstream binaries — see [`PREBUILT.md`](PREBUILT.md) for the honest inventory and [`docs/migration/integration-1.2.0.md`](docs/migration/integration-1.2.0.md) for the verification record. v1.2.0 was the first source-built release but shipped without `classes.dex` (CI ran `generatePatchesList` after `buildAndroid`, re-running `jar` and stripping the dex), so Morphe Manager could not load it. v1.2.1 fixes the CI order, gates on `classes.dex`, and was hash-verified from the exact CI artifact (run 51676446835) before release; clone device-testing is still pending and stated in the release notes.
 
 ## 🙏 Credits
 
