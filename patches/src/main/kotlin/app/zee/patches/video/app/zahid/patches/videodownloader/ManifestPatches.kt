@@ -78,8 +78,6 @@ val videoDownloaderRemoveBrowserRegistrationPatch = resourcePatch(
 ) {
     compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
 
-    dependsOn(spoofSignaturePatch)
-
     execute {
         document("AndroidManifest.xml").use { document ->
             val activity = document.documentElement.childElements("activity")
@@ -105,8 +103,6 @@ val videoDownloaderDisableDownloadHandlerPatch = resourcePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_VIDEO_DOWNLOADER)
-
-    dependsOn(spoofSignaturePatch)
 
     execute {
         document("AndroidManifest.xml").use { document ->
