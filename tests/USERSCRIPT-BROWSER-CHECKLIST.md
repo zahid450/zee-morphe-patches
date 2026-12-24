@@ -1,5 +1,5 @@
-# Anti-adblock wall 1.5.2 — Brave Android fixture checklist
-Enable only anti-adblock-wall.user.js 1.5.2 in Brave clone. For each case reload page.
+# Anti-adblock wall 1.5.3 — Brave Android fixture checklist
+Enable only anti-adblock-wall.user.js 1.5.3 in Brave clone. For each case reload page.
 1. Wall + dark backdrop (rgba 0,0,0,.82): both removed, content visible, scroll works.
 2. Wall + transparent overlay (rgba 0,0,0,0) / low-alpha modal backdrop (.1): overlay stays.
 3. Near-opaque backdrop alone, no wall, content visible: stays (legit modal).
@@ -10,6 +10,7 @@ Enable only anti-adblock-wall.user.js 1.5.2 in Brave clone. For each case reload
 7. Use timer re-lock after first showing a wall: body is re-hidden after 31 seconds and restored on the next sweep.
 8. Hidden page without any wall signal: it must remain hidden; no false recovery.
 9. Article text mentioning ad blockers: article stays; body is not force-unhidden.
-10. Absolute-positioned near-opaque modal backdrop after wall: removed.
-8. move2link/siendu: script inactive there (cleaner owns DOM).
-Record pass/fail per case; Node fixtures (wall-fixtures.test.cjs 10 cases) do not replace this.
+10. After a wall is removed, open a legitimate interactive dialog while its underlying main content is hidden: dialog stays visible and underlying content is not forcibly unhidden.
+11. Absolute-positioned near-opaque modal backdrop after wall: removed.
+12. move2link/siendu: script inactive there (cleaner owns DOM).
+Record pass/fail per case; Node fixtures (wall-fixtures.test.cjs 10/10 cases) do not replace this.
