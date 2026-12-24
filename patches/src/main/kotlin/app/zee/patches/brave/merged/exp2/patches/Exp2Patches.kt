@@ -370,7 +370,7 @@ val web3OffPatch = bytecodePatch(
 @Suppress("unused")
 val safeSearchOffPatch = bytecodePatch(
     name = "SafeSearch Always Off (Secure DNS)",
-    description = "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=Cloudflare/Google/Quad9 DoH, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
+    description = "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=8 resilient unfiltered DoH resolvers (Cloudflare/Google/Quad9/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb), single Secure DNS owner, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
@@ -415,7 +415,7 @@ val safeSearchOffPatch = bytecodePatch(
         // (b) 1.0.7 wrote mode=secure BEFORE templates, a window where
         // secure mode ran with stale/empty templates; templates first.
         val templates =
-            "https://cloudflare-dns.com/dns-query https://dns.google/dns-query https://dns.quad9.net/dns-query"
+            "https://cloudflare-dns.com/dns-query https://dns.google/dns-query https://dns.quad9.net/dns-query https://unfiltered.adguard-dns.com/dns-query https://dns.nextdns.io/dns-query https://freedns.controld.com/p0 https://doh.libredns.gr/dns-query https://doh.dns.sb/dns-query"
         val body = StringBuilder()
         body.appendLine("invoke-static {}, ${getter.definingClass}->${getter.name}()$PREF_SERVICE")
         body.appendLine("move-result-object v0")
@@ -533,7 +533,7 @@ val safeSearchOffPatch = bytecodePatch(
 val antiAdblockWallPatch = bytecodePatch(
     name = "Anti-Adblock Wall Off",
     description = "Removes anti-adblock walls/popups (\"Access Blocked - disable your ad blocker\") that Brave content filters miss: on page load it deletes the overlay, unlocks scrolling, spoofs common adblock-detection globals, and keeps watching for re-added walls. Ads stay blocked. HONEST LIMITS: if a site withholds the article server-side until ads load, or replaces the whole page body, there is no content underneath to reveal - then only disabling Shields for that site or Reader mode helps. Clone-test first.",
-    default = true,
+    default = false, // Zahid 25 Dec: script primary, patch opt-in
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
     extendWith("extensions/e171.mpe")
