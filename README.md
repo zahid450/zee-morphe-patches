@@ -25,13 +25,13 @@ https://github.com/zahid450/zee-morphe-patches
 
 | App | Bundle | Version | Patches | Target app version | Status |
 |---|---|---|---|---|---|
-| Brave | `Zee-Brave-2.0.7.mpp` | 2.0.7 | 92 (59 default ON, 60 with selection) | Brave 1.102.72 Monoarm64 | Device-verified by author (Realme C85 4G) |
-| Vivaldi | `Zee-Vivaldi-1.1.1.mpp` | 1.1.1 | 40 (23 default ON) | Vivaldi 8.3.4192.96 arm64 | Device-verified by author (Realme C85 4G) |
-| 1DM | `Zee-IDM-1.0.3.mpp` | 1.0.3 | Ads off, 64 parts, 32 simultaneous | 1DM 20.0 / 21.0 arm64 | Device-verified by author (Realme C85 4G), 64 parts confirmed |
-| ADM | `Zee-ADM-1.0.2.mpp` | 1.0.2 | Ads off, 64 connections | ADM (see release notes) | Device-verified by author (Realme C85 4G), 64 parts confirmed |
-| ARY PLUS | `Zee-ARY-PLUS-1.0.1.mpp` | 1.0.1 | 3 (all default ON) | ARY PLUS 3.8.3 | Device-verified by author (Realme C85 4G) |
-| Beeper | `Zee-Beeper-1.1.1.mpp` | 1.1.1 | Merged bundle | Beeper | Device-verified by author (Realme C85 4G) |
-| Video Downloader | `Zee-Video-Downloader-1.1.1.mpp` | 1.1.1 | Merged bundle | Video Downloader 2.8.0 arm64 | Device-verified by author (Realme C85 4G); YouTube blocked, accepted |
+| Brave | `Zee-Brave-2.0.7.mpp` | 2.0.7 | 92 (59 default ON, 60 with selection) | Brave 1.102.72 Monoarm64 | Verified on my arm64-v8a android 16 device |
+| Vivaldi | `Zee-Vivaldi-1.1.1.mpp` | 1.1.1 | 40 (23 default ON) | Vivaldi 8.3.4192.96 arm64 | Verified on my arm64-v8a android 16 device |
+| 1DM | `Zee-IDM-1.0.3.mpp` | 1.0.3 | Ads off, 64 parts, 32 simultaneous | 1DM 20.0 / 21.0 arm64 | Verified on my arm64-v8a android 16 device, 64 parts confirmed |
+| ADM | `Zee-ADM-1.0.2.mpp` | 1.0.2 | Ads off, 64 connections | ADM (see release notes) | Verified on my arm64-v8a android 16 device, 64 parts confirmed |
+| ARY PLUS | `Zee-ARY-PLUS-1.0.1.mpp` | 1.0.1 | 3 (all default ON) | ARY PLUS 3.8.3 | Verified on my arm64-v8a android 16 device |
+| Beeper | `Zee-Beeper-1.1.1.mpp` | 1.1.1 | Merged bundle | Beeper | Verified on my arm64-v8a android 16 device |
+| Video Downloader | `Zee-Video-Downloader-1.1.1.mpp` | 1.1.1 | Merged bundle | Video Downloader 2.8.0 arm64 | Verified on my arm64-v8a android 16 device; YouTube blocked, accepted |
 
 ### Highlights
 
