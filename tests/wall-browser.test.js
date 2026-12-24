@@ -194,7 +194,42 @@ async function evaluate(page, expression) {
       await page.close();
     }
 
-    // 9. A named absolute overlay is eligible after wall evidence.
+    // 9. A legitimate interactive dialog after an earlier wall must not
+    // trigger a second page-wide unhide when its underlying main content is hidden.
+    {
+      const page = await newPage(browser);
+      await page.evaluate(() => {
+        const wall = document.createElement("div");
+        wall.className = "adblock-overlay";
+        wall.style.cssText = "position:fixed;inset:10%;z-index:9999";
+        wall.textContent = "Please disable your ad blocker";
+        document.body.append(wall);
+      });
+      await waitForSweep(page);
+      assert.equal(await evaluate(page, () => !!document.querySelector(".adblock-overlay")), false);
+      await page.evaluate(() => {
+        document.querySelector("main").style.opacity = "0";
+        const dialog = document.createElement("section");
+        dialog.setAttribute("role", "dialog");
+        dialog.setAttribute("aria-modal", "true");
+        dialog.style.cssText = "position:fixed;inset:20%;z-index:2000;background:white";
+        dialog.innerHTML = "<p>Legitimate sign-in dialog</p><button>Close</button>";
+        document.body.append(dialog);
+      });
+      await waitForSweep(page);
+      const result = await evaluate(page, () => ({
+        mainOpacity: getComputedStyle(document.querySelector("main")).opacity,
+        dialog: !!document.querySelector('[role="dialog"]'),
+        button: !!document.querySelector('[role="dialog"] button')
+      }));
+      assert.equal(result.mainOpacity, "0");
+      assert.equal(result.dialog, true);
+      assert.equal(result.button, true);
+      passed.push("legitimate interactive dialog does not trigger page-wide unhide");
+      await page.close();
+    }
+
+    // 10. A named absolute overlay is eligible after wall evidence.
     {
       const page = await newPage(browser);
       await page.evaluate(() => {
@@ -214,7 +249,7 @@ async function evaluate(page, expression) {
       await page.close();
     }
 
-    console.log(`wall browser regression: ${passed.length}/9 passed`);
+    console.log(`wall browser regression: ${passed.length}/11 passed`);
     for (const name of passed) console.log(`PASS: ${name}`);
   } finally {
     await browser.close();
