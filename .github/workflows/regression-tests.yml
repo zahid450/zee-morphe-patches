@@ -1,4 +1,4 @@
-name: Userscript regression tests
+name: Regression tests
 
 on:
   push:
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  userscripts:
-    name: Userscript fixtures
+  regressions:
+    name: Regression fixtures
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

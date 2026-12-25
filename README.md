@@ -142,8 +142,9 @@ The patch implementation is published in this repository. Some runtime extension
 | `patches/` | Main Kotlin patch project |
 | `extensions/` | Extension modules built from source in this repository |
 | `extension-sources/` | Additional extension source material |
-| `userscripts/` | Browser userscript source files |
-| `bundles/` | Versioned Morphe bundle files used by the release process |
+| `userscripts/` | Retained standalone userscripts (`anti-adblock-wall`, `anti-anti-adblock`) pending a separate owner decision; the discontinued Move2Link/Siendu cleaner was removed — use Chrome for anti-adblock-wall sites |
+| `bundles/` | Versioned Morphe bundle files used by the release process; legacy per-app and older integrated bundles are retained as recovery artifacts until the v2.1.9 clone-device test passes (archive note only, not current release) |
+| `tools/` | Archived one-off helper tools (e.g. Video Downloader dump/scan helpers), retained for reference; not wired into build or CI |
 | `patches-list.json` | Patch catalogue and defaults |
 | `patches-bundle.json` | Morphe source metadata |
 | `docs/` | Release and migration notes |
