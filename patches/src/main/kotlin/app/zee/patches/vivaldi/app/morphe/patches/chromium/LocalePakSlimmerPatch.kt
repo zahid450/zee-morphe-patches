@@ -27,7 +27,7 @@ val localePakSlimmerPatch = rawResourcePatch(
     description = "Replaces unselected language PAKs in assets/locales/ with the English (en-US) PAK, so non-English native UI strings fall back to English.",
     default = true,
 ) {
-    compatibleWith(Constants.COMPATIBILITY_BRAVE, Constants.COMPATIBILITY_VIVALDI)
+    compatibleWith(Constants.COMPATIBILITY_VIVALDI) // Vivaldi-only: Brave 1.102.72 has dedicated patches (Remove Extra Locale PAKs / Skip Welcome Screens); this shared variant targeted Brave 1.96.59 and must not show for 1.102.72 (25 Dec)
 
     val targetLocales by stringOption(
         key = "locales",

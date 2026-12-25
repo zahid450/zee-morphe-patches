@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-25T08:19:22Z",
-  "description": "# Zee Morphe Patches v2.1.7 (PR #10 test branch, not released)\n\nOne integrated bundle (159 patches, 101 default ON; Brave 71/57) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI with classes.dex verified present; exact CI run/head SHA bound in bundles/patches-2.1.7.provenance.json. Decisions applied: Brave Origin VPN switch and VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved with default OFF, Block Third-Party Cookies default OFF.\n\nPatch-time all-patches tests per app recorded in the final repair list. Clone device-test on arm64-v8a Android 16 still pending - test in a clone first. Main branch is untouched; no merge or release without Zahid's approval.",
-  "download_url": "https://github.com/zahid450/zee-morphe-patches/releases/download/v2.1.7/patches-2.1.7.mpp",
+  "description": "# Zee Morphe Patches v2.1.8 (PR #10 test branch, not released)\n\nOne integrated bundle (159 patches, 101 default ON; Brave 69/55) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI with classes.dex verified present; exact CI run/head SHA bound in bundles/patches-2.1.8.provenance.json. Decisions applied: Brave Origin VPN switch and VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved with default OFF, Block Third-Party Cookies default OFF.\n\nPatch-time all-patches tests per app recorded in the final repair list. Clone device-test on arm64-v8a Android 16 still pending - test in a clone first. Main branch is untouched; no merge or release without Zahid's approval.",
+  "download_url": "https://github.com/zahid450/zee-morphe-patches/releases/download/v2.1.8/patches-2.1.8.mpp",
   "signature_download_url": "",
-  "version": "2.1.7"
+  "version": "2.1.8"
 }

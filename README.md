@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" alt="Zee Morphe Patches" width="100%">
 </p>
 
-> **v2.1.7 — PR #10 test branch build, not yet released or merged to main.** One integrated bundle `patches-2.1.7.mpp` (159 patches, 101 default ON; Brave 71/57, Vivaldi 38/23, Beeper 10/6, Video Downloader 10/9, ADM 3/3, ARY PLUS 3/3, 1DM 2/2), built from source in CI with `classes.dex` verified; exact CI run/head SHA in `bundles/patches-2.1.7.provenance.json`. Decisions applied: Brave Origin VPN switch + VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved default OFF, Block Third-Party Cookies default OFF. Clone device-test on arm64-v8a Android 16 still pending — test in a clone first. Main remains at v1.2.1 (160/105) until Zahid approves merge.
+> **v2.1.8 — PR #10 test branch build, not yet released or merged to main.** One integrated bundle `patches-2.1.8.mpp` (159 patches, 101 default ON; Brave 69/55, Vivaldi 38/23, Beeper 10/6, Video Downloader 10/9, ADM 3/3, ARY PLUS 3/3, 1DM 2/2), built from source in CI with `classes.dex` verified; exact CI run/head SHA in `bundles/patches-2.1.8.provenance.json`. Decisions applied: Brave Origin VPN switch + VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved default OFF, Block Third-Party Cookies default OFF. Clone device-test on arm64-v8a Android 16 still pending — test in a clone first. Main remains at v1.2.1 (160/105) until Zahid approves merge.
 
 
 <p align="center">
@@ -36,7 +36,7 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 > **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
 
 > [!NOTE]
-> This repository is a **single integrated Morphe source** (`patches-2.1.7.mpp` on the PR #10 test branch, 159 patches, 101 default ON; main release remains v1.2.1, 160/105). Per-app legacy bundles remain in `bundles/` in the repo; releases contain only the integrated bundle. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
+> This repository is a **single integrated Morphe source** (`patches-2.1.8.mpp` on the PR #10 test branch, 159 patches, 101 default ON; main release remains v1.2.1, 160/105). Per-app legacy bundles remain in `bundles/` in the repo; releases contain only the integrated bundle. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
 
 ## ✨ Highlights
 
@@ -69,7 +69,7 @@ https://github.com/zahid450/zee-morphe-patches
 | # | App | Bundle | Version | Patches | 🎯 Target version |
 |---|---|---|---|---|---|
 | 1 | **Brave** | `Zee-Brave-2.0.7.mpp` | 2.0.7 | 92 (59 default ON, 60 with selection) | Brave 1.102.72 Monoarm64 |
-| 2 | **Vivaldi** | `Zee-Vivaldi-1.1.1.mpp` (legacy standalone) | 1.1.1 | 40 in the legacy standalone bundle; **38 Vivaldi-compatible (23 default ON) in the integrated bundle** per generated `patches-list.json` v2.1.7 | Vivaldi 8.3.4192.96 arm64 |
+| 2 | **Vivaldi** | `Zee-Vivaldi-1.1.1.mpp` (legacy standalone) | 1.1.1 | 40 in the legacy standalone bundle; **38 Vivaldi-compatible (23 default ON) in the integrated bundle** per generated `patches-list.json` v2.1.8 | Vivaldi 8.3.4192.96 arm64 |
 | 3 | **1DM** | `Zee-IDM-1.0.3.mpp` | 1.0.3 | Ads off, 64 parts, 32 simultaneous | 1DM 20.0 / 21.0 arm64 |
 | 4 | **ADM** | `Zee-ADM-1.0.2.mpp` | 1.0.2 | Ads off, 64 connections | See release notes |
 | 5 | **ARY PLUS** | `Zee-ARY-PLUS-1.0.1.mpp` | 1.0.1 | 3 (all default ON) | ARY PLUS 3.8.3 |
@@ -88,7 +88,7 @@ Hard privacy/anti-fingerprinting, debloat, telemetry/tracking blocks (including 
 
 Tier 1 privacy/speed prefs (HTTPS-First, Hard Privacy, WebRTC leak protection, Secure DNS with 8 unfiltered DoH, parallel downloading, autoplay off) + Tier 2 spoofs/permissions. Sync login blocked at Java level. Experimental native-host patches OFF by default — clone-test one at a time.
 
-Count note (reconciled against the generated inventory, not hand-counted): `patches-list.json` v2.1.7 lists 159 patches total (101 default ON), of which **38 are Vivaldi-compatible and 23 of those are default ON** (33 Vivaldi-only + 5 also Brave-compatible in that generated list). The older standalone `Zee-Vivaldi-1.1.1.mpp` in `bundles/` contained 40 — that is a different, legacy artifact, not the integrated bundle's Vivaldi count. Regenerate with `./gradlew :patches:generatePatchesList` after patch changes and update this note from the new `patches-list.json`; do not hand-edit `patches-list.json`.
+Count note (reconciled against the generated inventory, not hand-counted): `patches-list.json` v2.1.8 lists 159 patches total (101 default ON), of which **38 are Vivaldi-compatible and 23 of those are default ON** (33 Vivaldi-only + 3 also Brave-compatible in that generated list). The older standalone `Zee-Vivaldi-1.1.1.mpp` in `bundles/` contained 40 — that is a different, legacy artifact, not the integrated bundle's Vivaldi count. Regenerate with `./gradlew :patches:generatePatchesList` after patch changes and update this note from the new `patches-list.json`; do not hand-edit `patches-list.json`.
 
 </details>
 
@@ -191,7 +191,7 @@ If these patches helped you, **star this repo** ⭐ — it helps other users fin
 ```sh
 ./gradlew :patches:generatePatchesList   # first
 ./gradlew :patches:buildAndroid          # LAST - adds classes.dex Manager needs
-# bundle: patches/build/libs/patches-2.1.7.mpp (must contain classes.dex)
+# bundle: patches/build/libs/patches-2.1.8.mpp (must contain classes.dex)
 ```
 
 Requires JDK 21 and the Android SDK; CI (`.github/workflows/build.yml`) builds the bundle on every push and uploads it as an artifact. Patch source is complete (159 patches / 101 default ON on this branch; main v1.2.1 is 160/105); some runtime extension `.mpe` files are still prebuilt upstream binaries — see [`PREBUILT.md`](PREBUILT.md) for the honest inventory and [`docs/migration/integration-1.2.0.md`](docs/migration/integration-1.2.0.md) for the verification record. v1.2.0 was the first source-built release but shipped without `classes.dex` (CI ran `generatePatchesList` after `buildAndroid`, re-running `jar` and stripping the dex), so Morphe Manager could not load it. v1.2.1 fixes the CI order, gates on `classes.dex`, and was hash-verified from the exact CI artifact (run 51676446835) before release; clone device-testing is still pending and stated in the release notes.
