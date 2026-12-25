@@ -53,7 +53,7 @@ The patch is default OFF and its existing behavior is unchanged. Its previous de
 ### 7. Bookmark Speed Dial Tab field on Brave 1.102.72
 
 The Bookmark Speed Dial patch previously looked for a `TabImpl` field in `BraveNewTabPageLayout`. The 1.102.72 target declares this field using the `Tab` interface instead. The patch now resolves the interface field with a unique type lookup and retains the extension's Tab interface bridge. The patch remains experimental/default OFF; exact APK patch-time verification is still required.
-\n## Fixes already present in the working branch (not repeated here)
+## Fixes already present in the working branch (not repeated here)
 
 - Hosts Blocker whitespace/tab and multi-domain parsing.
 - Battery Status API exact unique receiver match, with stock APK evidence recorded in source comments.
