@@ -21,7 +21,7 @@ val unlockPremiumPatch = bytecodePatch(
 
     execute {
         iapFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find method 'F' in IapService.")
             method.addInstructions(0, """
                 const/4 v0, 0x1

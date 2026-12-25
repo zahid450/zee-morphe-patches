@@ -21,7 +21,7 @@ val unlockPremiumPatch = bytecodePatch(
 
     execute {
         licenseCheckFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find b()Z method in App class.")
 
             method.addInstructions(

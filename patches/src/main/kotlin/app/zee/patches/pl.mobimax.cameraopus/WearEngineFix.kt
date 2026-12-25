@@ -21,7 +21,7 @@ val wearEngineFixPatch = bytecodePatch(
 
     execute {
         errorCodeFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find checkSuccess method in WearEngineErrorCode.")
 
             method.addInstructions(

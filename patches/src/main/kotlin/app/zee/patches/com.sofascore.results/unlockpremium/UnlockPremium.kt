@@ -27,7 +27,7 @@ val unlockPremiumPatch = bytecodePatch(
 
     execute {
         getHasPremiumFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find getHasPremium method.")
             method.addInstructions(
                 0,
@@ -41,7 +41,7 @@ val unlockPremiumPatch = bytecodePatch(
         }
 
         getForceHideAdsFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find getForceHideAds method.")
             method.addInstructions(
                 0,

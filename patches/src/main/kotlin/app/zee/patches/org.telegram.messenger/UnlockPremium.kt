@@ -30,7 +30,7 @@ val unlockPremiumPatch = bytecodePatch(
     execute {
 
         userConfigPremiumFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find UserConfig.isPremium method.")
             method.addInstructions(
                 0,
@@ -43,7 +43,7 @@ val unlockPremiumPatch = bytecodePatch(
 
 
         storiesPremiumFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find StoriesController.isPremium method.")
             method.addInstructions(
                 0,

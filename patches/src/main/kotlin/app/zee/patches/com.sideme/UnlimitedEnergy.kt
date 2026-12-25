@@ -2,6 +2,7 @@ package app.zee.patches.com.sideme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import app.zee.patches.shared.searchableInstructionText
 
 /**
  * Optional energy bypass for SideMe lessons.
@@ -37,9 +38,8 @@ val unlimitedEnergyPatch = bytecodePatch(
                     if (method.returnType != "Z") continue
                     if (method.parameterTypes.isNotEmpty()) continue
                     val impl = method.implementation ?: continue
-                    val insns = impl.instructions.toList()
-                    if (insns.size > 20) continue
-                    val text = insns.joinToString("\n") { it.toString() }
+                    if (impl.instructions.count() > 20) continue
+                    val text = method.searchableInstructionText() ?: continue
                     if (!text.contains("energy")) continue
                     // Skip premium/subscription gates
                     if (text.contains("isActive") || text.contains("Subscription")) continue

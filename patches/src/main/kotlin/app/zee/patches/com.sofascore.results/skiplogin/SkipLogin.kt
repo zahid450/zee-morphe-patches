@@ -21,7 +21,7 @@ val skipLoginPatch = bytecodePatch(
 
     execute {
         isLoggedInFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find isLoggedIn method.")
             method.addInstructions(
                 0,

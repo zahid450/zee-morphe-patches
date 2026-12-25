@@ -3,6 +3,7 @@ package app.zee.patches.com.sideme
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.zee.patches.shared.searchableInstructionText
 import com.android.tools.smali.dexlib2.AccessFlags
 
 /**
@@ -93,7 +94,7 @@ val unlockPremiumPatch = bytecodePatch(
                     val insns = impl.instructions.toList()
                     if (insns.size > 24) continue
 
-                    val text = insns.joinToString("\n") { it.toString() }
+                    val text = method.searchableInstructionText() ?: continue
                     if (!text.contains("isActive")) continue
                     // Must look like a premium probe, not random UI
                     if (!text.contains("Boolean") && !text.contains("TRUE") &&

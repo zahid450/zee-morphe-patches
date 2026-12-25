@@ -2,6 +2,7 @@ package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import app.zee.patches.shared.searchableInstructionText
 
 @Suppress("unused")
 val viewOnceUnlockPatch = bytecodePatch(
@@ -31,7 +32,7 @@ val viewOnceUnlockPatch = bytecodePatch(
                     if (method.parameterTypes.isNotEmpty()) continue
                     val impl = method.implementation ?: continue
                     if (impl.instructions.count() > 40) continue
-                    val text = impl.instructions.joinToString("\n") { it.toString() }
+                    val text = method.searchableInstructionText() ?: continue
                     if (!text.contains("once", ignoreCase = true) &&
                         !text.contains(marker)
                     ) {

@@ -65,7 +65,7 @@ val unlockPremiumPatch = bytecodePatch(
     execute {
 
         isPrimeStaticFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find isPrime static gate (wu/v0.b).")
             method.addInstructions(0, """
                 const/4 v0, 0x1
@@ -75,7 +75,7 @@ val unlockPremiumPatch = bytecodePatch(
 
         // ── Patch B: oy/h2.a(SharedPreferences) — runtime prime state init ──
         primeStateInitFingerprint.let { fingerprint ->
-            val primeInitMethod = fingerprint.method
+            val primeInitMethod = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find prime state init (oy/h2.a).")
 
             val hFieldDesc = "Loy/h2;->h:Z"
@@ -113,7 +113,7 @@ val unlockPremiumPatch = bytecodePatch(
 
 
         subscriptionActiveFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find subscription active gate (lv/c0.w).")
             method.addInstructions(0, """
                 const/4 v0, 0x1

@@ -20,7 +20,7 @@ val unlockPremiumPatch = bytecodePatch(
 
     execute {
         isPremiumFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find isPremium method.")
             method.addInstructions(0, """
                 const/4 v0, 0x1

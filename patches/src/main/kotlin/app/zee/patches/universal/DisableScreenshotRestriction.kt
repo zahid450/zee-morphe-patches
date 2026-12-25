@@ -2,8 +2,7 @@ package app.zee.patches.universal
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import app.zee.patches.shared.searchableInstructionText
 
 /**
  * Universal Remove Flag Secure / Disable screenshot restriction.
@@ -31,8 +30,7 @@ val disableScreenshotRestrictionPatch = bytecodePatch(
                 continue
             }
             for (method in clazz.methods) {
-                val impl = method.implementation ?: continue
-                val text = impl.instructions.joinToString("\n") { it.toString() }
+                val text = method.searchableInstructionText() ?: continue
                 if (!text.contains("FLAG_SECURE") && !text.contains("0x2000") && !text.contains("8192")) {
                     continue
                 }

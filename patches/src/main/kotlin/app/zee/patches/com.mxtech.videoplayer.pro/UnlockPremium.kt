@@ -29,7 +29,7 @@ val unlockPremiumPatch = bytecodePatch(
     execute {
 
         adsFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find j1 method in class xo.")
             method.addInstructions(
                 0,
@@ -42,7 +42,7 @@ val unlockPremiumPatch = bytecodePatch(
 
 
         isProFingerprint.let { fingerprint ->
-            val method = fingerprint.method
+            val method = fingerprint.methodOrNull
                 ?: throw PatchException("Could not find isPro method.")
             method.addInstructions(
                 0,

@@ -4,6 +4,8 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.zee.patches.shared.containsStringLiteral
+import app.zee.patches.shared.searchableInstructionText
 
 /**
  * Unlocks MagoVideo Premium / VIP (aligned with common MT Manager mod flow).
@@ -49,8 +51,7 @@ val unlockPremiumPatch = bytecodePatch(
         returnType = "Z",
         parameters = emptyList(),
         custom = { method, _ ->
-            val text = method.implementation?.instructions
-                ?.joinToString("\n") { it.toString() }
+            val text = method.searchableInstructionText()
                 ?: return@Fingerprint false
             text.contains("json=") && text.contains("TextUtils")
         }
@@ -62,10 +63,7 @@ val unlockPremiumPatch = bytecodePatch(
         returnType = "Z",
         parameters = listOf("Ljava/lang/String;", "J"),
         custom = { method, _ ->
-            val text = method.implementation?.instructions
-                ?.joinToString("\n") { it.toString() }
-                ?: return@Fingerprint false
-            text.contains("onetime_purchase")
+            method.containsStringLiteral("onetime_purchase")
         }
     )
 
@@ -91,9 +89,7 @@ val unlockPremiumPatch = bytecodePatch(
         parameters = emptyList(),
         custom = { method, classDef ->
             val classHasSku = classDef.methods.any { m ->
-                m.implementation?.instructions?.any {
-                    it.toString().contains("onetime_purchase")
-                } == true
+                m.containsStringLiteral("onetime_purchase")
             }
             if (!classHasSku) return@Fingerprint false
             // Prefer public short VIP getters (a / m) or any short ()Z

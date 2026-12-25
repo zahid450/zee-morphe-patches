@@ -39,7 +39,7 @@ val disableSignatureVerificationPatch = bytecodePatch(
     )
 
     execute {
-        val method = callFingerprint.method
+        val method = callFingerprint.methodOrNull
             ?: throw PatchException(
                 "MiXplorer: u92.Call() not found (CRC-32 / 87ed1907)."
             )

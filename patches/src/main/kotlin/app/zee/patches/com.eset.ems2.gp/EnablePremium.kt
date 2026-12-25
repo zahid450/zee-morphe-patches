@@ -3,6 +3,7 @@ package app.zee.patches.com.eset.ems2.gp
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.zee.patches.shared.searchableInstructionText
 import com.android.tools.smali.dexlib2.AccessFlags
 
 /**
@@ -73,10 +74,8 @@ val enablePremiumPatch = bytecodePatch(
                 if (method.returnType != "Z") continue
                 if (method.parameterTypes.isNotEmpty()) continue
                 if (method.name == "equals") continue
-                val text = method.implementation?.instructions
-                    ?.joinToString("\n") { it.toString() }
-                    ?: continue
-                if (!text.contains("isPremium") && !text.contains("iget-boolean")) continue
+                val text = method.searchableInstructionText() ?: continue
+                if (!text.contains("isPremium") && !text.contains("IGET_BOOLEAN")) continue
                 if ((method.implementation?.instructions?.count() ?: 99) > 16) continue
                 try {
                     method.addInstructions(0, returnTrue)

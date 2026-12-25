@@ -4,6 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.stringOption
+import app.zee.patches.shared.searchableInstructionText
 import java.util.Locale
 
 /**
@@ -31,8 +32,7 @@ val forceRegionPatch = bytecodePatch(
         returnType = "Ljava/lang/String;",
         parameters = emptyList(),
         custom = { method, _ ->
-            val text = method.implementation?.instructions
-                ?.joinToString("\n") { it.toString() }
+            val text = method.searchableInstructionText()
                 ?: return@Fingerprint false
             text.contains("store_region")
         }
@@ -86,9 +86,7 @@ val forceRegionPatch = bytecodePatch(
                 for (method in clazz.methods) {
                     if (method.returnType != "Ljava/lang/String;") continue
                     if (method.parameterTypes.isNotEmpty()) continue
-                    val text = method.implementation?.instructions
-                        ?.joinToString("\n") { it.toString() }
-                        ?: continue
+                    val text = method.searchableInstructionText() ?: continue
                     if (!text.contains(key)) continue
                     if ((method.implementation?.instructions?.count() ?: 99) > 40) continue
                     try {

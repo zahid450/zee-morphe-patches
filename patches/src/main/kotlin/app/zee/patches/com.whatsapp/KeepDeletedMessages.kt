@@ -115,7 +115,7 @@ val keepDeletedMessagesPatch = bytecodePatch(
                 "revoke result $resultType does not have exactly one ack field " +
                     "(fields: ${resultFields.joinToString { "${it.name}:${it.type}" }}).",
             )
-        val ackType = ackFieldDef.type.toString()
+        val ackType = ackFieldDef.type
 
         val constructor = resultClass.methods.firstOrNull { method ->
             method.name == "<init>" &&
@@ -132,7 +132,7 @@ val keepDeletedMessagesPatch = bytecodePatch(
             .filterIsInstance<ReferenceInstruction>()
             .filter { it.opcode == Opcode.SGET_OBJECT }
             .mapNotNull { it.reference as? FieldReference }
-            .firstOrNull { isAssignable(it.type.toString(), ackType) }
+            .firstOrNull { isAssignable(it.type, ackType) }
             ?: fail("could not find a $ackType singleton used by the revoke apply method.")
 
         val parameterRegisters = applyMethod.parameterTypes.sumOf {
