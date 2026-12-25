@@ -81,12 +81,13 @@ private fun generatePatchList(version: String, patches: Set<Patch>) {
     val jsonObject = JsonObject()
     jsonObject.addProperty(
         "NOTE",
-        "Do NOT manually edit this file. This file is automatically updated when " +
-                "semantic release (release.yml) runs. Manually editing this file can break " +
-                "your releases and break third party tools that use this file. " +
-                "If you are not using semantic release, then on every release regenerate this file " +
-                "by running \"./gradlew generatePatchesList\" and commit patches-list.json with " +
-                "patches-bundle.json"
+        "Do NOT manually edit this generated file. It is produced by " +
+                "\"./gradlew :patches:generatePatchesList\" from the patch source. " +
+                "When patch compatibility, target versions, names, defaults, or options change, " +
+                "regenerate it and review the result. Before publishing a release, keep this file, " +
+                "patches-bundle.json, the Gradle project version, and the exact .mpp bundle in sync. " +
+                "The repository's release.yml workflow uploads an already-built, verified bundle; " +
+                "it does not generate or update this metadata."
     )
     jsonObject.addProperty("version", version)
     jsonObject.add("patches", gson.toJsonTree(patchesMap))
