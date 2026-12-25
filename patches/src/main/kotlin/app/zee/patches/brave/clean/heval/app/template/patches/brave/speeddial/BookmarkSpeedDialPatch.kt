@@ -23,8 +23,8 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
-private const val SPEED_DIAL = "Lapp/template/extension/brave/SpeedDial;"
-internal const val SPEED_DIAL_HOST = "Lapp/template/extension/brave/SpeedDialHost;"
+private const val SPEED_DIAL = "Lexp2x/template/brave/SpeedDial;"
+internal const val SPEED_DIAL_HOST = "Lexp2x/template/brave/SpeedDialHost;"
 
 private fun Instruction.ref() = (this as? ReferenceInstruction)?.reference
 
@@ -74,7 +74,7 @@ val bookmarkSpeedDialPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_BRAVE_EXPERIMENTAL)
 
-    extendWith("extensions/brave.mpe")
+    extendWith("extensions/exp2b.mpe")
 
     execute {
         // ── 1. NTP: hand the layout and the inflated Most Visited view to the extension ─────────────
