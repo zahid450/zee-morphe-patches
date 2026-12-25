@@ -12,9 +12,9 @@ plugins {
 
 group = "app.zee"
 
-// Bundle version. Kept in sync with gradle.properties; pinned here so the
-// bundle is never "-unspecified" if the properties file is absent.
-version = "2.1.9"
+// Use the repository's single version source so the generated bundle,
+// patches-list.json, and release workflow cannot silently drift apart.
+version = providers.gradleProperty("version").get()
 
 kotlin {
     compilerOptions {
