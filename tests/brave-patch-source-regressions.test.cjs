@@ -6,12 +6,18 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "utf8");
 
-test("Mintegral class references are valid DEX descriptors", () => {
-  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/adobo/dev/jkcarino/adobo/patches/all/contentblocker/ads/mintegral/MintegralPatch.kt");
-  const descriptors = [...source.matchAll(/"(Lcom\/[^"]+)"/g)].map((match) => match[1]);
-  assert.ok(descriptors.length > 0, "expected at least one Mintegral class descriptor");
-  for (const descriptor of descriptors) {
-    assert.ok(descriptor.endsWith(";"), `invalid DEX descriptor: ${descriptor}`);
+test("both Mintegral implementations use valid DEX class descriptors", () => {
+  const files = [
+    "patches/src/main/kotlin/app/zee/patches/brave/clean/adobo/dev/jkcarino/adobo/patches/all/contentblocker/ads/mintegral/MintegralPatch.kt",
+    "patches/src/main/kotlin/app/zee/patches/brave/clean/blaze/app/ftl/patches/RemoveAdsLite/ads/mintegral/MintegralPatch.kt",
+  ];
+  for (const file of files) {
+    const source = read(file);
+    const descriptors = [...source.matchAll(/"(Lcom\\/[^"]+)"/g)].map((match) => match[1]);
+    assert.ok(descriptors.length > 0, `expected Mintegral descriptors in ${file}`);
+    for (const descriptor of descriptors) {
+      assert.ok(descriptor.endsWith(";"), `${file}: invalid DEX descriptor: ${descriptor}`);
+    }
   }
 });
 
