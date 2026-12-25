@@ -1499,7 +1499,7 @@
     },
     {
       "name": "Clone Package & Branding",
-      "description": "Clone Brave for side-by-side test installs: modifies package name, authorities, and permissions. Default OFF \u2014 enable only for a clone build; the clone has separate data from main Brave. Package name and app label are options below.",
+      "description": "Clone Brave for side-by-side test installs: modifies package name, authorities, and permissions. Default OFF — enable only for a clone build; the clone has separate data from main Brave. Package name and app label are options below.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -2521,7 +2521,7 @@
     },
     {
       "name": "Fix Firebase after re-signing",
-      "description": "Fixes Firebase services (push notifications, Remote Config, Firebase Auth) that break after Morphe re-signs the app with a different certificate.\n\nApply with Original app certificate patch \u2014 no other config needed.",
+      "description": "Fixes Firebase services (push notifications, Remote Config, Firebase Auth) that break after Morphe re-signs the app with a different certificate.\n\nApply with Original app certificate patch — no other config needed.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -3044,24 +3044,6 @@
       "category": null,
       "compatiblePackages": [
         {
-          "packageName": "com.brave.browser",
-          "name": "Brave Private Web Browser, VPN",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF4500",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.96.59",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Download Bravemonoarm64.apk or BraveMonoarm.apk (v1.96.59) from github.com/brave/brave-browser/releases"
-            }
-          ]
-        },
-        {
           "packageName": "com.vivaldi.browser",
           "name": "Vivaldi Browser - Fast & Safe",
           "description": null,
@@ -3321,7 +3303,7 @@
     },
     {
       "name": "Provide Original app certificate",
-      "description": "Automatically reads the signing certificate from the APK you are patching \u2014 no original app installed or file provided needed. Only fill the options below if you are patching an APK that was already re-signed (e.g. a previously patched build): in that case point to the original APK file, or enter the certificate manually.",
+      "description": "Automatically reads the signing certificate from the APK you are patching — no original app installed or file provided needed. Only fill the options below if you are patching an APK that was already re-signed (e.g. a previously patched build): in that case point to the original APK file, or enter the certificate manually.",
       "default": false,
       "category": null,
       "compatiblePackages": null,
@@ -3547,7 +3529,7 @@
         {
           "key": "keepLanguages",
           "title": "Languages to keep",
-          "description": "Exact resource variants to preserve. \"ru\" keeps ONLY the unqualified ru dir (values-ru); it does NOT pull in ru-rRU or any other region. \"en-rIN\" keeps ONLY that region. List every variant you want kept, e.g. en, en-rIN, ru \u2014 anything not listed is removed.",
+          "description": "Exact resource variants to preserve. \"ru\" keeps ONLY the unqualified ru dir (values-ru); it does NOT pull in ru-rRU or any other region. \"en-rIN\" keeps ONLY that region. List every variant you want kept, e.g. en, en-rIN, ru — anything not listed is removed.",
           "required": false,
           "type": "kotlin.collections.List<kotlin.String>",
           "default": [
@@ -4087,24 +4069,6 @@
       "category": null,
       "compatiblePackages": [
         {
-          "packageName": "com.brave.browser",
-          "name": "Brave Private Web Browser, VPN",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF4500",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.96.59",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Download Bravemonoarm64.apk or BraveMonoarm.apk (v1.96.59) from github.com/brave/brave-browser/releases"
-            }
-          ]
-        },
-        {
           "packageName": "com.vivaldi.browser",
           "name": "Vivaldi Browser - Fast & Safe",
           "description": null,
@@ -4183,7 +4147,7 @@
     },
     {
       "name": "Social Embeds Blocked",
-      "description": "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. \u2014 brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+      "description": "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. — brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -4304,7 +4268,7 @@
           "type": "kotlin.String",
           "default": "L1",
           "values": {
-            "L1 (highest \u2014 hardware)": "L1",
+            "L1 (highest — hardware)": "L1",
             "L2": "L2",
             "L3 (software only)": "L3"
           }
@@ -4652,7 +4616,7 @@
     },
     {
       "name": "Universal Telemetry Neutralizer",
-      "description": "Vivaldi only (despite the legacy 'Universal' name; scoped to com.vivaldi.browser, not a universal/any-app patch \u2014 for other apps use 'Block Trackers (Universal)'). Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
+      "description": "Vivaldi only (despite the legacy 'Universal' name; scoped to com.vivaldi.browser, not a universal/any-app patch — for other apps use 'Block Trackers (Universal)'). Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
       "default": true,
       "category": null,
       "compatiblePackages": [

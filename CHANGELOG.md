@@ -1,3 +1,11 @@
+## v2.1.9 — integrated release (25 Dec 2026)
+
+- One integrated `patches-2.1.9.mpp` (158 patches, 101 default ON; Brave-compatible 70, 57 default ON) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI on main commit `5565022158e13109b235b0cbb0f654a8be963576` (merge of PR #16, source-built e171 runtime from PR #14 on latest main).
+- CI: Build patches bundle run 51809910698 and Regression tests run 51809910620 both succeeded on the exact main head. Exact CI artifact `zee-morphe-patches-mpp` (id 17857433966, 3,594,024 bytes, sha256 `9e67375f40552acb400e63cb0e8736db1cd30f7dbd05b5aa6627fd8c57a99acf`) downloaded and verified; `patches-2.1.9.mpp` is 3,718,302 bytes, sha256 `03faa3acbedc63b1e1179aec6033a740132360430a267789d245fba5610c0c5d`, 997 entries including `classes.dex` and exactly one source-built `extensions/e171.mpe`.
+- Includes finalized PR #10 Brave repairs, defaults cleanup (Social Embeds Blocked default OFF, Block Third-Party Cookies default OFF, single-owner SafeSearch-off + ECH + resilient Secure DNS, duplicate patches one per app), Bookmark speed dial fix for Brave 1.102.72, Hosts parser and release-workflow security fixes, and owner decisions: Brave Origin VPN switch/library removed, Disable Google Safe Browsing in WebView default ON, internal Anti-Adblock Wall Off patch and Move2Link/Siendu cleaner removed (Brave native Shields remain).
+- Owner clone-device test reported before release; ECH trace included `sni=encrypted`. Build/patch-time success is not runtime proof for every app/selection — test unfamiliar combinations in a clone first.
+- Some runtime extension `.mpe` files remain prebuilt upstream binaries — see `PREBUILT.md`. e171 is now source-built.
+
 ## v1.2.1 — fix: classes.dex missing, Morphe Manager could not load v1.2.0 (25 Dec 2026)
 
 - **Bug:** Morphe Manager said "latest release has no patches Morphe can load" for v1.2.0. The bundle had no `classes.dex` (JVM `.class` files only): Desktop loads that, Android Manager cannot. Cause: CI ran `buildAndroid` (which dexes the bundle in place) and *then* `generatePatchesList`, which depends on `build` -> `jar`; re-running jar stripped the dex.

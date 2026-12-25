@@ -47,15 +47,15 @@ This is an independent project. It is not affiliated with Morphe or any supporte
 
 | Item | Published status |
 |---|---|
-| Latest published release | [v1.2.1](https://github.com/zahid450/zee-morphe-patches/releases/tag/v1.2.1) (main) |
-| Integration candidate | v2.1.9 on `integration/final-2026-12-25` — not yet released or merged to main |
-| Candidate bundle | `patches-2.1.9.mpp` (one integrated bundle) |
+| Latest published release | [v2.1.9](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.1.9) (main) |
+| Release bundle | `patches-2.1.9.mpp` (one integrated bundle, source-built in CI on main) |
+| Previous release | [v1.2.1](https://github.com/zahid450/zee-morphe-patches/releases/tag/v1.2.1) |
 | Patch inventory | 158 patches (Brave-compatible 70, Vivaldi 38, Beeper 10, Video Downloader 10, ADM 3, ARY PLUS 3, 1DM 2) |
 | Enabled by default | 101 patches (Brave 57) |
 | Build | Generated from this repository by GitHub Actions |
 | Android bundle check | Required `classes.dex` entry present |
 
-The v2.1.9 candidate carries the finalized PR #10 repairs on a clean branch from main. Owner decisions applied: Brave Origin VPN switch and VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved default OFF, Block Third-Party Cookies default OFF, Disable Google Safe Browsing in WebView default ON (enabling it disables WebView Safe Browsing — a security trade-off), and the internal Anti-Adblock Wall Off patch plus the Move2Link/Siendu cleaner userscript removed. Brave native Shields remain; sites that block access over anti-adblock walls should be opened in Chrome instead. Merge to main only after CI build, clone device test and owner approval.
+The v2.1.9 release carries the finalized PR #10 repairs on a clean branch from main. Owner decisions applied: Brave Origin VPN switch and VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved default OFF, Block Third-Party Cookies default OFF, Disable Google Safe Browsing in WebView default ON (enabling it disables WebView Safe Browsing — a security trade-off), and the internal Anti-Adblock Wall Off patch plus the Move2Link/Siendu cleaner userscript removed. Brave native Shields remain; sites that block access over anti-adblock walls should be opened in Chrome instead. Merged to main (PR #16 source-built e171 runtime) after CI build, owner clone-device test and owner approval.
 
 ## Supported apps
 
@@ -80,7 +80,7 @@ The current patch collection covers these app families:
 1. Open this page on the Android device that has Morphe Manager installed.
 2. Tap **Add to Morphe** above.
 3. Review the source details in Morphe Manager and confirm the addition.
-4. Refresh the source to see the latest published bundle (v1.2.1 until v2.1.9 is approved and merged).
+4. Refresh the source to see the latest published bundle (v2.1.9).
 
 To add it manually, open Morphe Manager and go to **Sources → + → Remote**, then enter:
 
@@ -102,14 +102,14 @@ https://github.com/zahid450/zee-morphe-patches
 
 Verification is reported in separate stages so that a successful build is not confused with a successful runtime test.
 
-| Stage | v2.1.9 integration candidate record |
+| Stage | v2.1.9 release record |
 |---|---|
 | CI build | Successful; the release bundle was built by GitHub Actions |
 | Bundle structure | Checked for `classes.dex`, which Morphe Manager requires |
 | Patch inventory | Generated `patches-list.json`: 158 patches, 101 enabled by default; Brave-compatible 70, 57 default ON |
 | Direct patch test | ADM 14.0.44 default test-patch applied 3 patches without `--force` |
 | Full target coverage | The same patch definitions were patch-time tested against the seven recorded stock targets during v1.2.0 validation |
-| Clone-device runtime test | **Pending for this exact v2.1.9 candidate.** Earlier individual bundles/patches were device-tested on an arm64-v8a Android 16 device; that does not verify this integrated candidate at runtime |
+| Clone-device runtime test | Owner clone-device test reported before release on an arm64-v8a Android 16 device; ECH trace included `sni=encrypted`. This does not verify every app/selection at runtime |
 
 Runtime behaviour can vary with Android version, app build, device configuration and patch selection. Please report reproducible issues with the exact versions and logs.
 
