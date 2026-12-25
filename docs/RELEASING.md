@@ -16,14 +16,14 @@ This repository publishes one integrated Morphe bundle per release. The source c
    - `:patches:generatePatchesList` first
    - `:patches:buildAndroid` last
 3. Confirm the workflow's `classes.dex` gate passes. Morphe Manager for Android requires this entry.
-4. Download the exact CI artifact and record its SHA-256 digest.
+4. Download the exact CI artifact (`patches-VERSION.mpp`, `patches-VERSION.provenance.json`, `patches-list.json`). The build workflow generates the provenance file binding the bundle SHA-256 to the exact CI run id and head commit; record its SHA-256 digest.
 5. Run `list-patches` against that artifact and compare the version, patch count, defaults and names with `patches-list.json`.
 6. Run default-selection `test-patch` checks against every supported stock app version, without `--force`. Record app versions, results and any exceptions.
 7. Test the integrated bundle on a clone device. Report this separately from build and patch-time verification; do not describe a successful build as runtime verification.
 
 ## Publish
 
-1. Copy the exact verified CI bundle to `bundles/patches-VERSION.mpp`.
+1. Copy the exact verified CI bundle to `bundles/patches-VERSION.mpp` and its generated provenance to `bundles/patches-VERSION.provenance.json`. The release workflow fails closed if the provenance is missing or its SHA-256/version/CI run/head commit do not match, and attaches the provenance file to the release.
 2. Confirm that `patches-bundle.json` uses the same version and points to the intended release asset.
 3. Update the README's current-release details and supported-target notes.
 4. Run the **Release bundles** workflow with the matching `vVERSION` tag.
