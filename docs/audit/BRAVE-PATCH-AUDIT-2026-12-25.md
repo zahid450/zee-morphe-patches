@@ -50,7 +50,10 @@ The startup patch previously guessed the obfuscated field name `b` when no `java
 
 The patch is default OFF and its existing behavior is unchanged. Its previous description incorrectly said it only disables features already turned off by defaults. In fact, selecting it unconditionally disables the listed Brave VPN services/receivers, Playlist playback services, Leo Actor service, home-screen widgets, and the web-app package-cleanup receiver. The warning and source comments now describe those direct effects. This prevents users from assuming VPN, Playlist, or Leo remain usable when the patch is enabled.
 
-## Fixes already present in the working branch (not repeated here)
+### 7. Bookmark Speed Dial Tab field on Brave 1.102.72
+
+The Bookmark Speed Dial patch previously looked for a `TabImpl` field in `BraveNewTabPageLayout`. The 1.102.72 target declares this field using the `Tab` interface instead. The patch now resolves the interface field with a unique type lookup and retains the extension's Tab interface bridge. The patch remains experimental/default OFF; exact APK patch-time verification is still required.
+\n## Fixes already present in the working branch (not repeated here)
 
 - Hosts Blocker whitespace/tab and multi-domain parsing.
 - Battery Status API exact unique receiver match, with stock APK evidence recorded in source comments.
@@ -79,7 +82,7 @@ The base working branch contained two separate changes documented in `docs/BRAVE
 1. **WebView Safe Browsing:** `Disable Google Safe Browsing in WebView` remains present and default ON. Its own description says it disables Google Safe Browsing checks. Keep the patch available, but consider making it opt-in/default OFF after explicit approval; this repair intentionally does not change it.
 2. **Mintegral coverage reporting:** the child SDK lookups are individually wrapped in `runCatching`. The parent patch reports a partial count, but not the failing class names or exception details. Add per-class failure diagnostics and expected/applied target counts so a partially applied SDK patch can be investigated without treating optional SDK classes as hard failures.
 3. **Hosts Blocker runtime fixtures:** exercise both Kotlin hosts parsers with IPv4 and IPv6 mapping rows, tabs, multiple aliases, plain domain lists, URL entries, comments, malformed labels, wildcard subdomain matching, and Remove Ads Lite path-scoped entries.
-4. **NTP compatibility:** patch-time test the four-column patch on the exact supported Stable/Beta/Nightly stock APKs. Keep it default OFF until those tests pass.
+4. **NTP and Bookmark Speed Dial compatibility:** patch-time test both features on the exact supported Stable/Beta/Nightly stock APKs. Bookmark Speed Dial and NTP four-column tiles remain experimental/default OFF until their target fingerprints are proven on those APKs.
 5. **Brave VPN:** verify VPN startup, connection, reconnect, and profile settings in a patched clone with the default option state.
 6. **Stop unused feature wakeups:** this patch is default OFF, but when selected it disables Brave VPN, Playlist playback, Leo Actor, all listed home-screen widgets, and the web-app package-cleanup receiver. Its former description incorrectly implied those features were already off by default. The warning and comments are now explicit; test only after deciding those features are not needed.
 7. **Security-sensitive defaults:** retain the corresponding patches and options; review any proposal to change their defaults separately rather than removing source or runtime components.
