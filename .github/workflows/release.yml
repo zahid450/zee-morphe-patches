@@ -59,9 +59,9 @@ jobs:
               echo "::error::Asset $(basename "$ASSET") already exists on release $TAG - refusing to overwrite (no --clobber)"
               exit 1
             fi
-            gh release upload "$TAG" "$ASSET" "$ASSET.sha256"
+            gh release upload "$TAG" "$ASSET" "$ASSET.sha256" "$PROV"
           else
-            gh release create "$TAG" "$ASSET" "$ASSET.sha256" \
+            gh release create "$TAG" "$ASSET" "$ASSET.sha256" "$PROV" \
               --title "Zee Morphe Patches $TAG" \
               --notes-file CHANGELOG.md
           fi
