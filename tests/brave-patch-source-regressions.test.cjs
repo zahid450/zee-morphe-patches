@@ -93,3 +93,34 @@ test("Bookmark Speed Dial resolves Brave 1.102.72 Tab interface field", () => {
   assert.doesNotMatch(source, /singleInstanceField\(TAB_IMPL\)/);
   assert.match(source, /Brave 1\.102\.72 declares the tab field as the Tab interface/);
 });
+
+
+test("default-on Brave background and notification hooks expose their actual scope", () => {
+  const background = read("patches/src/main/kotlin/app/zee/patches/brave/clean/kveld/app/morphe/patches/brave/BraveBackgroundSyncPatch.kt");
+  assert.match(background, /name = "Stop Background Wakeups"/);
+  assert.match(background, /default = true/);
+  assert.match(background, /shouldDisableBackgroundSync/);
+  assert.match(background, /const\/4 v0, 0x1/);
+
+  const notifications = read("patches/src/main/kotlin/app/zee/patches/brave/clean/kveld/app/morphe/patches/brave/BraveNotificationSchedulerOptimizationPatch.kt");
+  assert.match(notifications, /name = "Stop Promo Notifications"/);
+  assert.match(notifications, /default = true/);
+  assert.match(notifications, /NotificationSchedulerTask;/);
+  assert.match(notifications, /name = "schedule"/);
+  assert.match(notifications, /addInstructions\(0, "return-void"\)/);
+});
+
+test("default-on first-run and startup patches retain explicit audited behavior", () => {
+  const firstRun = read("patches/src/main/kotlin/app/zee/patches/brave/clean/kveld/app/morphe/patches/chromium/SkipFirstRunPatch.kt");
+  assert.match(firstRun, /name = "Skip Welcome Screens"/);
+  assert.match(firstRun, /default = true/);
+  assert.match(firstRun, /first_run_flow/);
+  assert.match(firstRun, /const\/4 v0, 0x1/);
+
+  const startup = read("patches/src/main/kotlin/app/zee/patches/brave/clean/dh6k/app/morphe/patches/brave/BraveStartupPerformancePatch.kt");
+  assert.match(startup, /name = "Brave Startup Performance Optimization"/);
+  assert.match(startup, /default = true/);
+  assert.match(startup, /isIncognitoDisabled/);
+  assert.match(startup, /returnBooleanSmali\(false\)/);
+  assert.match(startup, /partnerHomepageRejectAnchors/);
+});
