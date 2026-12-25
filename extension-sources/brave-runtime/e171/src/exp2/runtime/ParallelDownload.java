@@ -97,7 +97,10 @@ public final class ParallelDownload {
     private static boolean hasFeature(String list, String feature) {
         if (list == null || list.isEmpty()) return false;
         for (String item : list.split(",", -1)) {
-            if (feature.equals(item.trim())) return true;
+            String token = item.trim();
+            int params = token.indexOf(':');
+            String name = params >= 0 ? token.substring(0, params) : token;
+            if (feature.equals(name)) return true;
         }
         return false;
     }
