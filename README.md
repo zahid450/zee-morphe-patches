@@ -51,11 +51,14 @@ This is an independent project. It is not affiliated with Morphe or any supporte
 | Release bundle | `patches-2.1.9.mpp` (one integrated bundle, source-built in CI on main) |
 | Previous release | [v1.2.1](https://github.com/zahid450/zee-morphe-patches/releases/tag/v1.2.1) |
 | Patch inventory | 158 patches (Brave-compatible 70, Vivaldi 38, Beeper 10, Video Downloader 10, ADM 3, ARY PLUS 3, 1DM 2) |
+
+> **Tested Brave build:** Brave **1.102.72** (Chromium 160.0.8195.60), `BraveMonoarm64.apk`, downloaded from the official [Brave v1.102.72 GitHub release](https://github.com/brave/brave-browser/releases/tag/v1.102.72). This is a GitHub release build, not yet the Google Play Store stable (Play is still on the 1.101.x line; the 1.102 public rollout is expected 5 January 2027). For the tested result, download that specific Monoarm64 build from Brave's GitHub releases. `Bravearm64Universal.apk` is untested with this bundle.
+
 | Enabled by default | 101 patches (Brave 57) |
 | Build | Generated from this repository by GitHub Actions |
 | Android bundle check | Required `classes.dex` entry present |
 
-The v2.1.9 release includes the finalized Brave repairs, patch-default cleanup and the source-built e171 runtime. The integrated bundle contains 158 patches, including 70 Brave-compatible patches; 101 patches are enabled by default (57 Brave-compatible). Owner-selected defaults and removals are reflected in the catalogue: Social Embeds Blocked and Block Third-Party Cookies remain OFF by default; **Disable Google Safe Browsing in WebView is ON by default**, which disables Google Safe Browsing checks inside Android WebView content. This does not disable Safe Browsing in Brave's main browser engine. That WebView setting is a deliberate security trade-off. The internal Anti-Adblock Wall Off patch and Move2Link/Siendu cleaner were removed; Brave's native Shields remain. For sites that refuse access because of anti-adblock detection, use Chrome instead.
+The v2.1.9 release includes the finalized Brave repairs, patch-default cleanup and the source-built e171 runtime. The integrated bundle contains 158 patches, including 68 Brave-specific patches, 55 enabled by default (plus 24 universal patches, all OFF by default)
 
 ## Supported apps
 
