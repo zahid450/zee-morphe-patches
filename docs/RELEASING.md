@@ -16,18 +16,18 @@ This repository publishes one integrated Morphe bundle per release. The source c
    - `:patches:generatePatchesList` first
    - `:patches:buildAndroid` last
 3. Confirm the workflow's `classes.dex` gate passes. Morphe Manager for Android requires this entry.
-4. Download the exact CI artifact (`patches-VERSION.mpp`, `patches-VERSION.provenance.json`, `patches-list.json`). The build workflow generates the provenance file binding the bundle SHA-256 to the exact CI run id and head commit; record its SHA-256 digest.
+4. The exact CI artifact (`patches-VERSION.mpp`, `patches-VERSION.provenance.json`, `patches-list.json`) is handed to the release workflow automatically by CI run id; download it only for local testing and record its SHA-256 digest.
 5. Run `list-patches` against that artifact and compare the version, patch count, defaults and names with `patches-list.json`.
 6. Run default-selection `test-patch` checks against every supported stock app version, without `--force`. Record app versions, results and any exceptions.
 7. Test the integrated bundle on a clone device. Report this separately from build and patch-time verification; do not describe a successful build as runtime verification.
 
 ## Publish
 
-1. Copy the exact verified CI bundle to `bundles/patches-VERSION.mpp` and its generated provenance to `bundles/patches-VERSION.provenance.json`. The release workflow fails closed if the provenance is missing or its SHA-256/version/CI run/head commit do not match, and attaches the provenance file to the release.
+1. Create the `vVERSION` tag on the exact commit the successful **Build patches bundle** CI run built. The build workflow generates `patches-VERSION.provenance.json` (version, bundle SHA-256, head commit, CI run id, repository, patch counts), signs a GitHub artifact attestation for the bundle (`actions/attest-build-provenance`), and uploads bundle + provenance as the `zee-morphe-patches-mpp` CI artifact. No manual copying into `bundles/` is required or used.
 2. Confirm that `patches-bundle.json` uses the same version and points to the intended release asset.
 3. Update the README's current-release details and supported-target notes.
-4. Run the **Release bundles** workflow with the matching `vVERSION` tag.
-5. Confirm that the release contains the single integrated `patches-VERSION.mpp` asset and that it includes `classes.dex`.
+4. Run the **Release bundles** workflow with the `vVERSION` tag and the exact CI run id. The workflow fails closed unless all of these verify: tag exists and points to the CI run head commit; the run belongs to this repository, is the build workflow, completed with success; exactly one unexpired `zee-morphe-patches-mpp` artifact exists on that run; the downloaded provenance matches version/bundle/run/head/repository and the recomputed bundle SHA-256; the bundle contains `classes.dex`; and the signed GitHub attestation verifies for the exact bundle file.
+5. Confirm that the release contains `patches-VERSION.mpp`, its `.sha256`, the provenance JSON and the attestation bundle, and that the bundle includes `classes.dex`.
 6. Review the published release page and Morphe source metadata.
 
 ## Reporting standard
