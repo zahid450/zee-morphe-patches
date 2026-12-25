@@ -42,11 +42,11 @@ The `Remove Unused AI & VPN` patch had `removeVpnLibrary=true` by default. That 
 
 The option remains available, but now defaults to **false**. XR/AR library cleanup remains enabled as before. A user can still explicitly opt into removing WireGuard, with a clear warning that Brave VPN will stop working.
 
-### 6. Startup optimization — fail closed on missing initialized-field fingerprint
+### 5. Stop Unused Feature Wakeups — opt-in impact warning
 
 The startup patch previously guessed the obfuscated field name `b` when no `java.lang.Boolean` field was found in `PartnerBrowserCustomizations`. The injected instruction writes a `Boolean` object field, so a guessed or ambiguous field reference could fail on another APK variant. The resolver now requires exactly one matching field and aborts patch-time with a useful error if zero or multiple candidates are found. This does not remove the optimization; it prevents unsafe application to an unverified layout.
 
-### 5. Stop Unused Feature Wakeups — opt-in impact warning
+### 6. Startup optimization — fail closed on missing initialized-field fingerprint
 
 The patch is default OFF and its existing behavior is unchanged. Its previous description incorrectly said it only disables features already turned off by defaults. In fact, selecting it unconditionally disables the listed Brave VPN services/receivers, Playlist playback services, Leo Actor service, home-screen widgets, and the web-app package-cleanup receiver. The warning and source comments now describe those direct effects. This prevents users from assuming VPN, Playlist, or Leo remain usable when the patch is enabled.
 
