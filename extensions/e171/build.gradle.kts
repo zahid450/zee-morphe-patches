@@ -30,11 +30,14 @@ extension {
 
 android {
     namespace = "zee.brave.e171"
-    sourceSets.getByName("main").java.apply {
-        srcDir(runtimeSourceDir)
-        // The abandoned anti-adblock wall helper is deliberately not packaged.
-        exclude("exp2/runtime/AntiAdblock.java")
-    }
+    sourceSets.getByName("main").java.setSrcDirs(
+        listOf(fileTree(runtimeSourceDir) {
+            // Explicit allowlist: do not package the abandoned wall helper.
+            include("exp2/runtime/DelayedPrefTask2.java")
+            include("exp2/runtime/ParallelDownload.java")
+            include("exp2/runtime/SiteAccess.java")
+        })
+    )
 }
 
 configurations.configureEach {
