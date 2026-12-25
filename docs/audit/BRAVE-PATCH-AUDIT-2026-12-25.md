@@ -50,13 +50,13 @@ The option remains available, but now defaults to **false**. XR/AR library clean
 - Anti-Adblock Wall standalone/package resource parity test.
 - Anti-Anti-Adblock initialization markers and wrapper guards.
 
-The current working branch's Userscript regression workflow and Chromium wall-browser regression workflow both completed successfully before this repair PR. The full Android MPP build has not yet been run on this integrated head; opening this PR against the working branch will trigger the build workflow.
+On PR #10 head `3c08a40d10306e8c3295a4950fff934b6c704099`, all three CI workflows completed successfully: Userscript regression, Chromium wall-browser regression, and the Android MPP bundle build. The exact CI artifact contains 997 entries, `classes.dex`, 15 `.mpe` extensions, and 133 patch-class entries. Its generated inventory reports 158 patches / 101 default ON before the Social Embeds restoration described below. The artifact is a successful source build, not proof of patch-time compatibility or installed-device runtime behavior.
 
 ## Protected features and non-removal statement
 
 This repair adds no patch deletions and removes no user-facing feature. No payment/billing, paid/Pro/Premium, entitlement, licensing, DRM, signing, certificate-trust, or Safe Browsing patch is deleted or weakened. The only security-adjacent source edit is a preservation fix in the native-bloat option: WireGuard removal now defaults OFF, while the explicit opt-in remains available. Brave Origin and all paid-entitlement-related code remain untouched.
 
-The current working branch contains separate prior decisions documented in `docs/BRAVE-DEFAULTS-CLEANUP.md` (including the Site Access ECH consolidation into the SafeSearch owner and the Social Embeds patch removal). Those are inherited branch changes, not introduced by this audit repair, and should be reviewed as separate product decisions before release.
+The base working branch contained two separate changes documented in `docs/BRAVE-DEFAULTS-CLEANUP.md`: Site Access ECH/DNS ownership was consolidated into the SafeSearch patch (the DNS/ECH behavior is retained in the merged owner), and Social Embeds was removed. This repair branch has now restored the full `Social Embeds Blocked` patch and its original helper ID 7, with its original default ON, so that feature is present again. A fresh generated patch inventory is required to confirm the post-restoration counts. The Site Access consolidation remains a single-owner refactor, not a loss of its ECH or DNS behavior.
 
 ## Recommendations for the next review
 
