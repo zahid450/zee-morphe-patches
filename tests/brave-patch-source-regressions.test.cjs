@@ -61,3 +61,13 @@ test("Social Embeds patch remains available with its original preference helper"
   assert.match(source, /brave\.twitter_embed_default/);
   assert.match(source, /brave\.linkedin_embed_default/);
 });
+
+
+test("Stop Unused Feature Wakeups clearly warns that opting in disables active features", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/runtime/zahid/runtime/patches/brave/StopUnusedFeatureWakeupsPatch.kt");
+  assert.match(source, /default = false/);
+  assert.match(source, /OPT-IN, ALL-OR-NOTHING/);
+  assert.match(source, /VPN will stop working/);
+  assert.match(source, /Playlist playback services/);
+  assert.match(source, /widgets disappear/);
+});
