@@ -34,7 +34,8 @@ private val ORIGIN_SWITCH_KEYS = listOf(
     "rewards_switch",
     "leo_ai_switch",
     "news_switch",
-    "vpn_switch",
+    // vpn_switch removed (Zahid, 25 Dec 2026): Brave VPN does not work
+    // without Origin, switch and library both removed.
     "wallet_switch",
 )
 
@@ -370,7 +371,11 @@ private val braveOriginResourcePatch = resourcePatch(
                 val node = elements.item(i) as? Element ?: continue
                 val key = node.getAttribute("android:key").takeIf { it.isNotEmpty() }
                     ?: node.getAttribute("key")
-                if (key in ORIGIN_SWITCH_KEYS) {
+                if (key == "vpn_switch") {
+                    // Remove the VPN switch from Origin settings entirely.
+                    node.parentNode?.removeChild(node)
+                    modifiedAttrs++
+                } else if (key in ORIGIN_SWITCH_KEYS) {
                     when {
                         node.hasAttribute("android:defaultValue") -> {
                             node.setAttribute("android:defaultValue", "true")
@@ -396,7 +401,7 @@ private val braveOriginResourcePatch = resourcePatch(
 @Suppress("unused")
 val braveOriginPatch = bytecodePatch(
     name = "Brave Origin",
-    description = "Unlocks Brave Origin feature switches across Rewards, News, Wallet, and VPN.",
+    description = "Unlocks Brave Origin feature switches across Rewards, News, and Wallet. VPN switch removed (Brave VPN needs Origin).",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)

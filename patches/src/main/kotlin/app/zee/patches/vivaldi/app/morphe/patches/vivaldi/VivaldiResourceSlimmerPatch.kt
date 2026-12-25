@@ -96,10 +96,13 @@ private fun stripDirectoryFiles(dir: java.io.File, stub: ByteArray = EMPTY_STUB_
     dir.walkTopDown().filter { it.isFile && it.name !in KEEP_FILES }.forEach { file ->
         val originalSize = file.length()
         if (originalSize > 0) {
+            // Never zero an unknown format: only replace formats with a
+            // valid tiny stub; leave anything else untouched.
             val fileStub = when (file.extension.lowercase()) {
                 "png" -> TINY_PNG_BYTES
                 "gif" -> TINY_GIF_BYTES
-                else -> stub
+                "jpg", "jpeg" -> TINY_JPEG_BYTES
+                else -> if (stub.isNotEmpty()) stub else return@forEach
             }
             file.writeBytes(fileStub)
             savedBytes += (originalSize - fileStub.size)

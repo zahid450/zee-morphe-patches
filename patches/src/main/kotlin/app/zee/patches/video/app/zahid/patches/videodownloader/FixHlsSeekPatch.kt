@@ -10,6 +10,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -91,6 +92,12 @@ val fixHlsSeekPatch = bytecodePatch(
                         }
             }
 
+            // stock 2.8.0 has exactly 2 background gates (patch-time verified 2026-12-25)
+            if (gateIndices.size != 2) {
+                throw PatchException(
+                    "Fix HLS seek: expected exactly 2 background gates, " +
+                        "found ${gateIndices.size}")
+            }
             gateIndices.forEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
                 replaceInstruction(index, "const/16 v$register, 0x1")

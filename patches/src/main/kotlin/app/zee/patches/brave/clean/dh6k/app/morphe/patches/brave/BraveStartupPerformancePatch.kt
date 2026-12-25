@@ -57,8 +57,14 @@ internal val partnerDelegateUrlAnchors = listOf(
     "Partner homepage delegate URL read failed : ",
 )
 
-internal fun initializedFlagFieldName(fields: Sequence<Pair<String, String>>): String =
-    fields.firstOrNull { it.second == "Ljava/lang/Boolean;" }?.first ?: "b"
+internal fun initializedFlagFieldName(fields: Sequence<Pair<String, String>>): String {
+    val candidates = fields
+        .filter { it.second == "Ljava/lang/Boolean;" }
+        .map { it.first }
+        .toList()
+    return candidates.singleOrNull()
+        ?: error("Expected exactly one Boolean initialized flag field, found ${candidates.size}: ${candidates.joinToString()}")
+}
 
 internal fun partnerInitPrologueSmali(boolField: String): String =
     """

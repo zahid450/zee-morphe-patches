@@ -369,11 +369,12 @@ val web3OffPatch = bytecodePatch(
 // different, so an unexpected pref state can never crash Brave.
 @Suppress("unused")
 val safeSearchOffPatch = bytecodePatch(
-    name = "SafeSearch Always Off (Secure DNS)",
-    description = "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=Cloudflare/Google/Quad9 DoH, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
+    name = "SafeSearch Always Off + Site Access (ECH + Resilient Secure DNS)",
+    description = "Single owner for SafeSearch-off, resilient Secure DNS and Site Access ECH. SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=8 resilient unfiltered DoH resolvers (Cloudflare/Google/Quad9/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb), single Secure DNS owner, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
+    extendWith("extensions/e171.mpe") // Site Access ECH runtime
     execute {
         val localState = "Lorg/chromium/chrome/browser/prefs/LocalStatePrefs;"
         val getter = Fingerprint(
@@ -415,7 +416,7 @@ val safeSearchOffPatch = bytecodePatch(
         // (b) 1.0.7 wrote mode=secure BEFORE templates, a window where
         // secure mode ran with stale/empty templates; templates first.
         val templates =
-            "https://cloudflare-dns.com/dns-query https://dns.google/dns-query https://dns.quad9.net/dns-query"
+            "https://cloudflare-dns.com/dns-query https://dns.google/dns-query https://dns.quad9.net/dns-query https://unfiltered.adguard-dns.com/dns-query https://dns.nextdns.io/dns-query https://freedns.controld.com/p0 https://doh.libredns.gr/dns-query https://doh.dns.sb/dns-query"
         val body = StringBuilder()
         body.appendLine("invoke-static {}, ${getter.definingClass}->${getter.name}()$PREF_SERVICE")
         body.appendLine("move-result-object v0")
@@ -516,50 +517,7 @@ val safeSearchOffPatch = bytecodePatch(
             "invoke-static {}, ${loaded.classDef.type}->exp2SafeSearchOff()V",
         )
         println("[Experimental 2] SafeSearch helper injected at $insertIndex (stub=$isStub)")
+        applySiteAccessEch()
     }
 }
 
-// Anti-Adblock Wall Off (1.0.51). Zahid: def.siendu.com "Access Blocked"
-// wall despite every Brave content filter + custom rule on. Brave's
-// anti-adblock list / uBO quick-fixes are cosmetic+scriptlet rules; when
-// a site's wall is not in those lists, no filter toggle removes it.
-// This patch injects a small script on navigation finish (proven
-// 1.0.40 javascript: URL route, never a3) that removes text-matched
-// anti-adblock overlays, unlocks scroll, spoofs detection globals for
-// rechecks, and re-sweeps via MutationObserver (walls re-add).
-// Hook: same NavigationFinish fingerprint route as Brave Core
-// (beepboopmachine GPL-3.0 credit), TabImpl iget-object register.
-@Suppress("unused")
-val antiAdblockWallPatch = bytecodePatch(
-    name = "Anti-Adblock Wall Off",
-    description = "Removes anti-adblock walls/popups (\"Access Blocked - disable your ad blocker\") that Brave content filters miss: on page load it deletes the overlay, unlocks scrolling, spoofs common adblock-detection globals, and keeps watching for re-added walls. Ads stay blocked. HONEST LIMITS: if a site withholds the article server-side until ads load, or replaces the whole page body, there is no content underneath to reveal - then only disabling Shields for that site or Reader mode helps. Clone-test first.",
-    default = true,
-) {
-    compatibleWith(Constants.COMPATIBILITY_BRAVE)
-    extendWith("extensions/e171.mpe")
-    execute {
-        val method = Fingerprint(
-            definingClass = "Lj6k;",
-            name = "didFinishNavigationInPrimaryMainFrame",
-            returnType = "V",
-            parameters = listOf("Lorg/chromium/content_public/browser/NavigationHandle;"),
-        ).matchAll(1..1).single().method
-        val instructions = method.implementation?.instructions?.toList()
-            ?: throw PatchException("didFinishNavigation has no implementation")
-        val tabFieldIdx = instructions.indices.indexOfFirst { idx ->
-            val inst = instructions[idx]
-            if (inst.opcode != com.android.tools.smali.dexlib2.Opcode.IGET_OBJECT) return@indexOfFirst false
-            val fieldRef = (inst as? ReferenceInstruction)?.reference as?
-                com.android.tools.smali.dexlib2.iface.reference.FieldReference ?: return@indexOfFirst false
-            fieldRef.type == "Lorg/chromium/chrome/browser/tab/TabImpl;"
-        }
-        if (tabFieldIdx < 0) throw PatchException("TabImpl iget-object not found in didFinishNavigation")
-        val tabReg = (instructions[tabFieldIdx] as
-            com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction).registerA
-        method.addInstructions(
-            tabFieldIdx + 1,
-            "invoke-static {v$tabReg}, Lexp2/runtime/AntiAdblock;->onNavigationFinished(Ljava/lang/Object;)V",
-        )
-        println("[Experimental 2] Anti-adblock wall hook injected, tabReg=v$tabReg")
-    }
-}

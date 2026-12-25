@@ -3,6 +3,8 @@ package zahid.adobo.patches.all.contentblocker.hosts
 
 import java.io.File
 import java.net.IDN
+import java.net.Inet6Address
+import java.net.InetAddress
 import java.net.URI
 
 class HostsBlocker private constructor(
@@ -150,22 +152,29 @@ class HostsBlocker private constructor(
                 // example.com # comment here         -> example.com
                 // # comment only                     -> (ignored)
                 val trimmed = line.substringBefore(COMMENT_CHAR).trim()
-                if (trimmed.isBlank()) continue
+                if (trimmed.isBlank() || trimmed.startsWith("@@")) continue
 
                 // 0.0.0.0 example.com     -> example.com
                 // https://example.com/ads -> example.com
                 // http://ads.example.com  -> ads.example.com
-                val host =
-                    extractHost(
-                        trimmed
-                            .substringAfter(SPACE_CHAR)
-                            .trim()
-                    ) ?: continue
-
-                if (host in RESERVED_HOSTNAMES) continue
-
-                if (isHostValid(host)) {
-                    out.add(host.lowercase())
+                // Whitespace-tokenize (space/tab), multiple domains per line:
+                // 0.0.0.0 a.com b.com / 127.0.0.1\tc.com / plain d.com
+                val tokens = trimmed.split(Regex("\\s+"))
+                // In a standard hosts row the first token is the address to
+                // which the following hostnames map, not a hostname to block.
+                // Skip any valid IPv4/IPv6 mapping address, not just loopback
+                // and 0.0.0.0. Plain domain/URL lists remain supported.
+                val hostTokens = if (isHostsAddressToken(tokens.first())) {
+                    tokens.drop(1)
+                } else {
+                    tokens
+                }
+                for (token in hostTokens) {
+                    val host = normalizeCandidate(token) ?: continue
+                    if (host in RESERVED_HOSTNAMES) continue
+                    if (isHostValid(host)) {
+                        out.add(host.lowercase())
+                    }
                 }
             }
         }
@@ -183,10 +192,49 @@ class HostsBlocker private constructor(
             val parts = input.split(DOT_CHAR)
             if (parts.size !in MIN_PARTS..MAX_PARTS) return false
 
-            for (part in parts) {
-                if (part.length > MAX_PARTS_LENGTH) return false
-            }
+            if (parts.any { !isValidDomainLabel(it) }) return false
+            // Hosts blocker blocks domain names, not IP addresses
+            // (Zahid decision 25 Dec 2026: reject IP-as-domain).
+            if (parts.all { part -> part.all { it in '0'..'9' } }) return false
             return true
+        }
+
+        /**
+         * Normalizes adblock-style candidates and trailing-dot
+         * domains to a plain host.
+         */
+        private fun normalizeCandidate(candidate: String): String? {
+            var value = candidate.trim()
+            if (value.startsWith("||")) value = value.removePrefix("||")
+            if (value.startsWith("*.")) value = value.removePrefix("*.")
+            value = value.substringBefore('^').substringBefore('$')
+            val host = extractHost(value) ?: return null
+            return host.trimEnd('.')
+        }
+
+        private fun isValidDomainLabel(label: String): Boolean {
+            if (label.isEmpty() || label.length > MAX_PARTS_LENGTH) return false
+            if (!isAsciiAlphaNumeric(label.first()) || !isAsciiAlphaNumeric(label.last())) return false
+            return label.all { isAsciiAlphaNumeric(it) || it == '-' }
+        }
+
+        private fun isAsciiAlphaNumeric(char: Char): Boolean =
+            char in 'a'..'z' || char in 'A'..'Z' || char in '0'..'9'
+
+        private fun isHostsAddressToken(token: String): Boolean {
+            val ipv4Parts = token.split(DOT_CHAR)
+            if (ipv4Parts.size == 4 && ipv4Parts.all { part ->
+                    part.isNotEmpty() && part.length <= 3 &&
+                        part.all { it in '0'..'9' } &&
+                        part.toIntOrNull()?.let { it in 0..255 } == true
+                }
+            ) return true
+
+            // Only ask InetAddress to parse tokens containing a colon; this
+            // avoids DNS lookups and covers IPv6 literals (including :: forms).
+            if (!token.contains(':')) return false
+            return runCatching { InetAddress.getByName(token) is Inet6Address }
+                .getOrDefault(false)
         }
     }
 }

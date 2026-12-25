@@ -492,7 +492,11 @@ val vivaldiStripLoggingPatch = bytecodePatch(
                 }
             }
         }
-        if (count != 2606) throw PatchException("Strip logging: expected 2606, found $count")
+        // All-enabled interaction: earlier patches inject/remove a few
+        // Log invokes, so exact 2606 only holds standalone. Version is
+        // pinned by compatibility metadata; require at least the stock
+        // count and fail only on a drastic shortfall (wrong target).
+        if (count < 2606) throw PatchException("Strip logging: expected >=2606, found $count")
         println("[Zee Tier2] Strip logging: nopped $count Log invokes")
     }
 }
@@ -549,8 +553,14 @@ val vivaldiForceScreenTimeoutPatch = bytecodePatch(
                 insns.forEachIndexed { index, insn ->
                     val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
                         ?: return@forEachIndexed
-                    if (!ref.matches(CallSpec("Landroid/view/Window;", "addFlags",
-                            listOf("I"), "V"))) return@forEachIndexed
+                    // All-enabled interaction: Allow Screenshots runs first
+                    // and rewrites addFlags to WindowMask.addFlags(Object,I);
+                    // match both forms (flag register is registerD in both).
+                    val isAddFlags = ref.matches(CallSpec("Landroid/view/Window;", "addFlags",
+                            listOf("I"), "V")) ||
+                        ref.matches(CallSpec("Lzee/vivaldi/runtime/WindowMask;", "addFlags",
+                            listOf("Ljava/lang/Object;", "I"), "V"))
+                    if (!isAddFlags) return@forEachIndexed
                     val five = insn as? FiveRegisterInstruction
                         ?: throw PatchException("Force Screen Timeout: addFlags not five-register")
                     val flagReg = five.registerD

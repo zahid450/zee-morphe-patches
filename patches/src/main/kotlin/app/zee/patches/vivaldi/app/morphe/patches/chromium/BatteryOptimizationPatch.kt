@@ -14,7 +14,7 @@ val batteryOptimizationPatch = bytecodePatch(
     description = "Neutralizes the Battery Status API (navigator.getBattery): OS battery broadcasts are answered with the spec default status (charging, level 1.0) instead of real values, so getBattery() resolves without fingerprinting data.",
     default = true,
 ) {
-    compatibleWith(Constants.COMPATIBILITY_BRAVE, Constants.COMPATIBILITY_VIVALDI)
+    compatibleWith(Constants.COMPATIBILITY_VIVALDI) // Brave has its own dedicated patch (dedupe 25 Dec)
 
     execute {
         val fp = Fingerprint(

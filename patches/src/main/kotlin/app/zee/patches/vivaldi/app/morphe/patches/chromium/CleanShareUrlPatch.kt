@@ -14,7 +14,7 @@ val cleanShareUrlPatch = bytecodePatch(
     description = "Strips tracking parameters (utm_*, fbclid, gclid, igshid, si, msclkid) when sharing or copying links.",
     default = true,
 ) {
-    compatibleWith(Constants.COMPATIBILITY_BRAVE, Constants.COMPATIBILITY_VIVALDI)
+    compatibleWith(Constants.COMPATIBILITY_VIVALDI) // Brave has its own dedicated patch (dedupe 25 Dec)
     extendWith("extensions/extension.mpe")
 
     execute {

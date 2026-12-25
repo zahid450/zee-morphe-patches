@@ -166,37 +166,50 @@ val vivaldiDisablePromptsPatch = bytecodePatch(
                 definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
                 strings = listOf("rate_vivaldi", "default_browser_promo"),
             )
-            val removePrefMethod = fpMainSettings.originalClassDef.methods.firstOrNull {
+            val removePrefCandidates = fpMainSettings.originalClassDef.methods.filter {
                 it.parameterTypes == listOf("Ljava/lang/String;") && it.returnType == "V"
-            }?.name
-            if (removePrefMethod != null) {
-                val fpOnStart = Fingerprint(
-                    definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
-                    name = "onStart",
-                    parameters = emptyList(),
-                    returnType = "V",
-                )
-                // Audit 1.0.4: insert AFTER super.onStart() -- Q0/removePreference
-                // NPEs if the PreferenceScreen is not set yet.
-                val onStartInsns = fpOnStart.method.implementation?.instructions?.toList().orEmpty()
-                val superIdx = onStartInsns.indexOfFirst {
-                    it.opcode == Opcode.INVOKE_SUPER &&
-                        ((it as? ReferenceInstruction)?.reference as? com.android.tools.smali.dexlib2.iface.reference.MethodReference)?.name == "onStart"
-                }
-                fpOnStart.method.addInstructions(
-                    if (superIdx >= 0) superIdx + 1 else 0,
-                    """
-                        const-string v0, "rate_vivaldi"
-                        invoke-virtual {p0, v0}, Lorg/chromium/chrome/browser/settings/MainSettings;->$removePrefMethod(Ljava/lang/String;)V
-                        const-string v0, "default_browser_promo"
-                        invoke-virtual {p0, v0}, Lorg/chromium/chrome/browser/settings/MainSettings;->$removePrefMethod(Ljava/lang/String;)V
-                    """,
-                )
-                val cMain = app.morphe.patches.shared.LocaleUtils.cleanClassName(fpMainSettings.originalClassDef.type)
-                hookedMethods.add("$cMain.onStartStripCards")
-            } else {
-                println("[Disable Prompts] MainSettings: removePreference method not found")
             }
+            // VIV-03: exactly one remove-preference candidate required
+            // (stock 8.3.4192.96: exactly one, Q0). Zero or >1 is an
+            // unknown shape: fail loudly, never pick first / skip silently.
+            if (removePrefCandidates.size != 1) {
+                throw PatchException(
+                    "MainSettings remove-preference: expected exactly one (String)V method, " +
+                        "found ${removePrefCandidates.size}: ${removePrefCandidates.map { it.name }}",
+                )
+            }
+            val removePrefMethod = removePrefCandidates.single().name
+            val fpOnStart = Fingerprint(
+                definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
+                name = "onStart",
+                parameters = emptyList(),
+                returnType = "V",
+            )
+            // Audit 1.0.4 + VIV-03: insert AFTER super.onStart() --
+            // Q0/removePreference NPEs if the PreferenceScreen is not set
+            // yet. The super.onStart anchor is required; there is NO
+            // index-0 fallback (inserting at 0 would run before super).
+            val onStartInsns = fpOnStart.method.implementation?.instructions?.toList().orEmpty()
+            val superIdx = onStartInsns.indexOfFirst {
+                it.opcode == Opcode.INVOKE_SUPER &&
+                    ((it as? ReferenceInstruction)?.reference as? com.android.tools.smali.dexlib2.iface.reference.MethodReference)?.name == "onStart"
+            }
+            if (superIdx < 0) {
+                throw PatchException("MainSettings.onStart: super.onStart call not found")
+            }
+            fpOnStart.method.addInstructions(
+                superIdx + 1,
+                """
+                    const-string v0, "rate_vivaldi"
+                    invoke-virtual {p0, v0}, Lorg/chromium/chrome/browser/settings/MainSettings;->$removePrefMethod(Ljava/lang/String;)V
+                    const-string v0, "default_browser_promo"
+                    invoke-virtual {p0, v0}, Lorg/chromium/chrome/browser/settings/MainSettings;->$removePrefMethod(Ljava/lang/String;)V
+                """,
+            )
+            val cMain = app.morphe.patches.shared.LocaleUtils.cleanClassName(fpMainSettings.originalClassDef.type)
+            hookedMethods.add("$cMain.onStartStripCards")
+        } catch (e: app.morphe.patcher.patch.PatchException) {
+            throw e
         } catch (e: Exception) {
             println("[Disable Prompts] MainSettings promo cleanup hook note: ${e.message}")
         }

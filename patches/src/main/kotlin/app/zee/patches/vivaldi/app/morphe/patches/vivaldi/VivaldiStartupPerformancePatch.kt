@@ -29,7 +29,14 @@ val vivaldiStartupPerformancePatch = bytecodePatch(
                 "Chrome.Homepage.PartnerCustomizedDefaultUri",
             ),
         )
-        val boolField = fp1.originalClassDef.fields.firstOrNull { it.type == "Ljava/lang/Boolean;" }?.name ?: "d"
+        // Exactly one Boolean initialized-flag field must exist; never guess
+        // the first Boolean or a hardcoded fallback (audit 25 Dec 2026).
+        val boolCandidates = fp1.originalClassDef.fields.filter { it.type == "Ljava/lang/Boolean;" }
+        val boolField = boolCandidates.singleOrNull()?.name
+            ?: throw PatchException(
+                "Vivaldi Startup Performance: expected exactly one Boolean initialized flag field, " +
+                    "found ${boolCandidates.size}: ${boolCandidates.joinToString { it.name }}",
+            )
         fp1.method.addInstructions(
             0,
             """

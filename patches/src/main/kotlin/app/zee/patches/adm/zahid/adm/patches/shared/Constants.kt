@@ -3,6 +3,7 @@ package zahid.adm.patches.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.SupportedAbi
 
 // ADM 14.0.44 (versionCode 140044), com.dv.adm. Stock distribution is a split
 // set (base + config.arm64_v8a + config.xxhdpi + config.en), so APKS.
@@ -17,6 +18,13 @@ object Constants {
         signatures = setOf(
             "6d2d2d6328c597f9a7cd7b42c5fe429d7c6a62a5af427be26db8140a18164ce9"
         ),
-        targets = listOf(AppTarget(version = "14.0.44", versionCode = 140044))
+        targets = listOf(
+            AppTarget(
+                version = "14.0.44",
+                // Audited stock is the arm64-v8a split set only; a single
+                // versionCode claimed every ABI without evidence.
+                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 140044)
+            )
+        )
     )
 }
