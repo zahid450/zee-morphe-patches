@@ -1,207 +1,169 @@
+<!--
+  Project documentation for Zee Morphe Patches.
+  Keep release counts, target versions and verification claims aligned with
+  CHANGELOG.md and the latest GitHub release.
+-->
+
 <p align="center">
-  <img src="assets/banner.svg" alt="Zee Morphe Patches" width="100%">
-</p>
-
-> **v1.2.1 — one integrated bundle, built from source in CI.** This repo is a single Morphe source: add it once and Morphe Manager downloads `patches-1.2.1.mpp` (160 patches, 105 default ON, for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper, Video Downloader) automatically. v1.2.1 fixes v1.2.0, which Manager could not load (CI bundle was missing `classes.dex`); the release now contains only the integrated bundle. Patch-time verified (list-patches 160/105, ADM test-patch; same patch code as v1.2.0, which was verified on all 7 target stocks). Clone device-test on my arm64-v8a Android 16 device is still pending — test in a clone first.
-
-
-<p align="center">
-  <a href="https://github.com/zahid450/zee-morphe-patches/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/zahid450/zee-morphe-patches?style=for-the-badge&logo=github"></a>
-  <a href="https://github.com/zahid450/zee-morphe-patches/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/zahid450/zee-morphe-patches/total?style=for-the-badge&logo=github"></a>
-  <a href="https://github.com/zahid450/zee-morphe-patches/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/zahid450/zee-morphe-patches?style=for-the-badge&logo=github"></a>
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/zahid450/zee-morphe-patches?style=for-the-badge&logo=github">
-  <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge"></a>
-  <a href="https://morphe.software"><img alt="Morphe" src="https://img.shields.io/badge/Morphe-Patches-8B5CF6?style=for-the-badge"></a>
+  <img src="assets/banner.svg" alt="Zee Morphe Patches — independent Android patch source for Morphe" width="100%">
 </p>
 
 <p align="center">
-  <a href="#-about">About</a> •
-  <a href="#-add-to-morphe">Add to Morphe</a> •
-  <a href="#-patches-list">Patches List</a> •
-  <a href="#-how-to-install">Install</a> •
-  <a href="#-faq">FAQ</a> •
-  <a href="#-troubleshooting">Troubleshooting</a> •
-  <a href="#-contributing">Contributing</a> •
-  <a href="#-credits">Credits</a> •
-  <a href="#-license">License</a>
+  <a href="https://github.com/zahid450/zee-morphe-patches/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/zahid450/zee-morphe-patches?style=for-the-badge&label=release"></a>
+  <a href="https://github.com/zahid450/zee-morphe-patches/actions/workflows/build.yml"><img alt="Build workflow" src="https://img.shields.io/github/actions/workflow/status/zahid450/zee-morphe-patches/build.yml?branch=main&style=for-the-badge&label=build"></a>
+  <a href="LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge"></a>
+  <a href="https://github.com/zahid450/zee-morphe-patches/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/zahid450/zee-morphe-patches?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#supported-apps">Supported apps</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#verification-and-compatibility">Verification</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="#support-and-contributing">Support</a>
 </p>
 
 ---
 
-## ❓ About
+## Overview
 
-Personal Morphe patch collection by **Zee** (zahid450), built and audited with AI assistance, shared publicly so others can benefit. Privacy, speed and ad-blocking patches for the apps below. **No root needed.**
+**Zee Morphe Patches** is an independent collection of patches for Android apps, distributed as a Morphe source. The project brings together browser, downloader, media and messaging app patches in one integrated bundle.
 
-> [!IMPORTANT]
-> **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
+- **One source:** add this repository to Morphe Manager once.
+- **One release bundle:** the latest published release provides a single integrated `.mpp` file.
+- **No root requirement:** the documented workflow uses Morphe Manager to patch and install Android APKs.
+- **Transparent status:** release notes distinguish build checks, patch-time tests and device runtime testing.
 
-> [!NOTE]
-> This repository is a **single integrated Morphe source** (`patches-1.2.1.mpp`, 160 patches, 105 default ON). Per-app legacy bundles remain in `bundles/` in the repo; releases contain only the integrated bundle. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
+This is an independent project. It is not affiliated with Morphe or any supported app developer.
 
-## ✨ Highlights
-
-- 🛡️ **Hard privacy** — telemetry/tracking blocks, anti-fingerprinting, sensor & Battery Status API guards
-- 🚫 **Ad-blocking** — banners, interstitials, sticky ads, consent walls, anti-adblock wall content restore
-- ⚡ **Speed** — debloat, no preload/prediction, parallel downloading, real 64-part progressive splitting
-- 🎨 **Customisation** — custom theme/branding, external downloader, userscripts for Brave
-- 🔍 **Audited** — hooks, registers, fingerprints and callers verified; no-op patches removed, not hidden
-
-## 🚀 Add to Morphe
+## Current release
 
 <p align="center">
   <a href="https://morphe.software/add-source?github=zahid450/zee-morphe-patches&name=Zee%20Morphe%20Patches">
-    <img src="assets/add-to-morphe.svg" alt="Add to Morphe" width="480">
+    <img src="assets/add-to-morphe.svg" alt="Add Zee Morphe Patches to Morphe Manager" width="420">
   </a>
 </p>
 
-Open the link on the phone that runs Morphe Manager. Morphe asks before adding anything.
+| Item | Published status |
+|---|---|
+| Latest release | [v1.2.1](https://github.com/zahid450/zee-morphe-patches/releases/tag/v1.2.1) |
+| Release asset | `patches-1.2.1.mpp` |
+| Patch inventory | 160 patches |
+| Enabled by default | 105 patches |
+| Build | Generated from this repository by GitHub Actions |
+| Android bundle check | Required `classes.dex` entry present |
 
-Manual add: Morphe Manager → **Sources** → **+** → **Remote** → paste:
+The current release fixes a packaging issue that prevented Morphe Manager from loading v1.2.0. See the [release notes](https://github.com/zahid450/zee-morphe-patches/releases) for the exact change and verification record.
+
+## Supported apps
+
+The current patch collection covers these app families:
+
+| App | Category | Recorded target build* |
+|---|---|---|
+| Brave | Web browser | 1.102.72 Monoarm64 |
+| Vivaldi | Web browser | 8.3.4192.96 arm64 |
+| 1DM | Download manager | 21.0 arm64 |
+| ADM | Download manager | 14.0.44 |
+| ARY PLUS | Streaming app | 3.8.3 |
+| Beeper | Messaging app | 4.70.2 |
+| Video Downloader | Video utility | 2.8.0 arm64 |
+
+*These are the target versions recorded in the project's patch-time validation notes. Patch compatibility is version-specific: a different app build may fail fingerprint matching and should not be assumed compatible. Check the [latest release notes](https://github.com/zahid450/zee-morphe-patches/releases/latest) before patching.
+
+## Quick start
+
+### Add as a Morphe source
+
+1. Open this page on the Android device that has Morphe Manager installed.
+2. Tap **Add to Morphe** above.
+3. Review the source details in Morphe Manager and confirm the addition.
+4. Refresh the source to see the latest published bundle.
+
+To add it manually, open Morphe Manager and go to **Sources → + → Remote**, then enter:
 
 ```text
 https://github.com/zahid450/zee-morphe-patches
 ```
 
-## 🩹 Patches list
+### Patch an app
 
-> **[Latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest)** · `main` · **7 bundles** across **7 apps**
+1. Back up important app data before changing the installed app.
+2. Use a clean, unmodified APK that matches the target version listed for the patch.
+3. Start with the default patch selection. Enable optional patches only when you understand their effect.
+4. Patch and install through Morphe Manager.
+5. If Android refuses to install over the original app because the signing certificate changed, use a clone or uninstall the original only after confirming your data is backed up.
 
-| # | App | Bundle | Version | Patches | 🎯 Target version |
-|---|---|---|---|---|---|
-| 1 | **Brave** | `Zee-Brave-2.0.7.mpp` | 2.0.7 | 92 (59 default ON, 60 with selection) | Brave 1.102.72 Monoarm64 |
-| 2 | **Vivaldi** | `Zee-Vivaldi-1.1.1.mpp` | 1.1.1 | 40 (23 default ON) | Vivaldi 8.3.4192.96 arm64 |
-| 3 | **1DM** | `Zee-IDM-1.0.3.mpp` | 1.0.3 | Ads off, 64 parts, 32 simultaneous | 1DM 20.0 / 21.0 arm64 |
-| 4 | **ADM** | `Zee-ADM-1.0.2.mpp` | 1.0.2 | Ads off, 64 connections | See release notes |
-| 5 | **ARY PLUS** | `Zee-ARY-PLUS-1.0.1.mpp` | 1.0.1 | 3 (all default ON) | ARY PLUS 3.8.3 |
-| 6 | **Beeper** | `Zee-Beeper-1.1.1.mpp` | 1.1.1 | Merged bundle | Beeper |
-| 7 | **Video Downloader** | `Zee-Video-Downloader-1.1.1.mpp` | 1.1.1 | Merged bundle | 2.8.0 arm64 |
+**Safety note:** test unfamiliar patch combinations in a clone first. A successful build or patch operation does not prove that the modified app will run correctly on every device.
 
-<details>
-<summary><b>📦 Brave — what's inside</b></summary>
+## Verification and compatibility
 
-Hard privacy/anti-fingerprinting, debloat, telemetry/tracking blocks (including native tracking-server block, ON), Battery Status API block, anti-adblock wall content restore, custom theme + Surface uses background, external downloader selection included in the release. Clone Package stays OFF — select it in one bundle only if you build a clone.
+Verification is reported in separate stages so that a successful build is not confused with a successful runtime test.
 
-</details>
-
-<details>
-<summary><b>📦 Vivaldi — what's inside</b></summary>
-
-Tier 1 privacy/speed prefs (HTTPS-First, Hard Privacy, WebRTC leak protection, Secure DNS with 8 unfiltered DoH, parallel downloading, autoplay off) + Tier 2 spoofs/permissions. Sync login blocked at Java level. Experimental native-host patches OFF by default — clone-test one at a time.
-
-</details>
-
-<details>
-<summary><b>📦 1DM / ADM — what's inside</b></summary>
-
-Real 64-part progressive splitting (16 → 32 → 64, device-confirmed), ads and promos removed, 32 simultaneous downloads in 1DM. Server connection limits and small files can still reduce actual parts.
-
-</details>
-
-<details>
-<summary><b>📦 ARY PLUS — what's inside</b></summary>
-
-PairIP bypass, hide ads (banner/native/interstitial/sticky/consent), custom branding (Original by default). Independent implementation from dex/resource audit. Unselect universal duplicate patches for this app.
-
-</details>
-
-<details>
-<summary><b>📦 Beeper / Video Downloader — what's inside</b></summary>
-
-Merged bundles, device-verified working. Video Downloader: YouTube is blocked by the service — accepted, not a patch fault.
-
-</details>
-
-## 🧰 Userscripts
-
-In [`userscripts/`](userscripts/) for Brave's built-in Userscripts tab:
-
-| Script | What it does |
+| Stage | Current v1.2.1 record |
 |---|---|
-| `anti-anti-adblock.user.js` | General anti-anti-adblock layer — bait alive, fake ad globals, wall/backdrop removal |
-| `anti-adblock-wall.user.js` | Removes anti-adblock walls and unhides content |
-| `move2link-siendu-cleaner.user.js` | Targeted cleaner for move2link/siendu flows — ads, popunders, redirect traps, black-screen backdrop |
+| CI build | Successful; the release bundle was built by GitHub Actions |
+| Bundle structure | Checked for `classes.dex`, which Morphe Manager requires |
+| Patch inventory | Morphe Desktop reports 160 patches, 105 enabled by default |
+| Direct patch test | ADM 14.0.44 default test-patch applied 3 patches without `--force` |
+| Full target coverage | The same patch definitions were patch-time tested against the seven recorded stock targets during v1.2.0 validation |
+| Clone-device runtime test | Pending for the current integrated release |
 
-## 📲 How to install
+Runtime behaviour can vary with Android version, app build, device configuration and patch selection. Please report reproducible issues with the exact versions and logs.
 
-1. Install [Morphe Manager](https://morphe.software) on your Android device.
-2. Tap **Add to Morphe** above, or download the `.mpp` for your app from the [latest release](https://github.com/zahid450/zee-morphe-patches/releases/latest) and import it as a local source.
-3. Get a clean, supported version of the target app (exact versions in the table). **Never patch an already-patched APK.**
-4. Select the patches — defaults are the tested set — then patch and install. Uninstall the original first unless you patch a clone, because the signature changes.
-5. Keep the bundle file: updating a patched app means patching the new stock version again.
+## Build from source
 
-## ❔ FAQ
+The repository contains the Gradle project and patch source. GitHub Actions builds the integrated Morphe bundle.
 
-<details>
-<summary><b>Do I need root?</b></summary>
+**Requirements**
+- JDK 21
+- Android SDK
+- Git
 
-No. Morphe patches the APK on-device and you install the result like any app.
-
-</details>
-
-<details>
-<summary><b>Why per-app bundles instead of one?</b></summary>
-
-Each bundle targets one app version exactly, which keeps fingerprints strict and failures loud. A merged bundle is planned once the collection stabilises.
-
-</details>
-
-<details>
-<summary><b>Which app version should I patch?</b></summary>
-
-The exact target version in the table. Other versions may fail fingerprint matching — that failure is intentional, it stops a broken patch from being applied silently.
-
-</details>
-
-<details>
-<summary><b>Will my data survive?</b></summary>
-
-Patching changes the signature, so installing over the original usually fails. Back up, uninstall the original, install the patched build — or patch a clone and keep both.
-
-</details>
-
-<details>
-<summary><b>Can server-side features be unlocked?</b></summary>
-
-No. Anything validated on a server (cloud sync, server-checked subscriptions) cannot be bypassed by a client-side patch.
-
-</details>
-
-## 🛠️ Troubleshooting
-
-| Problem | What to do |
-|---|---|
-| Fingerprint mismatch | Wrong app version or already-patched APK. Use clean stock at the target version. |
-| App crashes on open | Test defaults only in a clone. Note which extra patches were ON. |
-| Ads still show | Check the app's own bundle is selected and universal duplicates are OFF. |
-| Black screen on a download site | Enable the userscripts; if still black, turn Shields off for that site only. |
-| Still stuck | [Open an issue](https://github.com/zahid450/zee-morphe-patches/issues/new/choose) with app version, bundle version, selected patches and a crash log. |
-
-## 🤝 Contributing
-
-Bug reports and patch requests are welcome via [Issues](https://github.com/zahid450/zee-morphe-patches/issues/new/choose). Please include the app name, package name, exact app version and what you expected vs. what happened. Before requesting a patch, check whether the feature is validated server-side — those cannot be patched.
-
-## ⭐ Support
-
-If these patches helped you, **star this repo** ⭐ — it helps other users find it. Sharing the Add-to-Morphe link helps too.
-
-## 🔨 Build from source
+**Build order matters.** Generate the patch list first, then run the Android bundle task last:
 
 ```sh
-./gradlew :patches:generatePatchesList   # first
-./gradlew :patches:buildAndroid          # LAST - adds classes.dex Manager needs
-# bundle: patches/build/libs/patches-1.2.1.mpp (must contain classes.dex)
+./gradlew :patches:generatePatchesList
+./gradlew :patches:buildAndroid
 ```
 
-Requires JDK 21 and the Android SDK; CI (`.github/workflows/build.yml`) builds the bundle on every push and uploads it as an artifact. Patch source is complete (321 Kotlin files, 160 patches / 105 default ON); some runtime extension `.mpe` files are still prebuilt upstream binaries — see [`PREBUILT.md`](PREBUILT.md) for the honest inventory and [`docs/migration/integration-1.2.0.md`](docs/migration/integration-1.2.0.md) for the verification record. v1.2.0 was the first source-built release but shipped without `classes.dex` (CI ran `generatePatchesList` after `buildAndroid`, re-running `jar` and stripping the dex), so Morphe Manager could not load it. v1.2.1 fixes the CI order, gates on `classes.dex`, and was hash-verified from the exact CI artifact (run 51676446835) before release; clone device-testing is still pending and stated in the release notes.
+The output is written under `patches/build/libs/`. The CI workflow checks that the generated `.mpp` contains `classes.dex` before uploading the artifact.
 
-## 🙏 Credits
+### Source availability
 
-Built by studying how existing Morphe/ReVanced patch creators solved the same problems, with credit to those creators and to the Morphe project. Page structure learned from community patch repos (darkbyteprojects, iAmGodKiller, byehi98, RashKash103, MorpheApp, ReVanced) — no text or images copied. Where a method was learned from a working upstream patch, it was re-implemented and re-verified against the target app rather than copied blindly.
+The patch implementation is published in this repository. Some runtime extension files are still distributed as prebuilt upstream binaries; the project does **not** claim that every binary is reproducible from the checked-in source today. The [prebuilt-input inventory](PREBUILT.md) identifies these files and their origins.
 
-## ⚠️ Disclaimer
+## Repository layout
 
-Not affiliated with Brave, Vivaldi, 1DM, ADM, ARY, Beeper, Morphe, or any app maker. Patch only apps you have the right to modify, at your own risk. No stock APKs are distributed here.
+| Path | Purpose |
+|---|---|
+| `patches/` | Main Kotlin patch project |
+| `extensions/` | Extension modules built from source in this repository |
+| `extension-sources/` | Additional extension source material |
+| `userscripts/` | Browser userscript source files |
+| `bundles/` | Versioned Morphe bundle files used by the release process |
+| `patches-list.json` | Patch catalogue and defaults |
+| `patches-bundle.json` | Morphe source metadata |
+| `docs/` | Release and migration notes |
+| `PREBUILT.md` | Inventory of prebuilt runtime inputs |
 
-## 📜 License
+## Support and contributing
 
-[GPL-3.0](LICENSE), consistent with the Morphe ecosystem.
+Before opening an issue, check the [latest release notes](https://github.com/zahid450/zee-morphe-patches/releases/latest) and confirm that your app version matches a documented target.
+
+- **Bug report:** use the [bug report template](https://github.com/zahid450/zee-morphe-patches/issues/new?template=bug_report.md).
+- **Patch request:** use the [patch request template](https://github.com/zahid450/zee-morphe-patches/issues/new?template=patch_request.md).
+- **Source changes:** submit a focused pull request with a clear description, test evidence and any relevant compatibility notes.
+
+For a useful bug report, include the app name and version, Android version, Morphe Manager version, bundle version, selected patches, steps to reproduce and a relevant log. Remove personal data and tokens from logs before posting.
+
+## Credits and licensing
+
+This project builds on the Morphe patching ecosystem and includes third-party components. Individual source files and [PREBUILT.md](PREBUILT.md) contain the applicable attribution and origin information.
+
+The repository is licensed under [GNU GPL-3.0](LICENSE). Third-party components remain subject to their respective notices and license terms.
+
+## Disclaimer
+
+Use patches only on apps and devices you are authorised to modify. Patching can affect stability, app data, signatures and compatibility. The project is provided without warranty and is not endorsed by the developers of Morphe, Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper or Video Downloader.
