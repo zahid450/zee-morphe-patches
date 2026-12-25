@@ -474,7 +474,7 @@ val backgroundPlayPatch = bytecodePatch(
 val socialEmbedsPatch = bytecodePatch(
     name = "Social Embeds Blocked",
     description = "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. — brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
-    default = true,
+    default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
     extendWith("extensions/zahid-exr.mpe")

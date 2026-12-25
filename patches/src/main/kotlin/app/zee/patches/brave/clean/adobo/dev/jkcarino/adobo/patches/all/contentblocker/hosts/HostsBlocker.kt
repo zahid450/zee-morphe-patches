@@ -152,7 +152,7 @@ class HostsBlocker private constructor(
                 // example.com # comment here         -> example.com
                 // # comment only                     -> (ignored)
                 val trimmed = line.substringBefore(COMMENT_CHAR).trim()
-                if (trimmed.isBlank()) continue
+                if (trimmed.isBlank() || trimmed.startsWith("@@")) continue
 
                 // 0.0.0.0 example.com     -> example.com
                 // https://example.com/ads -> example.com
@@ -170,7 +170,7 @@ class HostsBlocker private constructor(
                     tokens
                 }
                 for (token in hostTokens) {
-                    val host = extractHost(token) ?: continue
+                    val host = normalizeCandidate(token) ?: continue
                     if (host in RESERVED_HOSTNAMES) continue
                     if (isHostValid(host)) {
                         out.add(host.lowercase())
@@ -193,7 +193,23 @@ class HostsBlocker private constructor(
             if (parts.size !in MIN_PARTS..MAX_PARTS) return false
 
             if (parts.any { !isValidDomainLabel(it) }) return false
+            // Hosts blocker blocks domain names, not IP addresses
+            // (Zahid decision 25 Dec 2026: reject IP-as-domain).
+            if (parts.all { part -> part.all { it in '0'..'9' } }) return false
             return true
+        }
+
+        /**
+         * Normalizes adblock-style candidates and trailing-dot
+         * domains to a plain host.
+         */
+        private fun normalizeCandidate(candidate: String): String? {
+            var value = candidate.trim()
+            if (value.startsWith("||")) value = value.removePrefix("||")
+            if (value.startsWith("*.")) value = value.removePrefix("*.")
+            value = value.substringBefore('^').substringBefore('$')
+            val host = extractHost(value) ?: return null
+            return host.trimEnd('.')
         }
 
         private fun isValidDomainLabel(label: String): Boolean {
