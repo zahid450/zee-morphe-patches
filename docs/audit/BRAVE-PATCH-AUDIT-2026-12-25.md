@@ -65,7 +65,8 @@ The base working branch contained two separate changes documented in `docs/BRAVE
 3. **Hosts Blocker runtime fixtures:** exercise both Kotlin hosts parsers with IPv4 and IPv6 mapping rows, tabs, multiple aliases, plain domain lists, URL entries, comments, malformed labels, wildcard subdomain matching, and Remove Ads Lite path-scoped entries.
 4. **NTP compatibility:** patch-time test the four-column patch on the exact supported Stable/Beta/Nightly stock APKs. Keep it default OFF until those tests pass.
 5. **Brave VPN:** verify VPN startup, connection, reconnect, and profile settings in a patched clone with the default option state.
-6. **Security-sensitive defaults:** retain the corresponding patches and options; review any proposal to change their defaults separately rather than removing source or runtime components.
+6. **Stop unused feature wakeups:** this patch is default OFF, but when selected it disables Brave VPN, Playlist playback, Leo Actor, all listed home-screen widgets, and the web-app package-cleanup receiver. Its former description incorrectly implied those features were already off by default. The warning and comments are now explicit; test only after deciding those features are not needed.
+7. **Security-sensitive defaults:** retain the corresponding patches and options; review any proposal to change their defaults separately rather than removing source or runtime components.
 
 ## Validation limits
 
