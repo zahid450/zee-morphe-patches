@@ -1,29 +1,25 @@
-# PR #10 updated description (apply manually — API token returned 403 on PR edit)
+# PR #10 — Fix Brave patch audit findings (non-removal repair)
 
-## Status (2026-12-25, v2.1.7 test build, head 0b84b24, CI run 51755507008 PASS — DO NOT MERGE yet)
+> Paste-ready updated PR description (API token cannot edit PR body — 403). Replace the PR #10 description with the text below.
 
-This PR branch is the repair/test branch only. **Main is untouched** (v1.2.1, 160/105). PR #8 and #9 are excluded/unmerged. No merge or release without Zahid's explicit approval after clone device test.
+## Current candidate: v2.1.8 (test branch only, main untouched)
 
-### Current build
-- Version **2.1.7**, inventory **159 patches / 101 default ON** (Brave 71/57, Vivaldi 38/23, Beeper 10/6, Video Downloader 10/9, ADM 3/3, ARY PLUS 3/3, 1DM 2/2)
-- Previous head `4fc9ffe` CI run 51753797419 PASS; exact artifact committed as `bundles/patches-2.1.6.mpp` with `bundles/patches-2.1.6.provenance.json` (CI run + head SHA + sha256). Release workflow now verifies provenance and refuses overwrite.
+- Head: `de3618d` on `fix/brave-patch-audit-2026-12-25`; base `test/zee-brave-latest-2026-12-25`. **Not merged to main; main remains v1.2.1 (160 patches / 105 default ON).**
+- CI: Build .mpp run 51759018228 PASS; userscript fixtures PASS; Chromium wall fixtures PASS.
+- Artifact: `patches-2.1.8.mpp`, 159 patches / 101 default ON; Brave 69 compatible / 55 default ON; Vivaldi 38 / 23. `classes.dex` present, 15 `.mpe` payloads. SHA-256 `3007ab6346e9aa3e7d51c2f213564fae9a250df77015470f9e599728bfe4c1ec`. Provenance: `bundles/patches-2.1.8.provenance.json`.
 
-### Zahid's decisions applied
-- Brave Origin VPN switch **and** VPN library removed (`removeVpnLibrary` default ON); Rewards/News/Wallet/Leo preserved
-- Social Embeds Blocked preserved, default **OFF**
-- Block Third-Party Cookies default **OFF**; Anti-Adblock Wall opt-in OFF; Site Access merged into SafeSearch patch (ECH + Secure DNS preserved, one owner)
-- Hosts parsers reject IP-as-domain
+## Decisions applied (Zahid, 25 Dec 2026)
 
-### Verified
-- Parser fixtures on exact integration sources: Adobo 43/43, Blaze 43/43, zero regressions
-- Regression tests 16/16
-- All-patches patch-time (2.1.6 artifact, stock APKs): ADM 3/3, ARY 3/3, Beeper 10/10, 1DM 21.0 2/2; Brave 71/71 and Video Downloader 10/10 on the exact 2.1.7 artifact, Vivaldi 36/38 all-enabled (Force Screen Timeout + Strip Logging pass alone; all-enabled interaction, both default OFF)
-- Privacy Permissions re-inventory vs Brave 1.102.72 manifest: `docs/audit/PRIVACY-PERMISSIONS-REINVENTORY-1.102.72.md`
+- Brave Origin VPN switch **and** VPN library removed (`removeVpnLibrary` default ON); Rewards/News/Wallet/Leo preserved.
+- Social Embeds Blocked preserved, default **OFF**.
+- Block Third-Party Cookies default **OFF**.
+- Hosts parsers (Adobo + Blaze): IP-as-domain rejected; exact-source tests 43/43 + 43/43, zero regressions.
+- Locale PAK Slimmer + Skip First Run are **Vivaldi-only** — they no longer show for Brave 1.102.72 (Brave has dedicated Remove Extra Locale PAKs + Skip Welcome Screens). Patches preserved, not deleted.
+- PR #8 and PR #9 excluded/unmerged. No premium/security patch deleted or weakened.
 
-### Still pending (gates)
-- Zahid clone device test (runtime: browsing, notifications, downloads, wall sites, Origin settings)
-- Runtime matrix rows in `docs/runtime-test-matrix.md`
-- Safe Browsing default decision
-- Clean integration branch from main after gates; final audit
+## Verification
 
-Earlier audit docs contain superseded intermediate positions (VPN preservation, Social Embeds default ON) — correction notes appended 2026-12-25; this description and the final repair list are current.
+- All-selectable test-patch vs stock: Brave 1.102.72 Monoarm64 **69/69 applied, 0 failed**; Vivaldi 8.3.4192.96 **38/38**; Video Downloader 10/10, Beeper 10/10, ADM 3/3, ARY PLUS 3/3, 1DM 21.0 2/2.
+- Non-Brave audit items addressed (Vivaldi exactly-one reflection, DelayedPrefTask fail-loud, Video Downloader HLS/hosts/manifest, ADM ABI arm64-only, ARY branding diagnostics, release workflow tag validation/no-clobber/SHA-256).
+- Runtime gate still open: Zahid clone device test. Safe Browsing default decision pending.
+- Promotion to main only via clean integration branch after clone test + Zahid approval.
