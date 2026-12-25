@@ -51,3 +51,13 @@ test("Remove Ads Lite hosts parser skips mapping addresses and retains path-scop
   assert.match(source, /private fun isValidDomainLabel\(label: String\)/);
   assert.match(source, /path\.startsWith\(requiredPath, ignoreCase = true\)/);
 });
+
+test("Social Embeds patch remains available with its original preference helper", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/merged/zahid/privacy/PrivacyPatches.kt");
+  assert.match(source, /val socialEmbedsPatch = bytecodePatch\(/);
+  assert.match(source, /name = "Social Embeds Blocked"/);
+  assert.match(source, /"zahidSocialEmbeds", 7/);
+  assert.match(source, /brave\.fb_embed_default/);
+  assert.match(source, /brave\.twitter_embed_default/);
+  assert.match(source, /brave\.linkedin_embed_default/);
+});
