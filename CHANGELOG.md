@@ -2,6 +2,9 @@
 
 ### Highlights
 - Consolidates patches for **Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader** into one Morphe Manager-compatible `.mpp` bundle.
+
+> **Tested Brave build:** Brave **1.102.72** (Chromium 160.0.8195.60), `BraveMonoarm64.apk`, downloaded from the official [Brave v1.102.72 GitHub release](https://github.com/brave/brave-browser/releases/tag/v1.102.72). This is a GitHub release build, not yet the Google Play Store stable (Play is still on the 1.101.x line; the 1.102 public rollout is expected 5 January 2027). For the tested result, download that specific Monoarm64 build from Brave's GitHub releases. `Bravearm64Universal.apk` is untested with this bundle.
+
 - Includes **158 patches**, with **101 enabled by default**. The Brave-compatible subset contains 70 patches, 57 enabled by default.
 - Builds the e171 runtime extension from source in this repository. Other prebuilt runtime inputs are documented in [PREBUILT.md](PREBUILT.md).
 
