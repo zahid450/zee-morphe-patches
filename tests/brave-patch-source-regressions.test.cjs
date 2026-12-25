@@ -77,3 +77,11 @@ test("Stop Unused Feature Wakeups clearly warns that opting in disables active f
   assert.match(source, /Playlist playback services/);
   assert.match(source, /widgets disappear/);
 });
+
+
+test("Startup optimization does not guess an obfuscated Boolean field", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/dh6k/app/morphe/patches/brave/BraveStartupPerformancePatch.kt");
+  assert.match(source, /candidates\.singleOrNull\(\)/);
+  assert.match(source, /Expected exactly one Boolean initialized flag field/);
+  assert.doesNotMatch(source, /\?: "b"/);
+});
