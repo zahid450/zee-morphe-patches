@@ -66,6 +66,14 @@ This repair adds no patch deletions and removes no user-facing feature. No payme
 
 The base working branch contained two separate changes documented in `docs/BRAVE-DEFAULTS-CLEANUP.md`: Site Access ECH/DNS ownership was consolidated into the SafeSearch patch (the DNS/ECH behavior is retained in the merged owner), and Social Embeds was removed. This repair branch has now restored the full `Social Embeds Blocked` patch and its original helper ID 7, with its original default ON, so that feature is present again. A fresh generated patch inventory is required to confirm the post-restoration counts. The Site Access consolidation remains a single-owner refactor, not a loss of its ECH or DNS behavior.
 
+## Security and permission review
+
+- **Disable Google Safe Browsing in WebView** remains present and default ON. It writes `android.webkit.WebView.EnableSafeBrowsing=false`, so the impact is on embedded Android WebView content; it does not turn off Safe Browsing in Brave's main browser engine. The patch description now makes that distinction and warns about the reduced WebView phishing/malware protection. Its availability and default were not changed.
+- **Brave Privacy Permissions** remains present and default ON. Its permission inventory comment is based on Brave 1.101.63, while this branch's stable compatibility target is Brave 1.102.72. The option defaults are conservative for location/camera/microphone/Bluetooth/biometrics, but the target APK's actual manifest should be re-inventoried before release so newly added permissions or declarations are not missed.
+- **Brave Origin** remains present and untouched. It alters subscription checks and unlocks Origin feature toggles for Rewards, News, Wallet, VPN and AI/Leo-related features. This is entitlement-sensitive code and needs dedicated runtime regression tests; no entitlement or licensing code was removed by this audit.
+- **Stop Background Wakeups** remains default ON and forces `GooglePlayServicesChecker.shouldDisableBackgroundSync()` to true. Verify push delivery, PWA/web-app background sync and upload workflows on a clone before release.
+- **Stop Promo Notifications** remains default ON and short-circuits Chromium's notification scheduler plus Brave-specific promo/retention notification hooks. Verify ordinary web push and non-promotional notifications remain functional on device.
+
 ## Recommendations for the next review
 
 1. **WebView Safe Browsing:** `Disable Google Safe Browsing in WebView` remains present and default ON. Its own description says it disables Google Safe Browsing checks. Keep the patch available, but consider making it opt-in/default OFF after explicit approval; this repair intentionally does not change it.
