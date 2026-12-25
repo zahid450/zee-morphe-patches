@@ -471,6 +471,26 @@ val backgroundPlayPatch = bytecodePatch(
 }
 
 @Suppress("unused")
+val socialEmbedsPatch = bytecodePatch(
+    name = "Social Embeds Blocked",
+    description = "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. — brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+    default = true,
+) {
+    compatibleWith(Constants.COMPATIBILITY_BRAVE)
+    extendWith("extensions/zahid-exr.mpe")
+    execute {
+        injectPrefHelper(
+            "zahidSocialEmbeds", 7,
+            listOf(
+                PrefValue.Bool("brave.fb_embed_default", false),
+                PrefValue.Bool("brave.twitter_embed_default", false),
+                PrefValue.Bool("brave.linkedin_embed_default", false),
+            ),
+        )
+    }
+}
+
+@Suppress("unused")
 val cookieControlsPatch = bytecodePatch(
     name = "Block Third-Party Cookies (cookie pref)",
     description = "OPT-IN, default OFF (general profile; can break SSO/payment/embedded login): profile.cookie_controls_mode=1 (block third-party cookies) via Chromium pref. Brave Shields already blocks cross-site cookies by default, so this is enforcement only. Most suspicious persisted value in the every-launch ANR (fixed by data clear); enable alone in clone to bisect. Disabling later does NOT revert the written value.",
