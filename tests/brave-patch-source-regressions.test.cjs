@@ -13,7 +13,7 @@ test("both Mintegral implementations use valid DEX class descriptors", () => {
   ];
   for (const file of files) {
     const source = read(file);
-    const descriptors = [...source.matchAll(/"(Lcom\\/[^"]+)"/g)].map((match) => match[1]);
+    const descriptors = source.split('"').filter((value) => value.startsWith("Lcom/"));
     assert.ok(descriptors.length > 0, `expected Mintegral descriptors in ${file}`);
     for (const descriptor of descriptors) {
       assert.ok(descriptor.endsWith(";"), `${file}: invalid DEX descriptor: ${descriptor}`);
