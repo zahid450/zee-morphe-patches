@@ -31,14 +31,17 @@ public final class CommandLineFeatures {
             if (featuresCsv == null || DONE.contains(featuresCsv)) return;
             Class<?> cl = Class.forName("org.chromium.base.CommandLine");
             if (!isInitialized(cl)) return;
-            Object singleton = null;
+            // Exactly-one: never take the first matching field/method.
+            Field singletonField = null;
             for (Field f : cl.getDeclaredFields()) {
                 if (Modifier.isStatic(f.getModifiers()) && f.getType() == cl) {
-                    f.setAccessible(true);
-                    singleton = f.get(null);
-                    break;
+                    if (singletonField != null) return;
+                    singletonField = f;
                 }
             }
+            if (singletonField == null) return;
+            singletonField.setAccessible(true);
+            Object singleton = singletonField.get(null);
             if (singleton == null) return;
 
             List<String> wanted = new ArrayList<>();
@@ -100,44 +103,57 @@ public final class CommandLineFeatures {
     }
 
     private static boolean isInitialized(Class<?> cl) throws Exception {
+        Method match = null;
         for (Method m : cl.getDeclaredMethods()) {
             if (Modifier.isStatic(m.getModifiers()) && m.getReturnType() == boolean.class
                     && m.getParameterTypes().length == 0
                     && !"wasFlagsLoadedFromFile".equals(m.getName())) {
-                m.setAccessible(true);
-                return Boolean.TRUE.equals(m.invoke(null));
+                if (match != null) return false;
+                match = m;
             }
         }
-        return false;
+        if (match == null) return false;
+        match.setAccessible(true);
+        return Boolean.TRUE.equals(match.invoke(null));
     }
 
     private static String getSwitchValue(Class<?> cl, Object singleton, String name)
             throws Exception {
+        Method match = null;
         for (Method m : cl.getDeclaredMethods()) {
             Class<?>[] p = m.getParameterTypes();
             if (!Modifier.isStatic(m.getModifiers()) && m.getReturnType() == String.class
                     && p.length == 1 && p[0] == String.class) {
-                m.setAccessible(true);
-                Object r = m.invoke(singleton, name);
-                return r instanceof String ? (String) r : null;
+                if (match != null) return null;
+                match = m;
             }
         }
-        return null;
+        if (match == null) return null;
+        match.setAccessible(true);
+        Object r = match.invoke(singleton, name);
+        return r instanceof String ? (String) r : null;
     }
 
     private static void appendSwitchWithValue(Class<?> cl, Object singleton,
                                               String name, String value) throws Exception {
+        Method match = null;
         for (Method m : cl.getDeclaredMethods()) {
             Class<?>[] p = m.getParameterTypes();
             if (!Modifier.isStatic(m.getModifiers())
                     && Modifier.isSynchronized(m.getModifiers())
                     && m.getReturnType() == void.class && p.length == 2
                     && p[0] == String.class && p[1] == String.class) {
-                m.setAccessible(true);
-                m.invoke(singleton, name, value);
-                return;
+                if (match != null) {
+                    throw new IllegalStateException(
+                            "appendSwitchWithValue ambiguous");
+                }
+                match = m;
             }
         }
-        throw new IllegalStateException("appendSwitchWithValue not found");
+        if (match == null) {
+            throw new IllegalStateException("appendSwitchWithValue not found");
+        }
+        match.setAccessible(true);
+        match.invoke(singleton, name, value);
     }
 }

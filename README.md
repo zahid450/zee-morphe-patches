@@ -69,7 +69,7 @@ https://github.com/zahid450/zee-morphe-patches
 | # | App | Bundle | Version | Patches | 🎯 Target version |
 |---|---|---|---|---|---|
 | 1 | **Brave** | `Zee-Brave-2.0.7.mpp` | 2.0.7 | 92 (59 default ON, 60 with selection) | Brave 1.102.72 Monoarm64 |
-| 2 | **Vivaldi** | `Zee-Vivaldi-1.1.1.mpp` | 1.1.1 | 40 (23 default ON) | Vivaldi 8.3.4192.96 arm64 |
+| 2 | **Vivaldi** | `Zee-Vivaldi-1.1.1.mpp` (legacy standalone) | 1.1.1 | 40 in the legacy standalone bundle; **38 Vivaldi-compatible (23 default ON) in the integrated bundle** per generated `patches-list.json` v1.2.1 | Vivaldi 8.3.4192.96 arm64 |
 | 3 | **1DM** | `Zee-IDM-1.0.3.mpp` | 1.0.3 | Ads off, 64 parts, 32 simultaneous | 1DM 20.0 / 21.0 arm64 |
 | 4 | **ADM** | `Zee-ADM-1.0.2.mpp` | 1.0.2 | Ads off, 64 connections | See release notes |
 | 5 | **ARY PLUS** | `Zee-ARY-PLUS-1.0.1.mpp` | 1.0.1 | 3 (all default ON) | ARY PLUS 3.8.3 |
@@ -87,6 +87,8 @@ Hard privacy/anti-fingerprinting, debloat, telemetry/tracking blocks (including 
 <summary><b>📦 Vivaldi — what's inside</b></summary>
 
 Tier 1 privacy/speed prefs (HTTPS-First, Hard Privacy, WebRTC leak protection, Secure DNS with 8 unfiltered DoH, parallel downloading, autoplay off) + Tier 2 spoofs/permissions. Sync login blocked at Java level. Experimental native-host patches OFF by default — clone-test one at a time.
+
+Count note (reconciled against the generated inventory, not hand-counted): `patches-list.json` v1.2.1 lists 160 patches total, of which **38 are Vivaldi-compatible and 23 of those are default ON** (33 Vivaldi-only + 5 also Brave-compatible in that generated list). The older standalone `Zee-Vivaldi-1.1.1.mpp` in `bundles/` contained 40 — that is a different, legacy artifact, not the integrated bundle's Vivaldi count. Regenerate with `./gradlew :patches:generatePatchesList` after patch changes and update this note from the new `patches-list.json`; do not hand-edit `patches-list.json`.
 
 </details>
 

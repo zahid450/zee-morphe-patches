@@ -19,6 +19,10 @@ jobs:
         run: |
           set -euo pipefail
           TAG="$INPUT_TAG"
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
+            echo "::error::Invalid release tag format: $TAG (expected vX.Y.Z)"
+            exit 1
+          fi
           VERSION="${TAG#v}"
           ASSET="bundles/patches-${VERSION}.mpp"
           if [ ! -f "$ASSET" ]; then
@@ -34,10 +38,17 @@ jobs:
               sys.exit(1)
           print(sys.argv[1], 'classes.dex present,', len(names), 'entries')
           PYEOF
+          SHA256="$(sha256sum "$ASSET" | awk '{print $1}')"
+          echo "SHA256 $ASSET $SHA256"
+          echo "$SHA256  $(basename "$ASSET")" > "$ASSET.sha256"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ASSET" --clobber
+            if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$(basename "$ASSET")"; then
+              echo "::error::Asset $(basename "$ASSET") already exists on release $TAG - refusing to overwrite (no --clobber)"
+              exit 1
+            fi
+            gh release upload "$TAG" "$ASSET" "$ASSET.sha256"
           else
-            gh release create "$TAG" "$ASSET" \
+            gh release create "$TAG" "$ASSET" "$ASSET.sha256" \
               --title "Zee Morphe Patches $TAG" \
               --notes-file CHANGELOG.md
           fi

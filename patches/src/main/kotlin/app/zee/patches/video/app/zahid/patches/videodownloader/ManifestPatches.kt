@@ -16,22 +16,33 @@ private const val MAIN_TABS_ACTIVITY = "video.downloader.videodownloader.activit
 private const val BROWSER_DOWNLOADER_ACTIVITY =
     "video.downloader.videodownloader.five.activity.BrowserDownloaderActivity"
 
+private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
+
+// Decoded manifests may expose android:* attributes either namespace-aware
+// (local name under ANDROID_NS) or as literal "android:<name>" attributes,
+// depending on the decoder; read both, namespace first.
+private fun Element.androidAttr(localName: String): String {
+    val namespaced = runCatching { getAttributeNS(ANDROID_NS, localName) }.getOrNull()
+    if (!namespaced.isNullOrEmpty()) return namespaced
+    return getAttribute("android:$localName")
+}
+
 private fun Element.childElements(tag: String): List<Element> {
     val nodes = getElementsByTagName(tag)
     return (0 until nodes.length).mapNotNull { nodes.item(it) as? Element }
 }
 
 private fun Element.hasAttr(tag: String, attr: String, value: String) =
-    childElements(tag).any { it.getAttribute(attr) == value }
+    childElements(tag).any { it.androidAttr(attr) == value }
 
 private fun Element.isBareHttp(): Boolean = childElements("data").any {
-    val scheme = it.getAttribute("android:scheme")
+    val scheme = it.androidAttr("scheme")
     scheme == "http" || scheme == "https"
 }
 
 private fun Element.removeHttpData() {
     childElements("data").forEach {
-        val scheme = it.getAttribute("android:scheme")
+        val scheme = it.androidAttr("scheme")
         if (scheme == "http" || scheme == "https") removeChild(it)
     }
 }
@@ -55,15 +66,15 @@ val videoDownloaderSkipSplashPatch = resourcePatch(
     execute {
         document("AndroidManifest.xml").use { document ->
             val activities = document.documentElement.childElements("activity")
-            val mainTabs = activities.firstOrNull { it.getAttribute("android:name") == MAIN_TABS_ACTIVITY }
+            val mainTabs = activities.firstOrNull { it.androidAttr("name") == MAIN_TABS_ACTIVITY }
                 ?: throw PatchException("Video Downloader 2.8.0 manifest target not found")
 
             val launcherFilter = activities
                 .filter { it !== mainTabs }
                 .flatMap { activity -> activity.childElements("intent-filter") }
                 .firstOrNull { filter ->
-                    filter.hasAttr("action", "android:name", "android.intent.action.MAIN") &&
-                        filter.hasAttr("category", "android:name", "android.intent.category.LAUNCHER")
+                    filter.hasAttr("action", "name", "android.intent.action.MAIN") &&
+                        filter.hasAttr("category", "name", "android.intent.category.LAUNCHER")
                 }
                 ?: throw PatchException("Video Downloader 2.8.0 manifest target not found")
 
@@ -85,14 +96,14 @@ val videoDownloaderRemoveBrowserRegistrationPatch = resourcePatch(
     execute {
         document("AndroidManifest.xml").use { document ->
             val activity = document.documentElement.childElements("activity")
-                .firstOrNull { it.getAttribute("android:name") == MAIN_TABS_ACTIVITY }
+                .firstOrNull { it.androidAttr("name") == MAIN_TABS_ACTIVITY }
                 ?: throw PatchException("Video Downloader 2.8.0 manifest target not found")
 
             // 2.7.9: o primeiro filtro sem mimeType e com http/https é o VIEW com
             // http/https/about/javascript.
             val filter = activity.childElements("intent-filter").firstOrNull { f ->
                 val data = f.childElements("data")
-                data.none { it.getAttribute("android:mimeType").isNotEmpty() } && f.isBareHttp()
+                data.none { it.androidAttr("mimeType").isNotEmpty() } && f.isBareHttp()
             } ?: throw PatchException("Video Downloader 2.8.0 manifest target not found")
 
             filter.removeHttpData()
@@ -113,14 +124,14 @@ val videoDownloaderDisableDownloadHandlerPatch = resourcePatch(
     execute {
         document("AndroidManifest.xml").use { document ->
             val activity = document.documentElement.childElements("activity")
-                .firstOrNull { it.getAttribute("android:name") == BROWSER_DOWNLOADER_ACTIVITY }
+                .firstOrNull { it.androidAttr("name") == BROWSER_DOWNLOADER_ACTIVITY }
                 ?: throw PatchException("Video Downloader 2.8.0 manifest target not found")
 
             // 2.7.9: o primeiro filtro (http/https/ftp/sftp + image/video/audio/application/text).
             val filter = activity.childElements("intent-filter").firstOrNull { f ->
                 val data = f.childElements("data")
-                data.any { it.getAttribute("android:mimeType").isNotEmpty() } &&
-                    data.none { it.getAttribute("android:pathPattern").isNotEmpty() } &&
+                data.any { it.androidAttr("mimeType").isNotEmpty() } &&
+                    data.none { it.androidAttr("pathPattern").isNotEmpty() } &&
                     f.isBareHttp()
             } ?: throw PatchException("Video Downloader 2.8.0 manifest target not found")
 

@@ -38,8 +38,9 @@ import zahid.adm.patches.shared.strings
 @Suppress("unused")
 val disableAdsPatch = bytecodePatch(
     name = "ADM: Disable ads",
-    description = "Skip ADM's Appodeal and AppBrain ad setup and display " +
-        "routines, the Disable-ads promo banner, and the Telegram join prompt.",
+    description = "Removes ADM ads and prompts: Appodeal banner and " +
+        "interstitial ads, the AppBrain banner, the 'Disable ads' promo " +
+        "banner, and the Telegram join prompt.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_ADM)

@@ -10,6 +10,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -91,6 +92,11 @@ val fixHlsSeekPatch = bytecodePatch(
                         }
             }
 
+            if (gateIndices.size != 1) {
+                throw PatchException(
+                    "Fix HLS seek: expected exactly 1 background gate, " +
+                        "found ${gateIndices.size}")
+            }
             gateIndices.forEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
                 replaceInstruction(index, "const/16 v$register, 0x1")
