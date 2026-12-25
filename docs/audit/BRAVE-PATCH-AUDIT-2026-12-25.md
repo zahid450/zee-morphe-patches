@@ -1,5 +1,5 @@
 # Brave Patch Audit and Safe Fixes — 25 December 2026
-> **Superseded decisions (25 Dec 2026, owner):** Brave Origin VPN switch **and** VPN library removal is the decision (`removeVpnLibrary` default ON; Rewards/News/Wallet/Leo preserved). Any earlier section below saying preserve VPN by default / default false is historical and superseded. Internal Anti-Adblock Wall Off patch removed; Brave native Shields retained. Safe Browsing OFF patch default ON. Current integration inventory: 158 patches / 101 default ON, Brave 68/55.
+> **Superseded decisions (25 Dec 2026, owner):** Brave Origin VPN switch **and** VPN library removal is the decision (`removeVpnLibrary` default ON; Rewards/News/Wallet/Leo preserved). Any earlier section below saying preserve VPN by default / default false is historical and superseded. Internal Anti-Adblock Wall Off patch removed; Brave native Shields retained. Safe Browsing OFF patch default ON. Current integration inventory: 158 patches / 101 default ON, Brave 70/57.
 
 
 
@@ -110,4 +110,4 @@ The base working branch contained two separate changes documented in `docs/BRAVE
 
 ## Correction / superseded note (2026-12-25, v2.1.6 head 4fc9ffe)
 
-Earlier sections above describe an intermediate position and are superseded by Zahid's later decisions, which the code now implements: Brave Origin VPN switch **and** VPN library are removed (`removeVpnLibrary` default ON; Rewards, News, Wallet and Leo preserved), and `Social Embeds Blocked` is preserved with default **OFF** (not ON). Integration inventory: 158 patches / 101 default ON, Brave 68/55, CI run 51779718984 PASS on head 7a90bb1. Parser fixtures: exact integration Adobo and Blaze sources each 43/43 pass, zero regressions. Clone device test remains the runtime gate; main untouched, no merge/release without Zahid's approval.
+Earlier sections above describe an intermediate position and are superseded by Zahid's later decisions, which the code now implements: Brave Origin VPN switch **and** VPN library are removed (`removeVpnLibrary` default ON; Rewards, News, Wallet and Leo preserved), and `Social Embeds Blocked` is preserved with default **OFF** (not ON). Integration inventory: 158 patches / 101 default ON, Brave 70/57, CI run 51779718984 PASS on head 7a90bb1. Parser fixtures: exact integration Adobo and Blaze sources each 43/43 pass, zero regressions. Clone device test remains the runtime gate; main untouched, no merge/release without Zahid's approval.

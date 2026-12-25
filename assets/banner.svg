@@ -1,8 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset=".55" stop-color="#1E3A8A"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
-<rect width="1200" height="300" rx="24" fill="url(#g)"/>
-<circle cx="1050" cy="40" r="180" fill="#38BDF8" opacity=".18"/><circle cx="90" cy="280" r="150" fill="#A78BFA" opacity=".18"/>
-<text x="600" y="128" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="72" font-weight="800" fill="#FFFFFF">🧩 Zee Morphe Patches</text>
-<text x="600" y="185" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#BFDBFE">Privacy · Speed · Ad-blocking — no root needed</text>
-<text x="600" y="235" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#E0E7FF">Brave · Vivaldi · 1DM · ADM · ARY PLUS · Beeper · Video Downloader</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">Zee Morphe Patches</title>
+  <desc id="desc">Independent Android patch source for Morphe, supporting browser, downloader, media and messaging apps.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101827"/>
+      <stop offset="0.56" stop-color="#172554"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="0.52" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#818CF8" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="340" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="340" rx="28" fill="url(#glow)"/>
+
+  <g opacity="0.12" stroke="#BFDBFE" fill="none">
+    <path d="M760 0V340M850 0V340M940 0V340M1030 0V340M1120 0V340"/>
+    <path d="M700 70H1200M700 160H1200M700 250H1200"/>
+  </g>
+
+  <g transform="translate(82 82)">
+    <rect x="0" y="0" width="112" height="112" rx="28" fill="#FFFFFF" fill-opacity="0.08" stroke="#C7D2FE" stroke-opacity="0.28"/>
+    <g fill="url(#accent)">
+      <rect x="23" y="23" width="28" height="28" rx="8"/>
+      <rect x="61" y="23" width="28" height="28" rx="8" opacity="0.84"/>
+      <rect x="23" y="61" width="28" height="28" rx="8" opacity="0.84"/>
+      <rect x="61" y="61" width="28" height="28" rx="8"/>
+    </g>
+    <path d="M51 37H61M37 51V61M75 51V61M51 75H61" stroke="#101827" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <text x="236" y="137" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="750" letter-spacing="-1.8">Zee Morphe Patches</text>
+  <text x="240" y="184" fill="#C7D2FE" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="500">Independent Android patch source for Morphe</text>
+
+  <g transform="translate(240 226)">
+    <rect x="0" y="0" width="620" height="1" fill="#A5B4FC" opacity="0.34"/>
+    <text x="0" y="42" fill="#E0E7FF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="1.3">BRAVE  ·  VIVALDI  ·  1DM  ·  ADM  ·  ARY PLUS  ·  BEEPER  ·  VIDEO DOWNLOADER</text>
+  </g>
+  <circle cx="1080" cy="78" r="9" fill="#67E8F9" opacity="0.9"/>
+  <circle cx="1112" cy="110" r="5" fill="#A78BFA" opacity="0.85"/>
+  <circle cx="1052" cy="132" r="4" fill="#93C5FD" opacity="0.85"/>
 </svg>
