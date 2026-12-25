@@ -1,11 +1,39 @@
+## Unreleased — current `main` source update (25 December 2026)
+
+> **Status:** These changes are committed to `main` but are not yet included in a newly published release. The latest published release remains [v2.1.9](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.1.9). Do not treat the main-branch inventory below as the contents of the v2.1.9 download.
+
+### Current source inventory
+- The generated `patches-list.json` on `main` contains **261 patches**: **172 enabled by default** and **89 disabled by default**.
+- This is a net increase of **103 patch definitions** over the 158-patch v2.1.9 release inventory: 71 additional default-ON entries and 32 additional default-OFF entries.
+- The inventory contains **34 universal patches**, all disabled by default.
+- App coverage is **60 app/app-family entries across 61 Android package IDs**. Brave stable, Beta and Nightly are represented as separate package targets.
+- The detailed app-by-app patch totals and defaults are maintained in [README.md](README.md) and the generated [patches-list.json](patches-list.json).
+
+### Imported patch source and maintenance
+- Imports 176 Kotlin source files from the New-patches (mightymich) collection; the resulting generated inventory adds 103 patch definitions relative to v2.1.9.
+- Renames imported package namespaces and patch-facing identifiers from `mightymich` to `app.zee.patches`, including preferences, string keys and icon assets.
+- Adds the upstream GPLv3 attribution/notice in [NOTICE](NOTICE).
+- Migrates 99 imported patch files from deprecated `bytecodePatch`, `resourcePatch` and `rawResourcePatch` builders to Morphe Patcher 2.9.1's `patch()` API.
+- Adds shared instruction-text helpers and fixes brittle `Instruction.toString()` checks in several imported patches.
+- Replaces unsafe non-null method lookups with `methodOrNull` handling in affected patches, and adds targeted register/null guards to reduce crash risks.
+- Removes an unused empty Scoreboard Compatibility stub that contained no patches.
+
+### Verification recorded on latest main commit
+- Latest commit: [`4e092d5`](https://github.com/zahid450/zee-morphe-patches/commit/4e092d51af56024ac43fe75074847ef5cd61e30a).
+- GitHub Actions **Build patches bundle** and **Regression tests** completed successfully for that commit.
+- The commit records successful `:patches:generatePatchesList`, `:patches:checkAndroidApi` and `:patches:buildAndroid` tasks, with 261 patches, 172 default ON, 34 universal patches and `classes.dex` present.
+- These are source/build/regression checks. They do **not** establish that every imported patch has been tested against its listed APK version or run successfully on a physical Android device. New and imported patches require patch-time and runtime validation before being described as fully verified or included in a release.
+
+---
+
 ## v2.1.9 — integrated release (25 December 2026)
 
 ### Highlights
 - Consolidates patches for **Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader** into one Morphe Manager-compatible `.mpp` bundle.
 
-> **Tested Brave build:** Brave **1.102.72** (Chromium 160.0.8195.60), `BraveMonoarm64.apk`, downloaded from the official [Brave v1.102.72 GitHub release](https://github.com/brave/brave-browser/releases/tag/v1.102.72). This is a GitHub release build, not yet the Google Play Store stable (Play is still on the 1.101.x line; the 1.102 public rollout is expected 5 January 2027). For the tested result, download that specific Monoarm64 build from Brave's GitHub releases. `Bravearm64Universal.apk` is untested with this bundle.
+> **Tested Brave build:** Brave **1.102.72** (Chromium 160.0.8195.60), `BraveMonoarm64.apk`, downloaded from the official [Brave v1.102.72 GitHub release](https://github.com/brave/brave-browser/releases/tag/v1.102.72). This is a GitHub release build; it should not be interpreted as a Google Play Store rollout status. For the tested result, download that specific Monoarm64 build from Brave's GitHub releases. `Bravearm64Universal.apk` is untested with this bundle.
 
-- Includes **158 patches**, with **101 enabled by default**. 68 patches are declared specifically for Brave, 55 enabled by default, plus 24 universal patches (all OFF by default).
+- The published v2.1.9 bundle contains **158 patches**, with **101 enabled by default**. This is the historical release inventory; later additions are documented in the Unreleased section above.
 - Builds the e171 runtime extension from source in this repository. Other prebuilt runtime inputs are documented in [PREBUILT.md](PREBUILT.md).
 
 ### Included changes
