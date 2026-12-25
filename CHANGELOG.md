@@ -17,11 +17,13 @@
 - Adds shared instruction-text helpers and fixes brittle `Instruction.toString()` checks in several imported patches.
 - Replaces unsafe non-null method lookups with `methodOrNull` handling in affected patches, and adds targeted register/null guards to reduce crash risks.
 - Removes an unused empty Scoreboard Compatibility stub that contained no patches.
+- Uses `gradle.properties` as the single bundle version source in `patches/build.gradle.kts` (`cea14cb`).
+- Corrects generated patch metadata instructions in `patches/src/main/kotlin/util/PatchListGenerator.kt` (`ab2c862`).
+- Enlarges and emphasizes the **Add to Morphe** button (`assets/add-to-morphe.svg`) and updates README presentation (`fa843c2`, `cdefe1f`).
 
 ### Verification recorded on latest main commit
-- Latest commit: [`4e092d5`](https://github.com/zahid450/zee-morphe-patches/commit/4e092d51af56024ac43fe75074847ef5cd61e30a).
-- GitHub Actions **Build patches bundle** and **Regression tests** completed successfully for that commit.
-- The commit records successful `:patches:generatePatchesList`, `:patches:checkAndroidApi` and `:patches:buildAndroid` tasks, with 261 patches, 172 default ON, 34 universal patches and `classes.dex` present.
+- Latest commit: [`cea14cb`](https://github.com/zahid450/zee-morphe-patches/commit/cea14cbaa28faef55cbcdfa97ccb14b86fe381fb).
+- GitHub Actions **Build patches bundle** and **Regression tests** completed successfully on the 261-patch main branch (`4e092d5` recorded `:patches:generatePatchesList`, `:patches:checkAndroidApi` and `:patches:buildAndroid` passing with 261 patches, 172 default ON, 34 universal patches and `classes.dex` present).
 - These are source/build/regression checks. They do **not** establish that every imported patch has been tested against its listed APK version or run successfully on a physical Android device. New and imported patches require patch-time and runtime validation before being described as fully verified or included in a release.
 
 ---

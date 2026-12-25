@@ -193,7 +193,7 @@ The repository contains the Gradle project and patch source. GitHub Actions buil
 ./gradlew :patches:buildAndroid
 ```
 
-The output is written under `patches/build/libs/`. The CI workflow checks that the generated `.mpp` contains `classes.dex` before uploading the artifact.
+The output is written under `patches/build/libs/`. The bundle version is controlled from [`gradle.properties`](gradle.properties) as the single source of truth. The CI workflow checks that the generated `.mpp` contains `classes.dex` before uploading the artifact.
 
 ### Source availability
 
