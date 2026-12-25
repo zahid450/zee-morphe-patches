@@ -157,9 +157,17 @@ class HostsBlocker private constructor(
                 } else {
                     entries
                 }
-                for (entry in hostEntries) {
+                for (rawEntry in hostEntries) {
+                    // Adblock-style entries: @@exceptions are ignored, ||domain^,
+                    // *.domain and ||domain/path/* normalize to the bare host
+                    // (path retained for path-scoped rules). Audit 25 Dec 2026.
+                    if (rawEntry.startsWith("@@")) continue
+                    var entry = rawEntry
+                    if (entry.startsWith("||")) entry = entry.substring(2)
+                    if (entry.startsWith("*.")) entry = entry.substring(2)
+                    entry = entry.substringBefore('^').substringBefore('$')
                     val uri = toUri(entry) ?: continue
-                    val host = uri.host?.lowercase() ?: continue
+                    val host = uri.host?.lowercase()?.trimEnd('.') ?: continue
                     if (host in RESERVED_HOSTNAMES) continue
                     if (!isHostValid(host)) continue
                     val path = uri.path?.takeIf { it.isNotEmpty() && it != "/" }
@@ -176,6 +184,9 @@ class HostsBlocker private constructor(
             if (parts.size !in MIN_PARTS..MAX_PARTS) return false
 
             if (parts.any { !isValidDomainLabel(it) }) return false
+            // Hosts blocker blocks domain names, not IP addresses
+            // (Zahid decision 25 Dec 2026: IP-as-domain rejected).
+            if (parts.all { part -> part.all { it in '0'..'9' } }) return false
             return true
         }
 
