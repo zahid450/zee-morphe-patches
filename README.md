@@ -50,11 +50,11 @@ This is an independent project. It is not affiliated with Morphe or any supporte
 | Latest published release | [v2.1.9](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.1.9) (main) |
 | Release bundle | `patches-2.1.9.mpp` (one integrated bundle, source-built in CI on main) |
 | Previous release | [v1.2.1](https://github.com/zahid450/zee-morphe-patches/releases/tag/v1.2.1) |
-| Patch inventory | 158 patches (Brave-compatible 70, Vivaldi 38, Beeper 10, Video Downloader 10, ADM 3, ARY PLUS 3, 1DM 2) |
+| Patch inventory | 158 patches (68 Brave-specific, Vivaldi 38, Beeper 10, Video Downloader 10, ADM 3, ARY PLUS 3, 1DM 2, plus 24 universal) |
 
 > **Tested Brave build:** Brave **1.102.72** (Chromium 160.0.8195.60), `BraveMonoarm64.apk`, downloaded from the official [Brave v1.102.72 GitHub release](https://github.com/brave/brave-browser/releases/tag/v1.102.72). This is a GitHub release build, not yet the Google Play Store stable (Play is still on the 1.101.x line; the 1.102 public rollout is expected 5 January 2027). For the tested result, download that specific Monoarm64 build from Brave's GitHub releases. `Bravearm64Universal.apk` is untested with this bundle.
 
-| Enabled by default | 101 patches (Brave 57) |
+| Enabled by default | 101 patches (55 Brave-specific) |
 | Build | Generated from this repository by GitHub Actions |
 | Android bundle check | Required `classes.dex` entry present |
 
@@ -109,7 +109,7 @@ Verification is reported in separate stages so that a successful build is not co
 |---|---|
 | CI build | Successful; the release bundle was built by GitHub Actions |
 | Bundle structure | Checked for `classes.dex`, which Morphe Manager requires |
-| Patch inventory | Generated `patches-list.json`: 158 patches, 101 enabled by default; Brave-compatible 70, 57 default ON |
+| Patch inventory | Generated `patches-list.json`: 158 patches, 101 enabled by default; 68 Brave-specific, 55 default ON, plus 24 universal OFF |
 | Direct patch test | ADM 14.0.44 default test-patch applied 3 patches without `--force` |
 | Full target coverage | The same patch definitions were patch-time tested against the seven recorded stock targets during v1.2.0 validation |
 | Clone-device runtime test | Owner clone-device test reported before release on an arm64-v8a Android 16 device; ECH trace included `sni=encrypted`. This does not verify every app/selection at runtime |
