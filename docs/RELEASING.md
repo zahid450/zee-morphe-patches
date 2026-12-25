@@ -13,8 +13,8 @@ This repository publishes one integrated Morphe bundle per release. The source c
 
 1. Run the **Build patches bundle** GitHub Actions workflow on the release commit.
 2. Preserve the required task order:
-   - ` :patches:generatePatchesList` first
-   - ` :patches:buildAndroid` last
+   - `:patches:generatePatchesList` first
+   - `:patches:buildAndroid` last
 3. Confirm the workflow's `classes.dex` gate passes. Morphe Manager for Android requires this entry.
 4. Download the exact CI artifact and record its SHA-256 digest.
 5. Run `list-patches` against that artifact and compare the version, patch count, defaults and names with `patches-list.json`.
