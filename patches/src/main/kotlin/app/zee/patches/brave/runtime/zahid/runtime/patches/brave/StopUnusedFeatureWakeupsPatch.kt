@@ -6,22 +6,20 @@
 // prefs or hooking runtime code. No pref writes, no startup code, nothing
 // runs in the app process for this patch.
 //
-// Audit basis (1.3.17 defaults-patched manifest, aapt2 xmltree): these
-// components belong to features the default set already turns off or
-// removes, yet they stay enabled and can still be woken:
-// - Brave VPN: "Remove Unused AI & VPN" (default ON, removeVpnLibrary)
-//   zeroes libwg-go and Brave Origin disables the VPN feature, but the
-//   WireGuard VpnService + timer/disconnect receivers stay enabled.
-// - Brave Playlist HLS/playback services and the Leo "Actor" foreground
-//   service + receiver: Leo/AI surfaces are off via Origin; the services
-//   only cost when invoked, but their receivers/foreground-service
-//   declarations keep wakeup paths armed.
-// - Home-screen widget providers/services: APPWIDGET_UPDATE + locale
-//   broadcasts wake Brave periodically if a widget is placed; disabling
-//   removes the widgets entirely (opt-in tradeoff, stated in description).
-// - InstalledWebappBroadcastReceiver: exported, wakes Brave on every
-//   PACKAGE_REMOVED / PACKAGE_DATA_CLEARED / PACKAGE_FULLY_REMOVED
-//   broadcast system-wide just to clean up webapp records.
+// Audit basis (1.3.17 defaults-patched manifest, aapt2 xmltree): this is an
+// explicit all-or-nothing opt-in which disables the listed components,
+// regardless of other patch settings:
+// - Brave VPN: disables WireGuard VpnService + timer/disconnect receivers.
+//   The current native-bloat option keeps libwg-go by default, and Brave
+//   Origin exposes the VPN switch; selecting this patch still stops VPN.
+// - Brave Playlist HLS/playback services: selecting this patch disables
+//   Playlist playback, even if a user intends to use Playlist.
+// - Leo Actor foreground service + receiver: selecting this patch disables
+//   the Actor service even if the AI/Leo UI is available.
+// - Home-screen widget providers/services: selecting this patch removes the
+//   listed widgets entirely.
+// - InstalledWebappBroadcastReceiver: disables package-change cleanup of
+//   webapp records. The web app itself is not removed.
 package zahid.runtime.patches.brave
 
 import app.morphe.patcher.patch.PatchException
@@ -29,7 +27,7 @@ import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
 private val UNUSED_FEATURE_COMPONENTS = setOf(
-    // Brave VPN (library zeroed + feature disabled by defaults).
+    // Brave VPN (explicit opt-in below disables VPN service/receivers).
     "org.chromium.chrome.browser.vpn.wireguard.WireguardService",
     "com.wireguard.android.backend.GoBackend\$VpnService",
     "org.chromium.chrome.browser.vpn.timer.TimerVpnActionReceiver",
@@ -53,11 +51,7 @@ private val UNUSED_FEATURE_COMPONENTS = setOf(
 @Suppress("unused")
 val stopUnusedFeatureWakeupsPatch = resourcePatch(
     name = "Stop unused feature wakeups",
-    description = "Disables background components of features the defaults " +
-        "already turn off: Brave VPN service/receivers, Playlist services, " +
-        "Leo Actor service, home-screen widgets (widgets will disappear) " +
-        "and the package-change receiver that wakes Brave whenever any app " +
-        "is removed. Test in a clone first.",
+    description = "OPT-IN, ALL-OR-NOTHING: disables Brave VPN WireGuard service/receivers (VPN will stop working), Playlist playback services, Leo Actor service, home-screen widgets (widgets disappear), and the package-change receiver for web-app cleanup. This is not limited to features disabled by defaults. Default OFF. Test in a clone first.",
     default = false,
 ) {
     compatibleWith(zahid.kveld.patches.shared.Constants.COMPATIBILITY_BRAVE)
