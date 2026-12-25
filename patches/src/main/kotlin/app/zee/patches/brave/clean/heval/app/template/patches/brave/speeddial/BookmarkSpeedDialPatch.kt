@@ -150,10 +150,11 @@ val bookmarkSpeedDialPatch = bytecodePatch(
             method.addInstructionsChecked(moveResult + 1, "const/16 v$register, 0x1")
         }
 
-        // ── 2. The layout's Profile and TabImpl fields (set before it is attached) ──────────────────
+        // ── 2. The layout's Profile and Tab fields (set before it is attached) ──────────────────────
+        //  Brave 1.102.72 declares the tab field as the Tab interface (field F), not TabImpl.
         val ntpClass = NtpFinishInflateFingerprint.originalClassDef
         val profileField = ntpClass.singleInstanceField(PROFILE_TYPE)
-        val tabField = ntpClass.singleInstanceField(TAB_IMPL)
+        val tabField = ntpClass.singleInstanceField(TAB_INTERFACE)
 
         // ── 3. Bookmark model members (kept classes, renamed methods; unique shapes in the class) ───
         val forProfile = BookmarkModelForProfileFingerprint.originalMethod.requirePublic()
