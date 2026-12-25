@@ -40,7 +40,12 @@ jobs:
       # ubuntu-latest ships the Android SDK; the Morphe Gradle plugin needs it
       # for buildAndroid (extensions are Android modules).
       - name: Generate patches list first (validates PatchListGenerator)
-        run: ./gradlew :patches:generatePatchesList --no-daemon --console=plain
+        run: |
+          set -o pipefail
+          if ! ./gradlew :patches:generatePatchesList --no-daemon --console=plain 2>&1 | tee gen.log; then
+            echo "::error::$(grep -E '^e: |error:|FAILURE|What went wrong|Caused by' -A 5 gen.log | head -n 40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
 
       - name: Build bundle (buildAndroid LAST - adds classes.dex)
         run: |
