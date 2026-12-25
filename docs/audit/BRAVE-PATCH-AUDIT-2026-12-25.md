@@ -54,7 +54,7 @@ The current working branch's Userscript regression workflow and Chromium wall-br
 
 ## Protected features and non-removal statement
 
-This repair adds no patch deletions and removes no user-facing feature. It does not modify Brave Origin, payment/billing, paid/Pro/Premium, licensing, DRM, signing, certificate trust, Safe Browsing, or other security-sensitive patch sources. The VPN-related change preserves the WireGuard library by default; the explicit opt-in to remove it remains available.
+This repair adds no patch deletions and removes no user-facing feature. No payment/billing, paid/Pro/Premium, entitlement, licensing, DRM, signing, certificate-trust, or Safe Browsing patch is deleted or weakened. The only security-adjacent source edit is a preservation fix in the native-bloat option: WireGuard removal now defaults OFF, while the explicit opt-in remains available. Brave Origin and all paid-entitlement-related code remain untouched.
 
 The current working branch contains separate prior decisions documented in `docs/BRAVE-DEFAULTS-CLEANUP.md` (including the Site Access ECH consolidation into the SafeSearch owner and the Social Embeds patch removal). Those are inherited branch changes, not introduced by this audit repair, and should be reviewed as separate product decisions before release.
 
