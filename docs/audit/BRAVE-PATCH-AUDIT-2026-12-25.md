@@ -1,0 +1,74 @@
+# Brave Patch Audit and Safe Fixes — 25 December 2026
+
+## Baseline and scope
+
+- Audit/fix base: `test/zee-brave-latest-2026-12-25`
+- Base commit: `b2a9d177344d07671e8de1307a296bf9c951bf55`
+- This is the integrated working branch containing the newer Brave defaults work, anti-adblock wall 1.5.3, and the later findings fixes. The published `main` / v1.2.1 inventory is not used as the current source baseline.
+- This PR is limited to Brave patch source safeguards. It does not update the published version, release inventory, or the root `patches-list.json`.
+
+## Fixes in this review branch
+
+### 1. Mintegral class descriptor
+
+Fixed the missing trailing semicolon in the `MBNewInterstitialHandler` DEX class descriptor. The old malformed descriptor could make that one SDK class lookup fail inside `runCatching`, leaving part of Mintegral coverage unapplied while allowing the aggregate ad patch to continue.
+
+A source regression test now checks all Mintegral `Lcom/...` descriptors for the required semicolon.
+
+### 2. Hosts Blocker standard hosts-file rows
+
+The working branch already added whitespace/tab tokenization and multiple-domain support. This follow-up fixes two remaining gaps:
+
+- A non-loopback mapping address such as `192.0.2.1` at the start of a hosts-file row could be added to the blocklist as though it were a domain.
+- Domain labels were checked for length, but not for DNS label syntax.
+
+The parser now skips a valid IPv4/IPv6 mapping token when it precedes hostnames, and checks that each label is non-empty, within the length limit, begins/ends with an ASCII letter or digit, and contains only letters, digits, or hyphens. Plain domain lists and URL entries remain supported.
+
+### 3. Experimental NTP four-column branch selection
+
+The old branch finder selected the first forward `if-nez` found after a nearby `move-result`, without proving that the branch tested the same register or that its target was beyond the grid-mode write.
+
+It now requires:
+- the branch to immediately follow the relevant `move-result`;
+- the branch register to match the result register;
+- the DEX branch target to resolve to an instruction after the grid-mode write; and
+- exactly one matching branch.
+
+The patch remains **experimental and default OFF**. This source fix does not certify it against every Stable/Beta/Nightly APK; a patch-time test against the exact stock APK is still required before recommending it for routine use.
+
+### 4. Preserve Brave VPN by default
+
+The `Remove Unused AI & VPN` patch had `removeVpnLibrary=true` by default. That zeroes `libwg-go.so`, the WireGuard backend, while Brave Origin can still expose the VPN feature. This creates a configuration where VPN may be visible but its backend has been removed.
+
+The option remains available, but now defaults to **false**. XR/AR library cleanup remains enabled as before. A user can still explicitly opt into removing WireGuard, with a clear warning that Brave VPN will stop working.
+
+## Fixes already present in the working branch (not repeated here)
+
+- Hosts Blocker whitespace/tab and multi-domain parsing.
+- Battery Status API exact unique receiver match, with stock APK evidence recorded in source comments.
+- Anti-Adblock Wall 1.5.3, mutation-based wall evidence, orphan-backdrop grace handling, alpha-aware backdrop filtering, and interactive-dialog protection.
+- Anti-Adblock Wall standalone/package resource parity test.
+- Anti-Anti-Adblock initialization markers and wrapper guards.
+
+The current working branch's Userscript regression workflow and Chromium wall-browser regression workflow both completed successfully before this repair PR. The full Android MPP build has not yet been run on this integrated head; opening this PR against the working branch will trigger the build workflow.
+
+## Protected features and non-removal statement
+
+This repair adds no patch deletions and removes no user-facing feature. It does not modify Brave Origin, payment/billing, paid/Pro/Premium, licensing, DRM, signing, certificate trust, Safe Browsing, or other security-sensitive patch sources. The VPN-related change preserves the WireGuard library by default; the explicit opt-in to remove it remains available.
+
+The current working branch contains separate prior decisions documented in `docs/BRAVE-DEFAULTS-CLEANUP.md` (including the Site Access ECH consolidation into the SafeSearch owner and the Social Embeds patch removal). Those are inherited branch changes, not introduced by this audit repair, and should be reviewed as separate product decisions before release.
+
+## Recommendations for the next review
+
+1. **WebView Safe Browsing:** `Disable Google Safe Browsing in WebView` remains present and default ON. Its own description says it disables Google Safe Browsing checks. Keep the patch available, but consider making it opt-in/default OFF after explicit approval; this repair intentionally does not change it.
+2. **Mintegral coverage reporting:** the child SDK lookups are individually wrapped in `runCatching`. Add per-class failure details and an applied/expected target count so a partially applied SDK patch cannot be mistaken for complete coverage.
+3. **Hosts Blocker runtime fixtures:** exercise IPv4 and IPv6 mapping rows, tabs, multiple aliases, plain domain lists, URL entries, comments, malformed labels, and wildcard subdomain matching using the actual Kotlin parser.
+4. **NTP compatibility:** patch-time test the four-column patch on the exact supported Stable/Beta/Nightly stock APKs. Keep it default OFF until those tests pass.
+5. **Brave VPN:** verify VPN startup, connection, reconnect, and profile settings in a patched clone with the default option state.
+6. **Security-sensitive defaults:** retain the corresponding patches and options; review any proposal to change their defaults separately rather than removing source or runtime components.
+
+## Validation limits
+
+- The Node source regression tests cover the explicit source invariants added by this PR; they are not a substitute for executing the Kotlin parser against fixtures.
+- The integrated working branch had passing userscript and headless Chromium wall regression workflows.
+- A full Android MPP build, patch-time tests against the current Brave stock APK, and Android clone-device runtime tests remain required before release.

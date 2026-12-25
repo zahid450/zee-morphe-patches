@@ -1,0 +1,42 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "utf8");
+
+test("Mintegral class references are valid DEX descriptors", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/adobo/dev/jkcarino/adobo/patches/all/contentblocker/ads/mintegral/MintegralPatch.kt");
+  const descriptors = [...source.matchAll(/"(Lcom\/[^"]+)"/g)].map((match) => match[1]);
+  assert.ok(descriptors.length > 0, "expected at least one Mintegral class descriptor");
+  for (const descriptor of descriptors) {
+    assert.ok(descriptor.endsWith(";"), `invalid DEX descriptor: ${descriptor}`);
+  }
+});
+
+test("hosts parser skips the hosts-file mapping address and validates DNS labels", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/adobo/dev/jkcarino/adobo/patches/all/contentblocker/hosts/HostsBlocker.kt");
+  assert.match(source, /val hostTokens = if \(isHostsAddressToken\(tokens\.first\(\)\)\)/);
+  assert.match(source, /tokens\.drop\(1\)/);
+  assert.match(source, /private fun isHostsAddressToken\(token: String\)/);
+  assert.match(source, /InetAddress\.getByName\(token\) is Inet6Address/);
+  assert.match(source, /private fun isValidDomainLabel\(label: String\)/);
+  assert.match(source, /label\.all \{ isAsciiAlphaNumeric\(it\) \|\| it == '-' \}/);
+});
+
+test("NTP patch matches the pref-result register and proves the branch skips the write", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/dh6k/app/morphe/patches/brave/BraveNtpFourColumnTilesPatch.kt");
+  assert.match(source, /branch\.registerA != result\.registerA/);
+  assert.match(source, /val targetAddress = addresses\[branchIndex\] \+ branch\.codeOffset/);
+  assert.match(source, /if \(targetIndex > writeIndex\) matches\.add\(branchIndex\)/);
+  assert.match(source, /return matches\.singleOrNull\(\)/);
+  assert.match(source, /default = false/);
+});
+
+test("VPN library removal remains available but is not enabled by default", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/kveld/app/morphe/patches/brave/BraveNativeBloatSlimmerPatch.kt");
+  assert.match(source, /key = "removeVpnLibrary",\s*default = false/s);
+  assert.match(source, /Brave VPN stops working while this option is enabled/);
+  assert.match(source, /libwg-go\.so/);
+});

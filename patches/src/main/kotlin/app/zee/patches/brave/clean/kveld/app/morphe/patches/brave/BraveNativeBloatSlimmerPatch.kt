@@ -22,16 +22,16 @@ private val VPN_NATIVE_LIBS = listOf("libwg-go.so")
 @Suppress("unused")
 val braveNativeBloatSlimmerPatch = rawResourcePatch(
     name = "Remove Unused AI & VPN",
-    description = "Zeroes unused AR and XR native libraries in place to shrink the app.",
+    description = "Zeroes unused AR and XR native libraries in place to shrink the app. The WireGuard VPN library is optional and kept by default; removing it disables Brave VPN.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_BRAVE)
 
     val removeVpnLibrary by booleanOption(
         key = "removeVpnLibrary",
-        default = true,
+        default = false,
         title = "Remove VPN library",
-        description = "Also zeroes the WireGuard library. Brave VPN stops working.",
+        description = "OPTIONAL: also zeroes the WireGuard library. Brave VPN stops working while this option is enabled.",
         required = false,
     )
 

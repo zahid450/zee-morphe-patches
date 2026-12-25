@@ -38,7 +38,7 @@ internal fun applyMintegralPatch() = buildList {
     setOf(
         "Lcom/mbridge/msdk/interstitialvideo/out/MBBidInterstitialVideoHandler;",
         "Lcom/mbridge/msdk/interstitialvideo/out/MBInterstitialVideoHandler;",
-        "Lcom/mbridge/msdk/newinterstitial/out/MBNewInterstitialHandler",
+        "Lcom/mbridge/msdk/newinterstitial/out/MBNewInterstitialHandler;",
         "Lcom/mbridge/msdk/newout/MBBidRewardVideoHandler;",
         "Lcom/mbridge/msdk/newout/MBRewardVideoHandler;",
         "Lcom/mbridge/msdk/out/MBBannerView;",
