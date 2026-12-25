@@ -3,67 +3,123 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag (e.g. v1.2.1)
+        description: Release tag (e.g. v2.1.9) - must already exist and point to the CI run head commit
+        required: true
+      ci_run_id:
+        description: Exact successful "Build patches bundle" CI run id that produced the bundle artifact
         required: true
 permissions:
   contents: write
+  actions: read
+  attestations: read
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Attach ONLY the versioned integrated bundle to release
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag, CI run and artifact via GitHub API (fail closed)
+        id: verify
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           INPUT_TAG: ${{ inputs.tag }}
+          INPUT_RUN_ID: ${{ inputs.ci_run_id }}
         run: |
           set -euo pipefail
           TAG="$INPUT_TAG"
           if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
-            echo "::error::Invalid release tag format: $TAG (expected vX.Y.Z)"
-            exit 1
+            echo "::error::Invalid release tag format: $TAG (expected vX.Y.Z)"; exit 1
+          fi
+          if ! printf '%s' "$INPUT_RUN_ID" | grep -Eq '^[0-9]+$'; then
+            echo "::error::Invalid CI run id: $INPUT_RUN_ID"; exit 1
           fi
           VERSION="${TAG#v}"
-          ASSET="bundles/patches-${VERSION}.mpp"
-          if [ ! -f "$ASSET" ]; then
-            echo "::error::$ASSET not found in repo - commit the verified CI bundle first"
-            ls -lh bundles/ || true
-            exit 1
+          # Tag must already exist; its commit is verified against the CI run head below.
+          TAG_SHA="$(git rev-list -n 1 "$TAG" 2>/dev/null || true)"
+          if [ -z "$TAG_SHA" ]; then
+            echo "::error::Tag $TAG does not exist - create it on the exact CI head commit first"; exit 1
           fi
-          python3 - "$ASSET" <<'PYEOF'
-          import zipfile, sys
-          names = zipfile.ZipFile(sys.argv[1]).namelist()
-          if 'classes.dex' not in names:
-              print('::error::%s has NO classes.dex - Morphe Manager cannot load it, refusing to release' % sys.argv[1])
-              sys.exit(1)
-          print(sys.argv[1], 'classes.dex present,', len(names), 'entries')
-          PYEOF
+          RUN_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${INPUT_RUN_ID}")"
+          STATUS="$(printf '%s' "$RUN_JSON" | jq -r '.status')"
+          CONCLUSION="$(printf '%s' "$RUN_JSON" | jq -r '.conclusion')"
+          HEAD_SHA="$(printf '%s' "$RUN_JSON" | jq -r '.head_sha')"
+          RUN_REPO="$(printf '%s' "$RUN_JSON" | jq -r '.repository.full_name')"
+          WORKFLOW_PATH="$(printf '%s' "$RUN_JSON" | jq -r '.path')"
+          [ "$STATUS" = "completed" ] || { echo "::error::CI run $INPUT_RUN_ID status=$STATUS, not completed"; exit 1; }
+          [ "$CONCLUSION" = "success" ] || { echo "::error::CI run $INPUT_RUN_ID conclusion=$CONCLUSION, not success"; exit 1; }
+          [ "$RUN_REPO" = "$GITHUB_REPOSITORY" ] || { echo "::error::CI run repository $RUN_REPO != $GITHUB_REPOSITORY"; exit 1; }
+          [ "$WORKFLOW_PATH" = ".github/workflows/build.yml" ] || { echo "::error::CI run workflow $WORKFLOW_PATH is not the build workflow"; exit 1; }
+          [ "$HEAD_SHA" = "$TAG_SHA" ] || { echo "::error::Tag $TAG commit $TAG_SHA != CI run head $HEAD_SHA"; exit 1; }
+          ARTIFACTS="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${INPUT_RUN_ID}/artifacts")"
+          ARTIFACT_ID="$(printf '%s' "$ARTIFACTS" | jq -r '[.artifacts[] | select(.name=="zee-morphe-patches-mpp" and .expired==false)] | if length==1 then .[0].id else empty end')"
+          if [ -z "$ARTIFACT_ID" ]; then
+            echo "::error::Expected exactly one unexpired zee-morphe-patches-mpp artifact on run $INPUT_RUN_ID"; exit 1
+          fi
+          echo "Verified CI run $INPUT_RUN_ID success, head $HEAD_SHA, artifact $ARTIFACT_ID"
+          {
+            echo "version=$VERSION"
+            echo "tag_sha=$TAG_SHA"
+            echo "head_sha=$HEAD_SHA"
+            echo "artifact_id=$ARTIFACT_ID"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Download exact CI artifact (automatic handoff, no manual copy)
+        uses: actions/download-artifact@v4
+        with:
+          name: zee-morphe-patches-mpp
+          path: release-artifact
+          run-id: ${{ inputs.ci_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify provenance, hash and signed attestation (fail closed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.verify.outputs.version }}
+          HEAD_SHA: ${{ steps.verify.outputs.head_sha }}
+          TAG_SHA: ${{ steps.verify.outputs.tag_sha }}
+          INPUT_RUN_ID: ${{ inputs.ci_run_id }}
+        run: |
+          set -euo pipefail
+          ASSET="release-artifact/patches-${VERSION}.mpp"
+          PROV="release-artifact/patches-${VERSION}.provenance.json"
+          [ -f "$ASSET" ] || { echo "::error::$ASSET missing from CI artifact"; ls -R release-artifact; exit 1; }
+          [ -f "$PROV" ] || { echo "::error::$PROV missing from CI artifact"; exit 1; }
+          python3 scripts/verify_release_provenance.py \
+            --provenance "$PROV" --asset "$ASSET" --version "$VERSION" \
+            --ci-run-id "$INPUT_RUN_ID" --head-sha "$HEAD_SHA" \
+            --tag-sha "$TAG_SHA" --repository "$GITHUB_REPOSITORY"
+          # Signed GitHub artifact attestation must verify for this exact file/repo.
+          gh attestation verify "$ASSET" --repo "$GITHUB_REPOSITORY"
+          gh attestation download "$ASSET" --repo "$GITHUB_REPOSITORY" || true
+          ls -lh
+
+      - name: Publish release with verified assets only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          VERSION: ${{ steps.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          TAG="$INPUT_TAG"
+          ASSET="release-artifact/patches-${VERSION}.mpp"
+          PROV="release-artifact/patches-${VERSION}.provenance.json"
           SHA256="$(sha256sum "$ASSET" | awk '{print $1}')"
-          PROV="bundles/patches-${VERSION}.provenance.json"
-          if [ ! -f "$PROV" ]; then
-            echo "::error::$PROV missing - release must bind to exact CI run/head SHA provenance"
-            exit 1
-          fi
-          python3 - "$PROV" "$SHA256" "$VERSION" <<'PYEOF'
-          import json, sys
-          prov = json.load(open(sys.argv[1]))
-          assert prov["version"] == sys.argv[3], "provenance version mismatch"
-          assert prov["mpp_sha256"] == sys.argv[2], "bundle sha256 does not match provenance (not the exact CI artifact)"
-          assert prov.get("ci_run_id") and prov.get("head_sha"), "provenance lacks CI run/head SHA"
-          print("provenance OK: CI run", prov["ci_run_id"], "head", prov["head_sha"])
-          PYEOF
-          echo "SHA256 $ASSET $SHA256"
           echo "$SHA256  $(basename "$ASSET")" > "$ASSET.sha256"
+          FILES=("$ASSET" "$ASSET.sha256" "$PROV")
+          for f in *.jsonl; do [ -f "$f" ] && FILES+=("$f"); done
           if gh release view "$TAG" >/dev/null 2>&1; then
             if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$(basename "$ASSET")"; then
               echo "::error::Asset $(basename "$ASSET") already exists on release $TAG - refusing to overwrite (no --clobber)"
               exit 1
             fi
-            gh release upload "$TAG" "$ASSET" "$ASSET.sha256" "$PROV"
+            gh release upload "$TAG" "${FILES[@]}"
           else
-            gh release create "$TAG" "$ASSET" "$ASSET.sha256" "$PROV" \
+            gh release create "$TAG" "${FILES[@]}" \
               --title "Zee Morphe Patches $TAG" \
-              --notes-file CHANGELOG.md
+              --notes-file CHANGELOG.md \
+              --verify-tag
           fi
           echo "Release $TAG assets:"
           gh release view "$TAG" --json assets --jq '.assets[].name'
