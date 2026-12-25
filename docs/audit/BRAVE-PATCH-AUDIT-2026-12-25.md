@@ -79,6 +79,8 @@ The base working branch contained two separate changes documented in `docs/BRAVE
 - **Skip Welcome Screens** remains default ON. It forces `FirstRunStatus.getFirstRunFlowComplete()` to true, so fresh installs skip first-run, search-choice and onboarding flows. This may also alter code paths that use first-run completion as a gate; test fresh install, sync setup, default-browser prompts and telemetry initialization before release.
 - **Brave Startup Performance Optimization** remains default ON. It skips OEM partner customization initialization, forces the partner homepage/delegate gates closed, and forces `isIncognitoDisabled()` to false. The latter means a partner-imposed Incognito restriction is bypassed; this is more than a startup-only optimization. Keep the patch unchanged for now, but document the privacy/policy effect and test the target APK before release.
 - **Brave Origin** is entitlement-sensitive: its source changes subscription validation and exposes Origin feature toggles for Rewards, News, Wallet, VPN and AI/Leo. This audit did not modify it. Do not conflate preserving its source with certifying its entitlement behavior; it needs explicit authorization and dedicated tests before any change.
+- **Spoof default proxy and DNS servers** remains default ON, but its own source comments explicitly state that neither target has been confirmed in an app actually decompiled by this project. The patch can legitimately find zero call sites and become a no-op; that is currently logged, but users should not assume it is active merely because it is selected. Validate exact call sites against stock Brave 1.102.72 and add patch-time evidence before claiming coverage.
+- **Spoof install source** remains default ON and replaces installer provenance reads with `com.android.vending` (Google Play). This is an intentional identity/provenance spoof, not a privacy-only toggle. It was not changed; verify that users understand the effect and that no app-update, installer-integrity or account workflows are broken.
 
 ## Recommendations for the next review
 
@@ -89,8 +91,10 @@ The base working branch contained two separate changes documented in `docs/BRAVE
 5. **Brave VPN:** verify VPN startup, connection, reconnect, and profile settings in a patched clone with the default option state.
 6. **Stop unused feature wakeups:** this patch is default OFF, but when selected it disables Brave VPN, Playlist playback, Leo Actor, all listed home-screen widgets, and the web-app package-cleanup receiver. Its former description incorrectly implied those features were already off by default. The warning and comments are now explicit; test only after deciding those features are not needed.
 7. **Broad default-ON behavior:** review `Stop Promo Notifications`, `Stop Background Wakeups`, `Skip Welcome Screens`, and `Brave Startup Performance Optimization` against their actual effects above. No defaults were changed in this audit because that would alter the user's existing patch configuration without approval.
-8. **Entitlement-sensitive behavior:** keep Brave Origin isolated for a separate review; preserve all related source and paid-feature code unless the user explicitly authorizes a specific change.
-9. **Security-sensitive defaults:** retain the corresponding patches and options; review any proposal to change their defaults separately rather than removing source or runtime components.
+8. **Proxy/DNS spoof evidence:** verify that at least one intended call site exists in the target Brave APK; if none exists, clearly surface the no-op result to users rather than implying the protection is active.
+9. **Install-source spoof:** keep it separate from ordinary privacy toggles and test installer/update/integrity-dependent workflows.
+10. **Entitlement-sensitive behavior:** keep Brave Origin isolated for a separate review; preserve all related source and paid-feature code unless the user explicitly authorizes a specific change.
+11. **Security-sensitive defaults:** retain the corresponding patches and options; review any proposal to change their defaults separately rather than removing source or runtime components.
 
 ## Validation limits
 
