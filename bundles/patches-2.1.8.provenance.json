@@ -1,0 +1,12 @@
+{
+  "version": "2.1.8",
+  "ci_run_id": 51759018228,
+  "head_sha": "de3618d4e051d082e4d7a1f81ea3186f07c3a8f9",
+  "branch": "fix/brave-patch-audit-2026-12-25",
+  "artifact": "zee-morphe-patches-mpp",
+  "mpp_sha256": "3007ab6346e9aa3e7d51c2f213564fae9a250df77015470f9e599728bfe4c1ec",
+  "patches": 159,
+  "default_on": 101,
+  "brave_patches": 69,
+  "brave_default_on": 55
+}
