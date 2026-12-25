@@ -74,7 +74,14 @@ public final class DelayedPrefTask2 implements Runnable {
         // helper ever ran in that process. On failure reset started and
         // keep PENDING/profile so the next profile addition retries.
         if (!postSafeMain(new DelayedPrefTask2(), DELAY_MS)) {
-            synchronized (PENDING) { started = false; }
+            // A failed post must release this id as well as the started
+            // latch; otherwise a later schedule(id, ...) sees PENDING[id]
+            // and returns without ever retrying the task.
+            synchronized (PENDING) {
+                PENDING[id] = false;
+                started = false;
+                if (!anyPending()) profile = null;
+            }
         }
     }
 
@@ -313,6 +320,11 @@ public final class DelayedPrefTask2 implements Runnable {
                 finishOne(io, remaining);
             }
         }
+    }
+
+    private static boolean anyPending() {
+        for (boolean value : PENDING) if (value) return true;
+        return false;
     }
 
     private static void clearPassActive() {
