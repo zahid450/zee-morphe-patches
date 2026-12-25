@@ -124,3 +124,13 @@ test("default-on first-run and startup patches retain explicit audited behavior"
   assert.match(startup, /returnBooleanSmali\(false\)/);
   assert.match(startup, /partnerHomepageRejectAnchors/);
 });
+
+test("DelayedPrefTask2 serializes Handler posting with pending-state updates so failed posts cannot strand concurrent IDs", () => {
+  const source = read("extension-sources/brave-runtime/e171/src/exp2/runtime/DelayedPrefTask2.java");
+  const scheduleStart = source.indexOf("public static void schedule(int id, Object p)");
+  const scheduleEnd = source.indexOf("\n    /** Throw-guarded Handler post", scheduleStart);
+  assert.ok(scheduleStart >= 0 && scheduleEnd > scheduleStart, "schedule() method must be present");
+  const schedule = source.slice(scheduleStart, scheduleEnd);
+  assert.match(schedule, /synchronized \(PENDING\) \{[\s\S]*?if \(DONE\[id\]\) return;[\s\S]*?if \(started\) return;[\s\S]*?started = true;[\s\S]*?if \(!postSafeMain\(new DelayedPrefTask2\(\), DELAY_MS\)\) \{\s*started = false;\s*\}\s*\}/);
+  assert.doesNotMatch(schedule, /if \(PENDING\[id\] \|\| DONE\[id\]\) return;/);
+});

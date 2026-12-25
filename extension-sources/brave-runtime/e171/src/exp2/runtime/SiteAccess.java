@@ -71,8 +71,8 @@ public final class SiteAccess {
                     existing == null ? "" : existing);
             int added = 0;
             for (String feature : FEATURES) {
-                if (existing != null && existing.contains(feature)) continue;
-                if (disable != null && disable.contains(feature)) {
+                if (hasFeature(existing, feature)) continue;
+                if (hasFeature(disable, feature)) {
                     Log.w(TAG, feature + " also in disable-features; "
                             + "disable may win - check brave://flags");
                 }
@@ -91,6 +91,18 @@ public final class SiteAccess {
         } catch (Throwable error) {
             Log.w(TAG, "site access switch failed; continuing stock", error);
         }
+    }
+
+    /** Match comma-separated Chromium feature names exactly, ignoring whitespace. */
+    private static boolean hasFeature(String list, String feature) {
+        if (list == null || list.isEmpty()) return false;
+        for (String item : list.split(",", -1)) {
+            String token = item.trim();
+            int params = token.indexOf(':');
+            String name = params >= 0 ? token.substring(0, params) : token;
+            if (feature.equals(name)) return true;
+        }
+        return false;
     }
 
     private static boolean isInitialized(Class<?> commandLine) throws Exception {
