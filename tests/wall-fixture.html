@@ -1,0 +1,51 @@
+<!doctype html><meta name=viewport content="width=device-width"><title>Wall fixture</title>
+<main><h1>Content</h1><p>Visible article text for fixture cases.</p></main>
+<button onclick="add('rgba(0,0,0,0.82)')">1 dark backdrop</button>
+<button onclick="add('rgba(0,0,0,0)')">2 transparent overlay</button>
+<button onclick="add('rgba(0,0,0,0.1)')">2b low-alpha overlay</button>
+<button onclick="wall()">3 wall</button>
+<button onclick="greyBlurWall()">4 wall + grey-blur + hidden content</button>
+<button onclick="flashAndHide()">5 flash-and-gone hidden content</button>
+<button onclick="add('rgba(0,0,0,0.9)')">6 near-opaque orphan (click after wall)</button>
+<button onclick="timerRelock()">7 timer re-lock (31s after wall)</button>
+<button onclick="hiddenWithoutWall()">8 hidden page without wall (must stay hidden)</button>
+<button onclick="articleAboutAdblock()">9 article text about adblock (must stay)</button>
+<button onclick="absoluteBackdropAfterWall()">10 absolute backdrop after wall</button>
+<script>
+function add(bg,blur){const d=document.createElement('div');d.className='modal-backdrop';
+d.style.cssText=`position:fixed;inset:0;background:${bg};${blur?`backdrop-filter:${blur}`:''}`;document.body.append(d);}
+function wall(){
+  const d=document.createElement('div');d.className='adblock-overlay';
+  d.style.cssText='position:fixed;inset:20%;z-index:9999;background:#fff';
+  d.textContent='Please disable your ad blocker';document.body.append(d);return d;
+}
+function greyBlurWall(){
+  document.body.style.opacity=0;wall();add('rgba(150,150,150,0.6)','blur(8px)');
+}
+function timerRelock(){
+  const d=wall();
+  setTimeout(()=>{d.remove();setTimeout(()=>{document.body.style.opacity=0;},31000);},100);
+}
+function hiddenWithoutWall(){
+  document.body.style.opacity=0;add('rgba(0,0,0,0.9)');
+}
+function articleAboutAdblock(){
+  const a=document.createElement('article');
+  a.textContent='Please disable your ad blocker? This article explains adblock filters.';
+  document.body.append(a);
+}
+function absoluteBackdropAfterWall(){
+  wall();
+  const d=document.createElement('div');d.className='modal-backdrop';
+  d.style.cssText='position:absolute;inset:0;z-index:1000;background:rgba(0,0,0,.9)';
+  document.body.append(d);
+}
+
+function flashAndHide(){
+  document.body.style.opacity=0;
+  const d=document.createElement('div');d.className='adblock-overlay';
+  d.style.cssText='position:fixed;inset:20%;background:#fff';
+  d.textContent='Please disable your ad blocker';document.body.append(d);
+  setTimeout(()=>d.remove(),50);
+}
+</script>
