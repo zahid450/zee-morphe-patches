@@ -3,6 +3,8 @@ package zahid.blaze.patches.removeadslite.hosts
 
 import java.io.File
 import java.net.IDN
+import java.net.Inet6Address
+import java.net.InetAddress
 import java.net.URI
 
 class HostsBlocker private constructor(
@@ -146,7 +148,16 @@ class HostsBlocker private constructor(
                 // https://example.com/ads -> host=example.com, path=/ads
                 // http://ads.example.com  -> host=ads.example.com, path=null
                 // Whitespace-tokenize (space/tab), multiple domains per line.
-                for (entry in trimmed.split(Regex("\\s+"))) {
+                val entries = trimmed.split(Regex("\\s+"))
+                // In a standard hosts row the first token is the IP mapping
+                // address, not a hostname. Skip every valid IPv4/IPv6 address
+                // while retaining domain/URL-only lists and multiple aliases.
+                val hostEntries = if (isHostsAddressToken(entries.first())) {
+                    entries.drop(1)
+                } else {
+                    entries
+                }
+                for (entry in hostEntries) {
                     val uri = toUri(entry) ?: continue
                     val host = uri.host?.lowercase() ?: continue
                     if (host in RESERVED_HOSTNAMES) continue
@@ -164,10 +175,31 @@ class HostsBlocker private constructor(
             val parts = input.split(DOT_CHAR)
             if (parts.size !in MIN_PARTS..MAX_PARTS) return false
 
-            for (part in parts) {
-                if (part.length > MAX_PARTS_LENGTH) return false
-            }
+            if (parts.any { !isValidDomainLabel(it) }) return false
             return true
+        }
+
+        private fun isValidDomainLabel(label: String): Boolean {
+            if (label.isEmpty() || label.length > MAX_PARTS_LENGTH) return false
+            if (!isAsciiAlphaNumeric(label.first()) || !isAsciiAlphaNumeric(label.last())) return false
+            return label.all { isAsciiAlphaNumeric(it) || it == '-' }
+        }
+
+        private fun isAsciiAlphaNumeric(char: Char): Boolean =
+            char in 'a'..'z' || char in 'A'..'Z' || char in '0'..'9'
+
+        private fun isHostsAddressToken(token: String): Boolean {
+            val ipv4Parts = token.split(DOT_CHAR)
+            if (ipv4Parts.size == 4 && ipv4Parts.all { part ->
+                    part.isNotEmpty() && part.length <= 3 &&
+                        part.all { it in '0'..'9' } &&
+                        part.toIntOrNull()?.let { it in 0..255 } == true
+                }
+            ) return true
+
+            if (!token.contains(':')) return false
+            return runCatching { InetAddress.getByName(token) is Inet6Address }
+                .getOrDefault(false)
         }
     }
 }

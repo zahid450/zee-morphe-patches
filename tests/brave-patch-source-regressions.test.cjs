@@ -40,3 +40,14 @@ test("VPN library removal remains available but is not enabled by default", () =
   assert.match(source, /Brave VPN stops working while this option is enabled/);
   assert.match(source, /libwg-go\.so/);
 });
+
+
+test("Remove Ads Lite hosts parser skips mapping addresses and retains path-scoped entries", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/blaze/app/ftl/patches/RemoveAdsLite/hosts/HostsBlocker.kt");
+  assert.match(source, /val hostEntries = if \(isHostsAddressToken\(entries\.first\(\)\)\)/);
+  assert.match(source, /entries\.drop\(1\)/);
+  assert.match(source, /private fun isHostsAddressToken\(token: String\)/);
+  assert.match(source, /InetAddress\.getByName\(token\) is Inet6Address/);
+  assert.match(source, /private fun isValidDomainLabel\(label: String\)/);
+  assert.match(source, /path\.startsWith\(requiredPath, ignoreCase = true\)/);
+});

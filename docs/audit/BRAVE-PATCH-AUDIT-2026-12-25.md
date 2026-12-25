@@ -17,12 +17,12 @@ A source regression test now checks all Mintegral `Lcom/...` descriptors for the
 
 ### 2. Hosts Blocker standard hosts-file rows
 
-The working branch already added whitespace/tab tokenization and multiple-domain support. This follow-up fixes two remaining gaps:
+The working branch already added whitespace/tab tokenization and multiple-domain support. The same remaining gaps existed in both the Adobo Hosts Blocker and the separate Blaze Remove Ads Lite parser:
 
 - A non-loopback mapping address such as `192.0.2.1` at the start of a hosts-file row could be added to the blocklist as though it were a domain.
 - Domain labels were checked for length, but not for DNS label syntax.
 
-The parser now skips a valid IPv4/IPv6 mapping token when it precedes hostnames, and checks that each label is non-empty, within the length limit, begins/ends with an ASCII letter or digit, and contains only letters, digits, or hyphens. Plain domain lists and URL entries remain supported.
+Both parsers now skip a valid IPv4/IPv6 mapping token when it precedes hostnames, and check that each label is non-empty, within the length limit, begins/ends with an ASCII letter or digit, and contains only letters, digits, or hyphens. Plain domain lists and URL entries remain supported. The Remove Ads Lite parser still preserves its path-scoped matching behavior.
 
 ### 3. Experimental NTP four-column branch selection
 
@@ -62,7 +62,7 @@ The current working branch contains separate prior decisions documented in `docs
 
 1. **WebView Safe Browsing:** `Disable Google Safe Browsing in WebView` remains present and default ON. Its own description says it disables Google Safe Browsing checks. Keep the patch available, but consider making it opt-in/default OFF after explicit approval; this repair intentionally does not change it.
 2. **Mintegral coverage reporting:** the child SDK lookups are individually wrapped in `runCatching`. Add per-class failure details and an applied/expected target count so a partially applied SDK patch cannot be mistaken for complete coverage.
-3. **Hosts Blocker runtime fixtures:** exercise IPv4 and IPv6 mapping rows, tabs, multiple aliases, plain domain lists, URL entries, comments, malformed labels, and wildcard subdomain matching using the actual Kotlin parser.
+3. **Hosts Blocker runtime fixtures:** exercise both Kotlin hosts parsers with IPv4 and IPv6 mapping rows, tabs, multiple aliases, plain domain lists, URL entries, comments, malformed labels, wildcard subdomain matching, and Remove Ads Lite path-scoped entries.
 4. **NTP compatibility:** patch-time test the four-column patch on the exact supported Stable/Beta/Nightly stock APKs. Keep it default OFF until those tests pass.
 5. **Brave VPN:** verify VPN startup, connection, reconnect, and profile settings in a patched clone with the default option state.
 6. **Security-sensitive defaults:** retain the corresponding patches and options; review any proposal to change their defaults separately rather than removing source or runtime components.
