@@ -20,6 +20,8 @@ on:
 
 permissions:
   contents: read
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -59,6 +61,7 @@ jobs:
         env:
           HEAD_SHA: ${{ github.sha }}
           CI_RUN_ID: ${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           ls -lh patches/build/libs/ > verify.log 2>&1 || true
           set -o pipefail
@@ -99,15 +102,23 @@ jobs:
               'mpp_sha256': sha256,
               'head_sha': os.environ.get('HEAD_SHA',''),
               'ci_run_id': os.environ.get('CI_RUN_ID',''),
+              'repository': os.environ.get('REPOSITORY',''),
               'patch_count': len(p),
               'default_on_count': sum(1 for x in p if x.get('default')),
           }
-          assert prov['head_sha'] and prov['ci_run_id'], 'provenance needs head SHA and CI run id'
+          assert prov['head_sha'] and prov['ci_run_id'] and prov['repository'], 'provenance needs head SHA and CI run id'
           with open(f'dist/patches-{version}.provenance.json','w') as f:
               json.dump(prov, f, indent=2); f.write('\n')
           print('::notice::Provenance', prov)
           print('::notice::Staged dist/patches-%s.mpp with %s' % (version, dex))
           PYEOF
+
+      - name: Attest build provenance (signed)
+        id: attest
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'dist/patches-*.mpp'
+
 
       - name: Upload build log
         if: always()
