@@ -56,11 +56,14 @@ jobs:
           fi
 
       - name: Verify bundle has classes.dex and stage exact artifact
+        env:
+          HEAD_SHA: ${{ github.sha }}
+          CI_RUN_ID: ${{ github.run_id }}
         run: |
           ls -lh patches/build/libs/ > verify.log 2>&1 || true
           set -o pipefail
           python3 - <<'PYEOF' 2>&1 | tee -a verify.log || { echo "::error::$(tail -n 30 verify.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
-          import zipfile, json, os, re, shutil, sys
+          import zipfile, json, os, re, shutil, sys, hashlib
           version = None
           for line in open('gradle.properties'):
               m = re.match(r'\s*version\s*=\s*(\S+)', line)
@@ -89,6 +92,20 @@ jobs:
           os.makedirs('dist', exist_ok=True)
           shutil.copy(mpp, f'dist/patches-{version}.mpp')
           shutil.copy('patches-list.json', 'dist/patches-list.json')
+          sha256 = hashlib.sha256(open(f'dist/patches-{version}.mpp','rb').read()).hexdigest()
+          prov = {
+              'version': version,
+              'bundle': f'patches-{version}.mpp',
+              'mpp_sha256': sha256,
+              'head_sha': os.environ.get('HEAD_SHA',''),
+              'ci_run_id': os.environ.get('CI_RUN_ID',''),
+              'patch_count': len(p),
+              'default_on_count': sum(1 for x in p if x.get('default')),
+          }
+          assert prov['head_sha'] and prov['ci_run_id'], 'provenance needs head SHA and CI run id'
+          with open(f'dist/patches-{version}.provenance.json','w') as f:
+              json.dump(prov, f, indent=2); f.write('\n')
+          print('::notice::Provenance', prov)
           print('::notice::Staged dist/patches-%s.mpp with %s' % (version, dex))
           PYEOF
 
@@ -106,5 +123,6 @@ jobs:
           name: zee-morphe-patches-mpp
           path: |
             dist/patches-*.mpp
+            dist/patches-*.provenance.json
             dist/patches-list.json
           if-no-files-found: error
