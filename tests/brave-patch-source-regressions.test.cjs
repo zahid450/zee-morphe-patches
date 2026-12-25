@@ -40,7 +40,7 @@ test("NTP patch matches the pref-result register and proves the branch skips the
   assert.match(source, /default = false/);
 });
 
-test("VPN library removal remains available but is not enabled by default", () => {
+test("VPN library removal is enabled by default (Zahid decision 25 Dec 2026: Brave VPN needs Origin)", () => {
   const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/kveld/app/morphe/patches/brave/BraveNativeBloatSlimmerPatch.kt");
   assert.match(source, /key = "removeVpnLibrary",\s*default = false/s);
   assert.match(source, /Brave VPN stops working while this option is enabled/);
