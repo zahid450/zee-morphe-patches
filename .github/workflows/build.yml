@@ -81,6 +81,75 @@ jobs:
               sys.exit(1)
           pc = z.read('META-INF/morphe/patch-classes').decode().splitlines()
           print('patch-classes lines:', len(pc))
+
+          # Audit the generated e171 extension itself, not just the outer bundle.
+          # e171.mpe is a DEX file; inspect class_defs rather than strings so
+          # compile-only Chromium descriptors referenced by methods are allowed,
+          # while actual stub class definitions are rejected.
+          def dex_defined_classes(data):
+              import struct
+              assert data[:4] == b'dex\\n', 'expected a Dalvik DEX file'
+              string_count, string_off = struct.unpack_from('<II', data, 56)
+              type_count, type_off = struct.unpack_from('<II', data, 64)
+              class_count, class_off = struct.unpack_from('<II', data, 96)
+
+              def read_uleb128(offset):
+                  value = shift = 0
+                  while True:
+                      byte = data[offset]
+                      offset += 1
+                      value |= (byte & 0x7f) << shift
+                      if byte < 0x80:
+                          return value, offset
+                      shift += 7
+
+              strings = []
+              for index in range(string_count):
+                  offset = struct.unpack_from('<I', data, string_off + 4 * index)[0]
+                  _, offset = read_uleb128(offset)
+                  end = data.index(b'\\0', offset)
+                  strings.append(data[offset:end].decode('utf-8', 'replace'))
+              types = [
+                  strings[struct.unpack_from('<I', data, type_off + 4 * index)[0]]
+                  for index in range(type_count)
+              ]
+              classes = []
+              for index in range(class_count):
+                  type_index = struct.unpack_from('<I', data, class_off + 32 * index)[0]
+                  classes.append(types[type_index])
+              return classes
+
+          e171_paths = [name for name in names
+                        if name == 'extensions/e171.mpe']
+          assert len(e171_paths) == 1, (
+              'expected exactly one extensions/e171.mpe, found %d' % len(e171_paths))
+          e171_classes = dex_defined_classes(z.read(e171_paths[0]))
+          expected_runtime = {
+              'Lexp2/runtime/DelayedPrefTask2;',
+              'Lexp2/runtime/DelayedPrefTask2$1;',
+              'Lexp2/runtime/DelayedPrefTask2$1$1;',
+              'Lexp2/runtime/DelayedPrefTask2$1$1$1;',
+              'Lexp2/runtime/ParallelDownload;',
+              'Lexp2/runtime/SiteAccess;',
+          }
+          actual_runtime = {name for name in e171_classes
+                            if name.startswith('Lexp2/runtime/')}
+          assert actual_runtime == expected_runtime, (
+              'unexpected e171 runtime class set: %r' % sorted(actual_runtime))
+          forbidden = {
+              'Lexp2/runtime/AntiAdblock;',
+              'Lorg/chromium/chrome/browser/profiles/Profile;',
+              'Lorg/chromium/chrome/browser/profiles/ProfileManager;',
+          }
+          leaked = forbidden.intersection(e171_classes)
+          assert not leaked, 'forbidden classes packaged in e171.mpe: %r' % sorted(leaked)
+          main_classes = dex_defined_classes(z.read('classes.dex'))
+          duplicated = expected_runtime.intersection(main_classes)
+          assert not duplicated, (
+              'e171 runtime classes duplicated in main classes.dex: %r' % sorted(duplicated))
+          print('::notice::e171 DEX audit passed: 6 runtime definitions, no AntiAdblock, '
+                'no Chromium stubs, exactly one extension, no duplicate main-DEX classes')
+
           d = json.load(open('patches-list.json'))
           p = d.get('patches', [])
           print('::notice::patches-list version', d.get('version'),
