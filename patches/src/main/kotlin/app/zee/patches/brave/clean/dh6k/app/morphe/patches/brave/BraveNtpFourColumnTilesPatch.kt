@@ -97,24 +97,42 @@ internal fun isGridModeWrite(instruction: Instruction): Boolean {
  * Returns the index of the gate branch, or null when the shape is unexpected.
  */
 internal fun findSkipBranchIndex(instructions: List<Instruction>, writeIndex: Int): Int? {
-    if (instructions.isEmpty() || writeIndex !in 1..instructions.size) return null
+    if (writeIndex !in 1 until instructions.size) return null
 
-    // The pref read result arrives with a `move-result`; the gate tests that
-    // register immediately afterwards. Walk back over move-result sites and take
-    // the first branch that follows one, rather than stopping at the first
-    // move-result seen.
-    for (index in (writeIndex - 1) downTo maxOf(0, writeIndex - 32)) {
-        if (instructions[index].opcode.name != "move-result") continue
-        for (next in (index + 1)..writeIndex) {
-            val candidate = instructions[next]
-            if (candidate.opcode.name != "if-nez") continue
-            if (candidate !is OffsetInstruction) continue
-            if (candidate !is OneRegisterInstruction) continue
-            if (candidate.codeOffset <= 0) continue
-            return next
-        }
+    // Branch offsets are measured in DEX code units, not instruction indexes.
+    // Resolve the target back to an instruction so we can prove it skips the
+    // grid-mode write before replacing the branch with a same-width nop.
+    val addresses = IntArray(instructions.size)
+    var address = 0
+    instructions.forEachIndexed { index, instruction ->
+        addresses[index] = address
+        address += instruction.codeUnits
     }
-    return null
+
+    val matches = mutableListOf<Int>()
+    for (resultIndex in maxOf(0, writeIndex - 32) until writeIndex) {
+        val result = instructions[resultIndex]
+        if (result.opcode.name != "move-result" || result !is OneRegisterInstruction) continue
+
+        // Brave's pref-result gate is the immediately following if-nez.
+        // Requiring the exact same register prevents a nearby type-check or
+        // unrelated branch from being mistaken for the preference gate.
+        val branchIndex = resultIndex + 1
+        if (branchIndex >= writeIndex) continue
+        val branch = instructions[branchIndex]
+        if (branch.opcode.name != "if-nez" ||
+            branch !is OffsetInstruction ||
+            branch !is OneRegisterInstruction ||
+            branch.registerA != result.registerA
+        ) continue
+
+        val targetAddress = addresses[branchIndex] + branch.codeOffset
+        val targetIndex = addresses.indexOf(targetAddress)
+        if (targetIndex > writeIndex) matches.add(branchIndex)
+    }
+
+    // Ambiguous control flow is a patch-time error, not a reason to guess.
+    return matches.singleOrNull()
 }
 
 /**
@@ -157,9 +175,9 @@ val braveNtpFourColumnTilesPatch: BytecodePatch = bytecodePatch(
         // dex do not line up: the builder's internal list also carries switch
         // payloads, so addressing it with a view index throws IndexOutOfBounds.
         val owner = NtpTilesGridModeWriterFingerprint.originalClassDef.type
-        val mutableMethod = mutableClassDefBy(owner).methods.first {
+        val mutableMethod = mutableClassDefBy(owner).methods.singleOrNull {
             it.name == method.name && it.parameterTypes == method.parameterTypes
-        }
+        } ?: error("Expected one mutable NTP writer for ${method.name}${method.parameterTypes}")
         val mutableImplementation = mutableMethod.implementation
             ?: error("NTP builder method ${method.name} has no implementation")
 

@@ -49,6 +49,13 @@ val hideNotificationPermissionPopupPatch = bytecodePatch(
     }
 }
 
+// VID-04 PENDING DEVICE TEST: description states the 12/16-part counts
+// "with Unlock Premium", but this patch does not dependOn
+// unlockPremiumPatch, and patch source alone cannot prove whether the
+// stock connection-count adapter's base count is gated by the premium
+// state field. Do not add the dependency or drop the qualifier on a
+// guess: test Fast multi-thread alone (Unlock Premium off) on device
+// and observe the actual part count for a <50 MiB and a 50 MiB+ file.
 @Suppress("unused")
 val fastMultiThreadDownloadPatch = bytecodePatch(
     name = "Fast multi-thread download",

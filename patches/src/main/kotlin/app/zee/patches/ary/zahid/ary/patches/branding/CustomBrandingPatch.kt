@@ -84,24 +84,46 @@ val customBrandingPatch = resourcePatch(
         // what triggers decoding, so ask for each folder's strings.xml.
         val folders = get("res").listFiles { file ->
             file.isDirectory && file.name.startsWith("values")
-        }.orEmpty()
+        }.orEmpty().sortedBy { it.name }
         var renamed = 0
+        val updatedFolders = mutableListOf<String>()
+        var skippedFolders = 0
         for (folder in folders) {
             val doc = runCatching { document("res/${folder.name}/strings.xml") }.getOrNull()
-                ?: continue
+            if (doc == null) {
+                skippedFolders++
+                continue
+            }
+            var renamedInFolder = 0
             doc.use { document ->
                 val strings = document.getElementsByTagName("string")
                 for (i in 0 until strings.length) {
                     val element = strings.item(i) as Element
                     if (element.getAttribute("name") == "app_name") {
                         element.textContent = name
-                        renamed++
+                        renamedInFolder++
                     }
                 }
             }
+            if (renamedInFolder > 0) {
+                renamed += renamedInFolder
+                updatedFolders += folder.name
+            }
         }
         if (renamed == 0) {
-            throw PatchException("Custom branding: string/app_name not found")
+            throw PatchException(
+                "Custom branding: string/app_name not found in any of " +
+                    "${folders.size} values* folder(s) " +
+                    "(${folders.joinToString(", ") { it.name }}; " +
+                    "$skippedFolders without readable strings.xml)"
+            )
         }
+        println(
+            "[Custom branding] renamed app_name in ${updatedFolders.size} " +
+                "values* folder(s) ($renamed string(s) total): " +
+                updatedFolders.joinToString(", ") +
+                " [scanned ${folders.size}, " +
+                "$skippedFolders without readable strings.xml]"
+        )
     }
 }

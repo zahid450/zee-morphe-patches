@@ -76,7 +76,10 @@ val batteryStatusPatch = bytecodePatch(
         }
         // Return-void at entry: no registers read/written, so no dynamic
         // register allocation is needed. No callback contract to honour:
-        // dropping the broadcast is the whole point.
+        // dropping the broadcast is the whole point. Verified 25 Dec 2026 in
+        // stock classes2.dex Lji1;: onReceive itself only handles
+        // BATTERY_CHANGED, other actions just log 'Unexpected intent.' and
+        // return, so entry return-void loses no other broadcast handling.
         match.method.addInstructions(0, "return-void")
         println(
             "[Disable Battery Status API] Hooked ${origClass.type}->onReceive " +

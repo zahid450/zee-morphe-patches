@@ -152,12 +152,13 @@ private fun injectOptOutMetadata(doc: Document): Int {
 
 @Suppress("unused")
 val universalTelemetryNeutralizerPatch = resourcePatch(
+    // VIV-11: name kept for selection compatibility, but this patch is
+    // Vivaldi-ONLY (compatibleWith below), not universal/any-app. The
+    // genuinely universal equivalent is "Block Trackers (Universal)".
     name = "Universal Telemetry Neutralizer",
-    description = "Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
+    description = "Vivaldi only (despite the legacy 'Universal' name; scoped to com.vivaldi.browser, not a universal/any-app patch — for other apps use 'Block Trackers (Universal)'). Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
     default = true,
 ) {
-    // Audit 1.1.1: stale comment fixed - this patch is Vivaldi-scoped
-    // via compatibleWith below, not universal.
     compatibleWith(Constants.COMPATIBILITY_VIVALDI)
     val revokePermissions by booleanOption(
         key = "revokePermissions",

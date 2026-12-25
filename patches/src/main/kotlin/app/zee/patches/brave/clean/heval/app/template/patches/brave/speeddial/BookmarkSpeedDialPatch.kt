@@ -23,8 +23,8 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
-private const val SPEED_DIAL = "Lapp/template/extension/brave/SpeedDial;"
-internal const val SPEED_DIAL_HOST = "Lapp/template/extension/brave/SpeedDialHost;"
+private const val SPEED_DIAL = "Lexp2x/template/brave/SpeedDial;"
+internal const val SPEED_DIAL_HOST = "Lexp2x/template/brave/SpeedDialHost;"
 
 private fun Instruction.ref() = (this as? ReferenceInstruction)?.reference
 
@@ -74,7 +74,7 @@ val bookmarkSpeedDialPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_BRAVE_EXPERIMENTAL)
 
-    extendWith("extensions/brave.mpe")
+    extendWith("extensions/exp2b.mpe")
 
     execute {
         // ── 1. NTP: hand the layout and the inflated Most Visited view to the extension ─────────────
@@ -150,10 +150,11 @@ val bookmarkSpeedDialPatch = bytecodePatch(
             method.addInstructionsChecked(moveResult + 1, "const/16 v$register, 0x1")
         }
 
-        // ── 2. The layout's Profile and TabImpl fields (set before it is attached) ──────────────────
+        // ── 2. The layout's Profile and Tab fields (set before it is attached) ──────────────────────
+        //  Brave 1.102.72 declares the tab field as the Tab interface (field F), not TabImpl.
         val ntpClass = NtpFinishInflateFingerprint.originalClassDef
         val profileField = ntpClass.singleInstanceField(PROFILE_TYPE)
-        val tabField = ntpClass.singleInstanceField(TAB_IMPL)
+        val tabField = ntpClass.singleInstanceField(TAB_INTERFACE)
 
         // ── 3. Bookmark model members (kept classes, renamed methods; unique shapes in the class) ───
         val forProfile = BookmarkModelForProfileFingerprint.originalMethod.requirePublic()

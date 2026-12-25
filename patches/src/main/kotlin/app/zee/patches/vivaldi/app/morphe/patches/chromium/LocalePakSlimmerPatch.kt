@@ -27,7 +27,7 @@ val localePakSlimmerPatch = rawResourcePatch(
     description = "Replaces unselected language PAKs in assets/locales/ with the English (en-US) PAK, so non-English native UI strings fall back to English.",
     default = true,
 ) {
-    compatibleWith(Constants.COMPATIBILITY_BRAVE, Constants.COMPATIBILITY_VIVALDI)
+    compatibleWith(Constants.COMPATIBILITY_VIVALDI) // Vivaldi-only: Brave 1.102.72 has dedicated patches (Remove Extra Locale PAKs / Skip Welcome Screens); this shared variant targeted Brave 1.96.59 and must not show for 1.102.72 (25 Dec)
 
     val targetLocales by stringOption(
         key = "locales",
@@ -71,7 +71,10 @@ val localePakSlimmerPatch = rawResourcePatch(
         }
 
         if (removedLocales.isEmpty()) {
-            throw PatchException("Locale PAK Slimmer: replaced 0 PAKs, expected >=1")
+            // Monoarm64/split builds may ship only the kept locale(s):
+            // genuinely nothing to slim is a no-op, not a failure.
+            println("[Locale PAK Slimmer] No non-kept locale PAKs present; nothing to slim")
+            return@execute
         }
         val totalSavedMb = String.format(java.util.Locale.US, "%.2f", totalSavedBytes.toDouble() / (1024 * 1024))
         println("[Locale PAK Slimmer] Replaced ${removedLocales.size} PAKs with en-US fallback (kept: ${baseLocales.sorted().joinToString(", ")}) -> Saved $totalSavedMb MB")

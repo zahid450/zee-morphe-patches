@@ -8,8 +8,7 @@ import zahid.adobo.patches.shared.resource.metaData
 @Suppress("unused")
 val disableWebViewSafeBrowsingPatch = patch(
     name = "Disable Google Safe Browsing in WebView",
-    description = "Disables the Google Safe Browsing checks in WebView. " +
-        "This doesn't apply to WebView within the SDK Runtime.",
+    description = "WARNING: Disables Google Safe Browsing checks for Android WebView content, reducing phishing and malware protection in embedded WebViews. This does not disable Safe Browsing in Brave's main browser engine. This doesn't apply to WebView within the SDK Runtime.",
     default = true,
 ) {
     compatibleWith(zahid.kveld.patches.shared.Constants.COMPATIBILITY_BRAVE)

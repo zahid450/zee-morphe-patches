@@ -104,9 +104,19 @@ val vivaldiBlockSyncJavaPatch = bytecodePatch(
             definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
             strings = listOf("rate_vivaldi", "default_browser_promo"),
         )
-        val removePrefMethod = fpMain.originalClassDef.methods.firstOrNull {
+        val removePrefCandidates = fpMain.originalClassDef.methods.filter {
             it.parameterTypes == listOf("Ljava/lang/String;") && it.returnType == "V"
-        }?.name ?: throw PatchException("MainSettings remove-preference (String)V method not found")
+        }
+        // VIV-03: exactly one remove-preference candidate required
+        // (stock 8.3.4192.96: exactly one, Q0). Zero or >1 is an unknown
+        // shape: fail loudly, never pick first / skip silently.
+        if (removePrefCandidates.size != 1) {
+            throw PatchException(
+                "MainSettings remove-preference: expected exactly one (String)V method, " +
+                    "found ${removePrefCandidates.size}: ${removePrefCandidates.map { it.name }}",
+            )
+        }
+        val removePrefMethod = removePrefCandidates.single().name
         val fpOnStart = Fingerprint(
             definingClass = "Lorg/chromium/chrome/browser/settings/MainSettings;",
             name = "onStart",
@@ -118,6 +128,8 @@ val vivaldiBlockSyncJavaPatch = bytecodePatch(
             it.opcode == Opcode.INVOKE_SUPER &&
                 ((it as? ReferenceInstruction)?.reference as? MethodReference)?.name == "onStart"
         }
+        // VIV-03: super.onStart anchor required; NO index-0 fallback
+        // (inserting at 0 would run before super / PreferenceScreen setup).
         if (onStartSuperIdx < 0) {
             throw PatchException("MainSettings.onStart: super.onStart call not found")
         }
