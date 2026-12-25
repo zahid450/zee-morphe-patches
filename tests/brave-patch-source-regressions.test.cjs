@@ -85,3 +85,11 @@ test("Startup optimization does not guess an obfuscated Boolean field", () => {
   assert.match(source, /Expected exactly one Boolean initialized flag field/);
   assert.doesNotMatch(source, /\?: "b"/);
 });
+
+
+test("Bookmark Speed Dial resolves Brave 1.102.72 Tab interface field", () => {
+  const source = read("patches/src/main/kotlin/app/zee/patches/brave/clean/heval/app/template/patches/brave/speeddial/BookmarkSpeedDialPatch.kt");
+  assert.match(source, /singleInstanceField\(TAB_INTERFACE\)/);
+  assert.doesNotMatch(source, /singleInstanceField\(TAB_IMPL\)/);
+  assert.match(source, /Brave 1\.102\.72 declares the tab field as the Tab interface/);
+});
