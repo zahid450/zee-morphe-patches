@@ -46,3 +46,12 @@ Signer + exact stock SHA-256: record at integration time from genuine stock file
 
 ## Shared (SHARED-04)
 - [ ] Universal Telemetry + Background Sync Purge (default OFF, keep) combined with app telemetry/sync patches: no masking/duplication
+
+## Brave behavioural checks — v2.1.9 candidate (pending, ChatGPT deep audit 25 Dec 2026)
+Clone-device runtime only; none of these is claimed passed yet.
+- [ ] Stop Promo Notifications: ordinary scheduled notifications still fire (not only promo notifications suppressed) — patch returns early from Chromium `NotificationSchedulerTask.schedule()`
+- [ ] Stop Background Wakeups: web push, background sync and deferred downloads still work with `shouldDisableBackgroundSync()` forced true
+- [ ] Startup optimization: Incognito opens/works and fresh-install behaviour is sane (`isIncognitoDisabled()` forced false, partner customization gates suppressed)
+- [ ] Safe Browsing: embedded WebView behaviour with Disable Google Safe Browsing in WebView default ON; security trade-off warning retained in README
+- [ ] Brave Origin: entitlement-sensitive native preference/policy-gatekeeper modifications reviewed separately before merge; do not treat as cosmetic
+- [ ] Hosts parsers: executable fixture tests exist locally (Adobo exact source 43/43, Blaze exact source 43/43, 25 Dec 2026, zero regressions); repo CI currently checks source patterns — add executable fixtures to CI as follow-up

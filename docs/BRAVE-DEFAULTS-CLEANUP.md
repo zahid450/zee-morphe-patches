@@ -1,5 +1,5 @@
 # Brave Defaults Cleanup — 25 Dec 2026 (Zahid decisions)
-> **Superseded decisions (25 Dec 2026, owner):** Brave Origin VPN switch **and** VPN library removal is the decision (`removeVpnLibrary` default ON; Rewards/News/Wallet/Leo preserved). Any earlier section below saying preserve VPN by default / default false is historical and superseded. Internal Anti-Adblock Wall Off patch removed; Brave native Shields retained. Safe Browsing OFF patch default ON. Current integration inventory: 158 patches / 101 default ON, Brave 70/57.
+> **FINAL DECISIONS — supersede every historical/intermediate statement below (25 Dec 2026, owner):** Internal Anti-Adblock Wall Off patch is **removed entirely** (not kept, not default OFF); Brave native Shields retained; Move2Link/Siendu cleaner userscript removed, use Chrome for anti-adblock-wall sites. `Social Embeds Blocked` is preserved with default **OFF** (not removed, not default ON). Brave Origin VPN switch **and** VPN library removed (`removeVpnLibrary` default ON; Rewards/News/Wallet/Leo preserved). Disable Google Safe Browsing in WebView patch preserved, default **ON**. Block Third-Party Cookies general default OFF. Current integration inventory: 158 patches / 101 default ON, Brave 70/57, Vivaldi 38/23. Sections below are kept as audit history only where they conflict with this banner.
 
 
 
@@ -37,16 +37,15 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
    vs **Clean Share URL** (shared; share-intent + clipboard hooks, same
    utm/fbclid/gclid stripping). Same purpose, different hook points.
 
-## Other decisions
-- **Anti-Adblock Wall Off**: default OFF (opt-in). Userscript primary for
-  Zahid; patch kept for patch-only users. Not deleted.
+## Other decisions (HISTORICAL — superseded by banner above)
+- **Anti-Adblock Wall Off** *(historical, superseded)*: was default OFF/opt-in and kept for patch-only users; final owner decision removed the patch entirely.
 - **Social Embeds Blocked**: this patch was removed in the initial cleanup
   branch, but was restored on `fix/brave-patch-audit-2026-12-25` with its
-  original default ON and helper ID 7 to preserve the existing feature.
+  original default ON and helper ID 7 to preserve the existing feature *(historical; final default is OFF)*.
 - **Block Third-Party Cookies (cookie pref)**: general default OFF
   (SSO/payment/embedded-login breakage); opt-in.
 
-## Counts
+## Counts (intermediate arithmetic — final inventory in banner above)
 - Before: 160 patches / 105 default ON; Brave-compatible 75 / 64 default ON.
 - After: **158 patches / 101 default ON**; Brave-compatible **70 / 57 default ON**
   (Social removed −1/−1, Site Access merged into owner −1/−1, Anti-Adblock OFF −1,
@@ -84,7 +83,7 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
 - Device/runtime test pending Zahid clone. Not merged, no release.
 
 
-## Continuation update — 25 Dec 2026
+## Continuation update — 25 Dec 2026 (HISTORICAL — superseded by banner/correction below)
 
 The first integrated test branch had removed `Social Embeds Blocked`. That was not approved as a permanent feature deletion, so the patch implementation was restored on the Brave audit branch. It keeps the original FB/Twitter/LinkedIn embed preferences, `zahidSocialEmbeds` helper ID 7, and original default ON. A regression guard now checks that the patch remains in source. The 158 / 101 and 70 / 57 counts above describe the pre-restoration build only; the current branch must regenerate its inventory before any new counts are published.
 

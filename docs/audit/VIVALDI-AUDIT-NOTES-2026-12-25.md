@@ -37,8 +37,7 @@ verified. Test defaults first, then opt-ins **one at a time**.
   still retries with the existing backoff.
 - **VIV-10 — README count reconciled to generated inventory.**
   `patches-list.json` integration v2.1.9 (generated, do not hand-edit): 158 patches / 101 default ON, Vivaldi 38/23 (main v1.2.1 was 160/105)
-  patches total, **38 Vivaldi-compatible, 23 default ON** (33
-  Vivaldi-only + 5 also Brave-compatible in that generated list).
+  patches total, **38 Vivaldi-compatible, 23 default ON** (36 Vivaldi-only + 2 also Brave-compatible in that generated list — Locale PAK Slimmer and Skip First Run; defaults 23 = 21 Vivaldi-only + 2 shared. Recounted from `patches-list.json` 25 Dec 2026; earlier 33 + 5 wording was wrong).
   README now labels the old standalone `Zee-Vivaldi-1.1.1.mpp` count
   (40) as a legacy artifact, distinct from the integrated bundle's
   Vivaldi count. After patch changes, regenerate with
