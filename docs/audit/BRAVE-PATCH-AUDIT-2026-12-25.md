@@ -13,7 +13,7 @@
 
 Fixed the missing trailing semicolon in the `MBNewInterstitialHandler` DEX class descriptor. The old malformed descriptor could make that one SDK class lookup fail inside `runCatching`, leaving part of Mintegral coverage unapplied while allowing the aggregate ad patch to continue.
 
-A source regression test now checks all Mintegral `Lcom/...` descriptors for the required semicolon.
+A source regression test now checks every Mintegral `Lcom/...` descriptor in both independent implementations: Adobo's `Disable mobile ads` path and Blaze's `Remove Ads Lite` path. The same missing semicolon existed in the second copy and has also been corrected.
 
 ### 2. Hosts Blocker standard hosts-file rows
 
@@ -42,6 +42,10 @@ The `Remove Unused AI & VPN` patch had `removeVpnLibrary=true` by default. That 
 
 The option remains available, but now defaults to **false**. XR/AR library cleanup remains enabled as before. A user can still explicitly opt into removing WireGuard, with a clear warning that Brave VPN will stop working.
 
+### 5. Stop Unused Feature Wakeups — opt-in impact warning
+
+The patch is default OFF and its existing behavior is unchanged. Its previous description incorrectly said it only disables features already turned off by defaults. In fact, selecting it unconditionally disables the listed Brave VPN services/receivers, Playlist playback services, Leo Actor service, home-screen widgets, and the web-app package-cleanup receiver. The warning and source comments now describe those direct effects. This prevents users from assuming VPN, Playlist, or Leo remain usable when the patch is enabled.
+
 ## Fixes already present in the working branch (not repeated here)
 
 - Hosts Blocker whitespace/tab and multi-domain parsing.
@@ -61,7 +65,7 @@ The base working branch contained two separate changes documented in `docs/BRAVE
 ## Recommendations for the next review
 
 1. **WebView Safe Browsing:** `Disable Google Safe Browsing in WebView` remains present and default ON. Its own description says it disables Google Safe Browsing checks. Keep the patch available, but consider making it opt-in/default OFF after explicit approval; this repair intentionally does not change it.
-2. **Mintegral coverage reporting:** the child SDK lookups are individually wrapped in `runCatching`. Add per-class failure details and an applied/expected target count so a partially applied SDK patch cannot be mistaken for complete coverage.
+2. **Mintegral coverage reporting:** the child SDK lookups are individually wrapped in `runCatching`. The parent patch reports a partial count, but not the failing class names or exception details. Add per-class failure diagnostics and expected/applied target counts so a partially applied SDK patch can be investigated without treating optional SDK classes as hard failures.
 3. **Hosts Blocker runtime fixtures:** exercise both Kotlin hosts parsers with IPv4 and IPv6 mapping rows, tabs, multiple aliases, plain domain lists, URL entries, comments, malformed labels, wildcard subdomain matching, and Remove Ads Lite path-scoped entries.
 4. **NTP compatibility:** patch-time test the four-column patch on the exact supported Stable/Beta/Nightly stock APKs. Keep it default OFF until those tests pass.
 5. **Brave VPN:** verify VPN startup, connection, reconnect, and profile settings in a patched clone with the default option state.
