@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" alt="Zee Morphe Patches" width="100%">
 </p>
 
-> **v2.1.9 — integration candidate, not yet released or merged to main.** One integrated bundle `patches-2.1.9.mpp` (158 patches, 101 default ON; Brave 68/55, Vivaldi 38/23, Beeper 10/6, Video Downloader 10/9, ADM 3/3, ARY PLUS 3/3, 1DM 2/2), built from source in CI with `classes.dex` verified; exact CI run/head SHA in `bundles/patches-2.1.9.provenance.json`. Decisions applied: Brave Origin VPN switch + VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved default OFF, Block Third-Party Cookies default OFF. Clone device-test on arm64-v8a Android 16 still pending — test in a clone first. Main remains at v1.2.1 (160/105) until Zahid approves merge.
+> **v2.1.9 — integration candidate, not yet released or merged to main.** One integrated bundle `patches-2.1.9.mpp` (158 patches, 101 default ON; Brave 68/55, Vivaldi 38/23, Beeper 10/6, Video Downloader 10/9, ADM 3/3, ARY PLUS 3/3, 1DM 2/2), built from source in CI with `classes.dex` verified; exact CI evidence in `docs/audit/INTEGRATION-CI-EVIDENCE-2026-12-25.md`. Decisions applied: Brave Origin VPN switch + VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved default OFF, Block Third-Party Cookies default OFF. Clone device-test on arm64-v8a Android 16 still pending — test in a clone first. Main remains at v1.2.1 (160/105) until Zahid approves merge.
 
 
 <p align="center">
@@ -36,12 +36,12 @@ Personal Morphe patch collection by **Zee** (zahid450), built and audited with A
 > **Verified on my arm64-v8a android 16 device.** Build/patch-time success is not runtime success — every release states exactly what was verified. Test in a clone first if an app matters to you.
 
 > [!NOTE]
-> This repository is a **single integrated Morphe source** (`patches-2.1.9.mpp` on the integration branch, 159 patches, 101 default ON; main release remains v1.2.1, 160/105). Per-app legacy bundles remain in `bundles/` in the repo; releases contain only the integrated bundle. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
+> This repository is a **single integrated Morphe source** (`patches-2.1.9.mpp` on the integration branch, 158 patches, 101 default ON; main release remains v1.2.1, 160/105). Per-app legacy bundles remain in `bundles/` in the repo; releases contain only the integrated bundle. Add this repo as a source to track releases. Patch source is published in this repo (Gradle project at the root: `patches/`, `extensions/`); bundles also ship in [`bundles/`](bundles/) and releases.
 
 ## ✨ Highlights
 
 - 🛡️ **Hard privacy** — telemetry/tracking blocks, anti-fingerprinting, sensor & Battery Status API guards
-- 🚫 **Ad-blocking** — banners, interstitials, sticky ads, consent walls, anti-adblock wall content restore
+- 🚫 **Ad-blocking** — banners, interstitials, sticky ads, consent walls (Brave native Shields retained)
 - ⚡ **Speed** — debloat, no preload/prediction, parallel downloading, real 64-part progressive splitting
 - 🎨 **Customisation** — custom theme/branding, external downloader, userscripts for Brave
 - 🔍 **Audited** — hooks, registers, fingerprints and callers verified; no-op patches removed, not hidden
@@ -79,7 +79,7 @@ https://github.com/zahid450/zee-morphe-patches
 <details>
 <summary><b>📦 Brave — what's inside</b></summary>
 
-Hard privacy/anti-fingerprinting, debloat, telemetry/tracking blocks (including native tracking-server block, ON), Battery Status API block, anti-adblock wall content restore, custom theme + Surface uses background, external downloader selection included in the release. Clone Package stays OFF — select it in one bundle only if you build a clone.
+Hard privacy/anti-fingerprinting, debloat, telemetry/tracking blocks (including native tracking-server block, ON), Battery Status API block, Brave native Shields retained, custom theme + Surface uses background, external downloader selection included in the release. Clone Package stays OFF — select it in one bundle only if you build a clone.
 
 </details>
 
@@ -115,13 +115,11 @@ Merged bundles, device-verified working. Video Downloader: YouTube is blocked by
 
 ## 🧰 Userscripts
 
-In [`userscripts/`](userscripts/) for Brave's built-in Userscripts tab:
+In [`userscripts/`](userscripts/) for Brave's built-in Userscripts tab. Note: the Move2Link/Siendu cleaner and internal Anti-Adblock Wall Off patch were removed by owner decision (25 Dec 2026); Brave native Shields remain, and sites that block access over anti-adblock walls should be opened in Chrome instead.
 
 | Script | What it does |
 |---|---|
 | `anti-anti-adblock.user.js` | General anti-anti-adblock layer — bait alive, fake ad globals, wall/backdrop removal |
-| `anti-adblock-wall.user.js` | Removes anti-adblock walls and unhides content |
-| `move2link-siendu-cleaner.user.js` | Targeted cleaner for move2link/siendu flows — ads, popunders, redirect traps, black-screen backdrop |
 
 ## 📲 How to install
 
@@ -141,9 +139,9 @@ No. Morphe patches the APK on-device and you install the result like any app.
 </details>
 
 <details>
-<summary><b>Why per-app bundles instead of one?</b></summary>
+<summary><b>One integrated bundle or per-app bundles?</b></summary>
 
-Each bundle targets one app version exactly, which keeps fingerprints strict and failures loud. A merged bundle is planned once the collection stabilises.
+This repository is a single integrated Morphe source: one bundle (158 patches, 101 default ON on the integration branch) covering Brave, Vivaldi, Beeper, Video Downloader, ADM, ARY PLUS and 1DM, with strict per-app version fingerprints. The per-app `.mpp` files in `bundles/` are legacy artifacts kept for reference; releases contain only the integrated bundle.
 
 </details>
 
@@ -174,8 +172,8 @@ No. Anything validated on a server (cloud sync, server-checked subscriptions) ca
 |---|---|
 | Fingerprint mismatch | Wrong app version or already-patched APK. Use clean stock at the target version. |
 | App crashes on open | Test defaults only in a clone. Note which extra patches were ON. |
-| Ads still show | Check the app's own bundle is selected and universal duplicates are OFF. |
-| Black screen on a download site | Enable the userscripts; if still black, turn Shields off for that site only. |
+| Ads still show | Check the integrated bundle is selected, Shields are ON, and universal duplicates are OFF. |
+| Black screen / anti-adblock wall on a site | This project no longer ships a wall-bypass cleaner. Use Chrome for that site, or turn Shields off for that site only. |
 | Still stuck | [Open an issue](https://github.com/zahid450/zee-morphe-patches/issues/new/choose) with app version, bundle version, selected patches and a crash log. |
 
 ## 🤝 Contributing

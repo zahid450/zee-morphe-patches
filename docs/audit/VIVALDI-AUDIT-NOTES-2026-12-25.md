@@ -36,7 +36,7 @@ verified. Test defaults first, then opt-ins **one at a time**.
   known shape can still apply the pref. Known-dead native profile
   still retries with the existing backoff.
 - **VIV-10 — README count reconciled to generated inventory.**
-  `patches-list.json` v1.2.1 (generated, do not hand-edit): 160
+  `patches-list.json` integration v2.1.9 (generated, do not hand-edit): 158 patches / 101 default ON, Vivaldi 38/23 (main v1.2.1 was 160/105)
   patches total, **38 Vivaldi-compatible, 23 default ON** (33
   Vivaldi-only + 5 also Brave-compatible in that generated list).
   README now labels the old standalone `Zee-Vivaldi-1.1.1.mpp` count
