@@ -24,7 +24,7 @@ upstream extension source is not vendored in this repo yet:
 | `extensions/signature.mpe` | Dex union of heval `SignatureSpoof` + BlazeFTL FTL `SignatureHookApp` (both GPL-3.0), as merged in patches-1.1.0 |
 | `extensions/videodownloader.mpe` | BlazeFTL/FTL-Patches (GPL-3.0) |
 | `brave/native/arm64-v8a/libfontism_brave_233.so`, `helium/native/arm64-v8a/libshadowhook.so` | Native helpers shipped with the Brave font patches (upstream binaries) |
-| `*.user.js` (4 files) | Zee userscripts bundled for the Brave Userscripts patch |
+| `age-gate-auto-accept.user.js`, `safesearch-off.user.js`, `timer-skip.user.js` (3 files) | Zee userscripts bundled for the Brave Userscripts patch |
 
 All prebuilt files are byte-identical to the shipped merged bundle
 `patches-1.1.0.mpp` (md5-verified at integration time, 24 Dec 2026).
