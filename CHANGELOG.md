@@ -1,10 +1,29 @@
-## v2.1.9 — integrated release (25 Dec 2026)
+## v2.1.9 — integrated release (25 December 2026)
 
-- One integrated `patches-2.1.9.mpp` (158 patches, 101 default ON; Brave-compatible 70, 57 default ON) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI on main commit `5565022158e13109b235b0cbb0f654a8be963576` (merge of PR #16, source-built e171 runtime from PR #14 on latest main).
-- CI: Build patches bundle run 51809910698 and Regression tests run 51809910620 both succeeded on the exact main head. Exact CI artifact `zee-morphe-patches-mpp` (id 17857433966, 3,594,024 bytes, sha256 `9e67375f40552acb400e63cb0e8736db1cd30f7dbd05b5aa6627fd8c57a99acf`) downloaded and verified; `patches-2.1.9.mpp` is 3,718,302 bytes, sha256 `03faa3acbedc63b1e1179aec6033a740132360430a267789d245fba5610c0c5d`, 997 entries including `classes.dex` and exactly one source-built `extensions/e171.mpe`.
-- Includes finalized PR #10 Brave repairs, defaults cleanup (Social Embeds Blocked default OFF, Block Third-Party Cookies default OFF, single-owner SafeSearch-off + ECH + resilient Secure DNS, duplicate patches one per app), Bookmark speed dial fix for Brave 1.102.72, Hosts parser and release-workflow security fixes, and owner decisions: Brave Origin VPN switch/library removed, Disable Google Safe Browsing in WebView default ON, internal Anti-Adblock Wall Off patch and Move2Link/Siendu cleaner removed (Brave native Shields remain).
-- Owner clone-device test reported before release; ECH trace included `sni=encrypted`. Build/patch-time success is not runtime proof for every app/selection — test unfamiliar combinations in a clone first.
-- Some runtime extension `.mpe` files remain prebuilt upstream binaries — see `PREBUILT.md`. e171 is now source-built.
+### Highlights
+- Consolidates patches for **Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader** into one Morphe Manager-compatible `.mpp` bundle.
+- Includes **158 patches**, with **101 enabled by default**. The Brave-compatible subset contains 70 patches, 57 enabled by default.
+- Builds the e171 runtime extension from source in this repository. Other prebuilt runtime inputs are documented in [PREBUILT.md](PREBUILT.md).
+
+### Included changes
+- Integrates the finalized Brave repairs, including the bookmark speed-dial fix for Brave 1.102.72, Hosts parser corrections and default-setting cleanup.
+- Keeps **Social Embeds Blocked** and **Block Third-Party Cookies** disabled by default.
+- Keeps **Disable Google Safe Browsing in WebView** enabled by default. This disables Safe Browsing checks in Android WebView content; it does not change Safe Browsing in Brave's main browser engine. This is a deliberate security trade-off.
+- Removes the internal **Anti-Adblock Wall Off** patch and the **Move2Link/Siendu Cleaner** userscript. Brave's native Shields remain unchanged; use Chrome for sites that block access because of anti-adblock detection.
+- Removes the Brave Origin VPN switch and its associated library; Rewards, News, Wallet and Leo are retained.
+
+### Build and verification
+- Source commit: [`5565022`](https://github.com/zahid450/zee-morphe-patches/commit/5565022158e13109b235b0cbb0f654a8be963576) (PR #16).
+- GitHub Actions build [#51809910698](https://github.com/zahid450/zee-morphe-patches/actions/runs/51809910698) and regression tests [#51809910620](https://github.com/zahid450/zee-morphe-patches/actions/runs/51809910620) passed for that commit.
+- The published bundle contains `classes.dex` and exactly one source-built `extensions/e171.mpe`. The CI artifact and published file were downloaded and SHA-256 verified; the exact values are recorded in [the provenance file](bundles/patches-2.1.9.provenance.json).
+- Owner-reported clone-device testing was completed before publication on an arm64-v8a Android 16 device; the reported ECH trace included `sni=encrypted`. This is not a claim that every app, device or patch combination has been runtime-tested.
+
+### Compatibility and safety
+- Recorded patch-time target versions are listed in [README.md](README.md). Compatibility with other app builds is not guaranteed.
+- Back up app data and test unfamiliar patch combinations in a clone before applying them to a primary installation.
+- Some runtime extension files remain prebuilt upstream binaries; see [PREBUILT.md](PREBUILT.md) for the inventory and provenance.
+
+---
 
 ## v1.2.1 — fix: classes.dex missing, Morphe Manager could not load v1.2.0 (25 Dec 2026)
 
@@ -22,9 +41,9 @@
 - Honest status: build/patch-time success is not runtime success. Clone device-test of v1.2.0 on my arm64-v8a Android 16 device is still pending; per-app legacy bundles were device-verified. Test in a clone first.
 - `patches-list.json` / `patches-bundle.json` updated to 1.2.0. Some runtime extension `.mpe` files remain prebuilt upstream binaries — see `PREBUILT.md`.
 
-## Userscripts audit — 24 Dec 2026
+## Userscripts audit — 24 December 2026
 
-- Anti-Anti-Adblock 1.1.0, Anti-Adblock Wall 1.4.0, Move2Link+Siendu Cleaner 1.2.0: ChatGPT-refined set audited; genuine fixes integrated (double-onload, insertBefore shim, XHR terminal state, scope separation, ad-only meta-refresh), black-screen backdrop/shadow/content-hidden recovery retained.
+- The Anti-Anti-Adblock, Anti-Adblock Wall and Move2Link/Siendu Cleaner scripts were reviewed as a historical audit. The later v2.1.9 integration decision supersedes that candidate set: the internal Anti-Adblock Wall Off patch and Move2Link/Siendu Cleaner are not part of the release. Brave's native Shields remain the supported ad-blocking path.
 
 ## v1.1.0 — integrated bundle
 

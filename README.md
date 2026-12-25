@@ -55,7 +55,7 @@ This is an independent project. It is not affiliated with Morphe or any supporte
 | Build | Generated from this repository by GitHub Actions |
 | Android bundle check | Required `classes.dex` entry present |
 
-The v2.1.9 release carries the finalized PR #10 repairs on a clean branch from main. Owner decisions applied: Brave Origin VPN switch and VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved default OFF, Block Third-Party Cookies default OFF, Disable Google Safe Browsing in WebView default ON (enabling it disables WebView Safe Browsing — a security trade-off), and the internal Anti-Adblock Wall Off patch plus the Move2Link/Siendu cleaner userscript removed. Brave native Shields remain; sites that block access over anti-adblock walls should be opened in Chrome instead. Merged to main (PR #16 source-built e171 runtime) after CI build, owner clone-device test and owner approval.
+The v2.1.9 release includes the finalized Brave repairs, patch-default cleanup and the source-built e171 runtime. The integrated bundle contains 158 patches, including 70 Brave-compatible patches; 101 patches are enabled by default (57 Brave-compatible). Owner-selected defaults and removals are reflected in the catalogue: Social Embeds Blocked and Block Third-Party Cookies remain OFF by default; **Disable Google Safe Browsing in WebView is ON by default**, which disables Google Safe Browsing checks inside Android WebView content. This does not disable Safe Browsing in Brave's main browser engine. That WebView setting is a deliberate security trade-off. The internal Anti-Adblock Wall Off patch and Move2Link/Siendu cleaner were removed; Brave's native Shields remain. For sites that refuse access because of anti-adblock detection, use Chrome instead.
 
 ## Supported apps
 
@@ -142,8 +142,8 @@ The patch implementation is published in this repository. Some runtime extension
 | `patches/` | Main Kotlin patch project |
 | `extensions/` | Extension modules built from source in this repository |
 | `extension-sources/` | Additional extension source material |
-| `userscripts/` | Retained standalone userscripts (`anti-adblock-wall`, `anti-anti-adblock`) pending a separate owner decision; the discontinued Move2Link/Siendu cleaner was removed — use Chrome for anti-adblock-wall sites |
-| `bundles/` | Versioned Morphe bundle files used by the release process; legacy per-app and older integrated bundles are retained as recovery artifacts until the v2.1.9 clone-device test passes (archive note only, not current release) |
+| `bundles/` | Versioned integrated and historical `.mpp` bundles; only the asset attached to the latest GitHub release is the current download |
+| `docs/` | Release process, audit evidence, runtime test matrix and migration notes |
 | `tools/` | Archived one-off helper tools (e.g. Video Downloader dump/scan helpers), retained for reference; not wired into build or CI |
 | `patches-list.json` | Patch catalogue and defaults |
 | `patches-bundle.json` | Morphe source metadata |
