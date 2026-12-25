@@ -37,8 +37,9 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
 ## Other decisions
 - **Anti-Adblock Wall Off**: default OFF (opt-in). Userscript primary for
   Zahid; patch kept for patch-only users. Not deleted.
-- **Social Embeds Blocked**: REMOVED entirely (FB/Twitter/LinkedIn embed
-  prefs; breaks Facebook/Instagram login/embed flows).
+- **Social Embeds Blocked**: this patch was removed in the initial cleanup
+  branch, but was restored on `fix/brave-patch-audit-2026-12-25` with its
+  original default ON and helper ID 7 to preserve the existing feature.
 - **Block Third-Party Cookies (cookie pref)**: general default OFF
   (SSO/payment/embedded-login breakage); opt-in.
 
@@ -64,7 +65,9 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
   Exp2 patches use, already merged in bundle); applySiteAccessEch hooks
   LibraryLoader only, no pref writes, no clash with SafeSearch helper
   (different class/method). DNS pref single writer now.
-- Social removal: pref helper id 7 slot freed; other helper ids unchanged.
+- The initial cleanup temporarily freed helper ID 7 by removing Social Embeds.
+  The audit continuation restores that patch using the original helper ID 7;
+  do not treat the historical count below as the post-restoration inventory.
 - Compile/test-patch: CI branch build (local Gradle daemon socket blocked).
 - CI branch build success (run 51686980497), artifact patches-list verified
   158/101, Brave 70/57, classes.dex present.
@@ -76,3 +79,8 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
 - Test-patch Vivaldi defaults (hosts disabled same reason): exit 0,
   23 applied incl. Battery & OS Listener, Sensor Privacy Guard, Clean Share URL.
 - Device/runtime test pending Zahid clone. Not merged, no release.
+
+
+## Continuation update — 25 Dec 2026
+
+The first integrated test branch had removed `Social Embeds Blocked`. That was not approved as a permanent feature deletion, so the patch implementation was restored on the Brave audit branch. It keeps the original FB/Twitter/LinkedIn embed preferences, `zahidSocialEmbeds` helper ID 7, and original default ON. A regression guard now checks that the patch remains in source. The 158 / 101 and 70 / 57 counts above describe the pre-restoration build only; the current branch must regenerate its inventory before any new counts are published.
