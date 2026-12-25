@@ -1,18 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="76" viewBox="0 0 480 76" role="img" aria-label="Add to Morphe">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="112" viewBox="0 0 720 112" role="img" aria-labelledby="title desc">
+  <title id="title">Add Zee Morphe Patches to Morphe</title>
+  <desc id="desc">A prominent button to add this repository as a source in Morphe Manager.</desc>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#38BDF8"/>
-      <stop offset="0.45" stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#1E40AF"/>
+      <stop offset="0.48" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
     </linearGradient>
-    <filter id="s" x="-20%" y="-40%" width="140%" height="180%">
-      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E3A8A" flood-opacity="0.45"/>
+    <filter id="s" x="-12%" y="-25%" width="124%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#172554" flood-opacity="0.48"/>
     </filter>
   </defs>
-  <rect x="3" y="3" width="474" height="70" rx="18" fill="url(#g)" filter="url(#s)"/>
-  <rect x="3" y="3" width="474" height="34" rx="18" fill="#FFFFFF" opacity="0.14"/>
-  <circle cx="48" cy="38" r="22" fill="#FFFFFF" opacity="0.18"/>
-  <path d="M48 26v24M36 38h24" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-  <text x="84" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="1.5" fill="#FFFFFF">ADD TO MORPHE</text>
-  <text x="85" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4" fill="#DBEAFE">Tap to add Zee Morphe Patches as a source</text>
+  <rect x="5" y="5" width="710" height="102" rx="24" fill="url(#g)" filter="url(#s)"/>
+  <rect x="5" y="5" width="710" height="48" rx="24" fill="#FFFFFF" opacity="0.16"/>
+  <rect x="6" y="6" width="708" height="100" rx="23" fill="none" stroke="#BFDBFE" stroke-opacity="0.65" stroke-width="2"/>
+  <circle cx="66" cy="56" r="34" fill="#FFFFFF" opacity="0.18"/>
+  <path d="M66 37v38M47 56h38" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <text x="124" y="57" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="1.4" fill="#FFFFFF">ADD TO MORPHE</text>
+  <text x="126" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="0.35" fill="#DBEAFE">Add Zee Morphe Patches as a source in Morphe Manager</text>
+  <path d="M668 45l13 11-13 11" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
