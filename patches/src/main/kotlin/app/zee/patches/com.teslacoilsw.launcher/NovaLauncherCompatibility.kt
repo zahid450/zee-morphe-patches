@@ -1,0 +1,20 @@
+package app.zee.patches.com.teslacoilsw.launcher
+
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
+
+object NovaLauncherCompatibility {
+    val NOVA_LAUNCHER = Compatibility(
+        name = "Nova Launcher",
+        packageName = "com.teslacoilsw.launcher",
+        apkFileType = ApkFileType.APK,
+        
+        appIconColor = 0x2196F3,
+        targets = listOf(
+            AppTarget(version = "7.0.58"),
+            AppTarget(version = "8.0.8"),
+            AppTarget(version = "8.8.8")
+        )
+    )
+}

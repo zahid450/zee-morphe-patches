@@ -27,7 +27,7 @@ kotlin {
 patches {
     about {
         name = "Zee Morphe Patches"
-        description = "Privacy, ad-blocking and download patches for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader"
+        description = "Consolidated privacy, ad-blocking, download, and premium-unlock patches for Android apps (Zee Morphe Patches)"
         source = "https://github.com/zahid450/zee-morphe-patches"
         author = "Zahid Usman (Zee)"
         contact = "https://github.com/zahid450/zee-morphe-patches/issues"

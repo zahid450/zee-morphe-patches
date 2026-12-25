@@ -2073,7 +2073,7 @@
     },
     {
       "name": "Change package name",
-      "description": "Appends \".mightymich\" to the package name by default. Changing the package name of the app can lead to unexpected issues.",
+      "description": "Appends \".zee\" to the package name by default. Changing the package name of the app can lead to unexpected issues.",
       "default": false,
       "category": null,
       "compatiblePackages": null,
@@ -2081,7 +2081,7 @@
         {
           "key": "packageName",
           "title": "Package name",
-          "description": "The name of the package to rename the app to. \"Default\" appends \".mightymich\" to the original package.",
+          "description": "The name of the package to rename the app to. \"Default\" appends \".zee\" to the original package.",
           "required": true,
           "type": "kotlin.String",
           "default": "Default",
@@ -5062,90 +5062,8 @@
       "options": []
     },
     {
-      "name": "MightyMich settings entry",
-      "description": "Prepares MightyMich strings. Use Unlock Premium options in Morphe Manager for Super / Max / energy. In-app row is soft.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.duolingo",
-          "name": "Duolingo",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#58CC02",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.106.7",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "6.106.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "6.105.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "MightyMich settings resources",
-      "description": "Adds English strings for the MightyMich section in Duolingo.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.duolingo",
-          "name": "Duolingo",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#58CC02",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.106.7",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "6.106.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "6.105.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Mods settings entry",
-      "description": "Reserves a MightyMich row in Settings. Full dialog wiring needs the settings-list fingerprint for this WhatsApp build. Off by default to avoid install issues.",
+      "description": "Reserves a Zee row in Settings. Full dialog wiring needs the settings-list fingerprint for this WhatsApp build. Off by default to avoid install issues.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -5249,7 +5167,7 @@
     },
     {
       "name": "Mods settings resources",
-      "description": "Adds English strings for the MightyMich section in WhatsApp Settings.",
+      "description": "Adds English strings for the Zee section in WhatsApp Settings.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -7520,7 +7438,7 @@
     },
     {
       "name": "Typing indicator",
-      "description": "Adds an optional typing-indicator control. Stock behavior by default; enable in MightyMich settings to hide when you type. Soft-success.",
+      "description": "Adds an optional typing-indicator control. Stock behavior by default; enable in Zee settings to hide when you type. Soft-success.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -8328,7 +8246,7 @@
     },
     {
       "name": "Unlock Premium",
-      "description": "Unlocks Super and/or Max flags and optional full energy. Configure via MightyMich options. Soft-success.",
+      "description": "Unlocks Super and/or Max flags and optional full energy. Configure via Zee options. Soft-success.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -10560,6 +10478,88 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Zee settings entry",
+      "description": "Prepares Zee strings. Use Unlock Premium options in Morphe Manager for Super / Max / energy. In-app row is soft.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#58CC02",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.106.7",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.106.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.105.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Zee settings resources",
+      "description": "Adds English strings for the Zee section in Duolingo.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#58CC02",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.106.7",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.106.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.105.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     }
   ]
 }
