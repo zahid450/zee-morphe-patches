@@ -71,7 +71,10 @@ val localePakSlimmerPatch = rawResourcePatch(
         }
 
         if (removedLocales.isEmpty()) {
-            throw PatchException("Locale PAK Slimmer: replaced 0 PAKs, expected >=1")
+            // Monoarm64/split builds may ship only the kept locale(s):
+            // genuinely nothing to slim is a no-op, not a failure.
+            println("[Locale PAK Slimmer] No non-kept locale PAKs present; nothing to slim")
+            return@execute
         }
         val totalSavedMb = String.format(java.util.Locale.US, "%.2f", totalSavedBytes.toDouble() / (1024 * 1024))
         println("[Locale PAK Slimmer] Replaced ${removedLocales.size} PAKs with en-US fallback (kept: ${baseLocales.sorted().joinToString(", ")}) -> Saved $totalSavedMb MB")

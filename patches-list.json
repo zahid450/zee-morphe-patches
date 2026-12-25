@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.2.1",
+  "version": "2.1.6",
   "patches": [
     {
       "name": "ADM: Disable ads",
@@ -22,10 +22,7 @@
             {
               "version": "14.0.44",
               "versionCodes": {
-                "ARM64_V8A": 140044,
-                "ARMEABI_V7A": 140044,
-                "X86_64": 140044,
-                "X86": 140044
+                "ARM64_V8A": 140044
               },
               "isExperimental": false,
               "minSdk": null,
@@ -56,10 +53,7 @@
             {
               "version": "14.0.44",
               "versionCodes": {
-                "ARM64_V8A": 140044,
-                "ARMEABI_V7A": 140044,
-                "X86_64": 140044,
-                "X86": 140044
+                "ARM64_V8A": 140044
               },
               "isExperimental": false,
               "minSdk": null,
@@ -108,7 +102,7 @@
     {
       "name": "Anti-Adblock Wall Off",
       "description": "Removes anti-adblock walls/popups (\"Access Blocked - disable your ad blocker\") that Brave content filters miss: on page load it deletes the overlay, unlocks scrolling, spoofs common adblock-detection globals, and keeps watching for re-added walls. Ads stay blocked. HONEST LIMITS: if a site withholds the article server-side until ads load, or replaces the whole page body, there is no content underneath to reveal - then only disabling Shields for that site or Reader mode helps. Clone-test first.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -294,8 +288,8 @@
     },
     {
       "name": "Block Third-Party Cookies (cookie pref)",
-      "description": "OPT-IN, default OFF since 1.0.8: profile.cookie_controls_mode=1 (block third-party cookies) via Chromium pref. Brave Shields already blocks cross-site cookies by default, so this is enforcement only. Most suspicious persisted value in the every-launch ANR (fixed by data clear); enable alone in clone to bisect. Disabling later does NOT revert the written value.",
-      "default": true,
+      "description": "OPT-IN, default OFF (general profile; can break SSO/payment/embedded login): profile.cookie_controls_mode=1 (block third-party cookies) via Chromium pref. Brave Shields already blocks cross-site cookies by default, so this is enforcement only. Most suspicious persisted value in the every-launch ANR (fixed by data clear); enable alone in clone to bisect. Disabling later does NOT revert the written value.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -911,7 +905,7 @@
     },
     {
       "name": "Brave Origin",
-      "description": "Unlocks Brave Origin feature switches across Rewards, News, Wallet, and VPN.",
+      "description": "Unlocks Brave Origin feature switches across Rewards, News, and Wallet. VPN switch removed (Brave VPN needs Origin).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1483,24 +1477,6 @@
       "category": null,
       "compatiblePackages": [
         {
-          "packageName": "com.brave.browser",
-          "name": "Brave Private Web Browser, VPN",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF4500",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.96.59",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Download Bravemonoarm64.apk or BraveMonoarm.apk (v1.96.59) from github.com/brave/brave-browser/releases"
-            }
-          ]
-        },
-        {
           "packageName": "com.vivaldi.browser",
           "name": "Vivaldi Browser - Fast & Safe",
           "description": null,
@@ -1964,24 +1940,6 @@
       "category": null,
       "compatiblePackages": [
         {
-          "packageName": "com.brave.browser",
-          "name": "Brave Private Web Browser, VPN",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF4500",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.96.59",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Download Bravemonoarm64.apk or BraveMonoarm.apk (v1.96.59) from github.com/brave/brave-browser/releases"
-            }
-          ]
-        },
-        {
           "packageName": "com.vivaldi.browser",
           "name": "Vivaldi Browser - Fast & Safe",
           "description": null,
@@ -2085,7 +2043,7 @@
     },
     {
       "name": "Disable Google Safe Browsing in WebView",
-      "description": "Disables the Google Safe Browsing checks in WebView. This doesn't apply to WebView within the SDK Runtime.",
+      "description": "WARNING: Disables Google Safe Browsing checks for Android WebView content, reducing phishing and malware protection in embedded WebViews. This does not disable Safe Browsing in Brave's main browser engine. This doesn't apply to WebView within the SDK Runtime.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2446,10 +2404,7 @@
             {
               "version": "14.0.44",
               "versionCodes": {
-                "ARM64_V8A": 140044,
-                "ARMEABI_V7A": 140044,
-                "X86_64": 140044,
-                "X86": 140044
+                "ARM64_V8A": 140044
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3633,7 +3588,7 @@
     },
     {
       "name": "Remove Unused AI & VPN",
-      "description": "Zeroes unused AR and XR native libraries in place to shrink the app.",
+      "description": "Zeroes unused AR and XR native libraries in place to shrink the app. The WireGuard VPN library is removed by default (Brave VPN does not work without Origin; use an external VPN instead).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -3660,7 +3615,7 @@
         {
           "key": "removeVpnLibrary",
           "title": "Remove VPN library",
-          "description": "Also zeroes the WireGuard library. Brave VPN stops working.",
+          "description": "Also zeroes the WireGuard library. Brave VPN stops working while this option is enabled (default ON: Brave VPN needs Origin).",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -3977,33 +3932,6 @@
       "options": []
     },
     {
-      "name": "SafeSearch Always Off (Secure DNS)",
-      "description": "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=Cloudflare/Google/Quad9 DoH, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.brave.browser",
-          "name": "Brave Private Web Browser, VPN",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF4500",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.102.72",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": "Download Bravemonoarm64.apk (arm64) or BraveMonoarm.apk (arm32) v1.102.72 from github.com/brave/brave-browser/releases; Universal builds unsupported"
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "SafeSearch Always Off + Resilient Secure DNS",
       "description": "Single DNS owner: sets Secure DNS secure mode with 8 DoH resolvers (Cloudflare/Google/Quad9 (malware-blocking filtered)/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb) so network DNS cannot lock SafeSearch on (forcesafesearch) and one blocked resolver does not break resolution. Write-once logic: your own provider or later Secure DNS change in settings is respected. HONEST LIMIT: if the network blocks DoH endpoints, sites may fail in secure mode - set Settings Secure DNS back to Automatic/Off or use a VPN. Disabling later does NOT revert written values.",
       "default": true,
@@ -4024,6 +3952,33 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Download Vivaldi.8.3.4192.96_arm64-v8a.apk from downloads.vivaldi.com (official archive)"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "SafeSearch Always Off + Site Access (ECH + Resilient Secure DNS)",
+      "description": "Single owner for SafeSearch-off, resilient Secure DNS and Site Access ECH. SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=8 resilient unfiltered DoH resolvers (Cloudflare/Google/Quad9/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb), single Secure DNS owner, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": "Brave Private Web Browser, VPN",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF4500",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.102.72",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": "Download Bravemonoarm64.apk (arm64) or BraveMonoarm.apk (arm32) v1.102.72 from github.com/brave/brave-browser/releases; Universal builds unsupported"
             }
           ]
         }
@@ -4070,24 +4025,6 @@
       "default": true,
       "category": null,
       "compatiblePackages": [
-        {
-          "packageName": "com.brave.browser",
-          "name": "Brave Private Web Browser, VPN",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF4500",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.96.59",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Download Bravemonoarm64.apk or BraveMonoarm.apk (v1.96.59) from github.com/brave/brave-browser/releases"
-            }
-          ]
-        },
         {
           "packageName": "com.vivaldi.browser",
           "name": "Vivaldi Browser - Fast & Safe",
@@ -4137,33 +4074,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Site Access (ECH + Resilient Secure DNS)",
-      "description": "Makes blocked/flaky sites open as reliably as a patch can. (1) Enables Encrypted Client Hello (ECH) + HTTPS DNS records (EncryptedClientHello, EncryptedClientHelloQuic, UseDnsHttpsSvcb, UseDnsHttpsSvcbAlpn via merged enable-features) so the site name in the TLS handshake is encrypted where the site supports ECH (mostly Cloudflare-fronted sites) - this is what ISP SNI filtering resets on. (2) Upgrades Secure DNS from 3 DoH resolvers (Cloudflare/Google/Quad9, themselves intermittently blocked on Pakistani mobile networks) to 8 unfiltered resolvers (adds AdGuard default not Family, NextDNS, ControlD unfiltered, LibreDNS, dns.sb) so one blocked resolver no longer makes sites fail until retry. Only upgrades the old template string; your own provider or Secure DNS off is respected. HONEST LIMIT: sites without ECH (e.g. Pornhub/XNXX publish no ECH) whose name the ISP resets will still not open reliably - no patch can hide a plaintext name the server cannot encrypt; those need a VPN/WARP/Psiphon/Tor tunnel. Verify in logcat: Exp2SiteAccess. Clone-test first; untick and re-patch to revert (written DNS templates stay until changed in Settings > Privacy > Secure DNS).",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.brave.browser",
-          "name": "Brave Private Web Browser, VPN",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF4500",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.102.72",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": "Download Bravemonoarm64.apk (arm64) or BraveMonoarm.apk (arm32) v1.102.72 from github.com/brave/brave-browser/releases; Universal builds unsupported"
             }
           ]
         }
@@ -4301,7 +4211,7 @@
     {
       "name": "Social Embeds Blocked",
       "description": "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. — brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -4614,7 +4524,7 @@
     },
     {
       "name": "Stop unused feature wakeups",
-      "description": "Disables background components of features the defaults already turn off: Brave VPN service/receivers, Playlist services, Leo Actor service, home-screen widgets (widgets will disappear) and the package-change receiver that wakes Brave whenever any app is removed. Test in a clone first.",
+      "description": "OPT-IN, ALL-OR-NOTHING: disables Brave VPN WireGuard service/receivers (VPN will stop working), Playlist playback services, Leo Actor service, home-screen widgets (widgets disappear), and the package-change receiver for web-app cleanup. This is not limited to features disabled by defaults. Default OFF. Test in a clone first.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -4769,7 +4679,7 @@
     },
     {
       "name": "Universal Telemetry Neutralizer",
-      "description": "Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
+      "description": "Vivaldi only (despite the legacy 'Universal' name; scoped to com.vivaldi.browser, not a universal/any-app patch — for other apps use 'Block Trackers (Universal)'). Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
       "default": true,
       "category": null,
       "compatiblePackages": [

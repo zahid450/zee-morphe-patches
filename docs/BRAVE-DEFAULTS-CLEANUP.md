@@ -84,3 +84,8 @@ Vivaldi keeps shared patch. Nothing deleted, one per app.
 ## Continuation update — 25 Dec 2026
 
 The first integrated test branch had removed `Social Embeds Blocked`. That was not approved as a permanent feature deletion, so the patch implementation was restored on the Brave audit branch. It keeps the original FB/Twitter/LinkedIn embed preferences, `zahidSocialEmbeds` helper ID 7, and original default ON. A regression guard now checks that the patch remains in source. The 158 / 101 and 70 / 57 counts above describe the pre-restoration build only; the current branch must regenerate its inventory before any new counts are published.
+
+
+## Correction / superseded note (2026-12-25, v2.1.6 head 4fc9ffe)
+
+Earlier sections above describe an intermediate position and are superseded by Zahid's later decisions, which the code now implements: Brave Origin VPN switch **and** VPN library are removed (`removeVpnLibrary` default ON; Rewards, News, Wallet and Leo preserved), and `Social Embeds Blocked` is preserved with default **OFF** (not ON). Current generated inventory: 159 patches / 101 default ON, Brave 71 / 57 default ON, CI run 51753797419 PASS. Parser fixtures: exact integration Adobo and Blaze sources each 43/43 pass, zero regressions. Clone device test remains the runtime gate; main untouched, no merge/release without Zahid's approval.

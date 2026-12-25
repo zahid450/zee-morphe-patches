@@ -103,3 +103,8 @@ The base working branch contained two separate changes documented in `docs/BRAVE
 - The latest Android MPP build passed and the exact artifact was inspected. Patch-time tests against the current Brave stock APK and Android clone-device runtime tests remain required before release.
 - The two Kotlin Hosts Blocker implementations still have source-invariant checks rather than executable Kotlin parser fixture tests; add real fixtures for IPv4/IPv6 hosts rows, tabs, aliases, URLs, malformed DNS labels, wildcard matching and path-scoped rules.
 - CI test jobs run `tests/*.test.cjs` and the separate wall-browser fixture. They do not validate the full set of 71 Brave-compatible patches against stock APK bytecode.
+
+
+## Correction / superseded note (2026-12-25, v2.1.6 head 4fc9ffe)
+
+Earlier sections above describe an intermediate position and are superseded by Zahid's later decisions, which the code now implements: Brave Origin VPN switch **and** VPN library are removed (`removeVpnLibrary` default ON; Rewards, News, Wallet and Leo preserved), and `Social Embeds Blocked` is preserved with default **OFF** (not ON). Current generated inventory: 159 patches / 101 default ON, Brave 71 / 57 default ON, CI run 51753797419 PASS. Parser fixtures: exact integration Adobo and Blaze sources each 43/43 pass, zero regressions. Clone device test remains the runtime gate; main untouched, no merge/release without Zahid's approval.

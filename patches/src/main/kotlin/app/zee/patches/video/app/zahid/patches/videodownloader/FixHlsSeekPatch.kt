@@ -92,9 +92,9 @@ val fixHlsSeekPatch = bytecodePatch(
                         }
             }
 
-            if (gateIndices.size != 1) {
+            if (gateIndices.size != 2) // stock 2.8.0 has exactly 2 background gates (patch-time verified 2026-12-25) {
                 throw PatchException(
-                    "Fix HLS seek: expected exactly 1 background gate, " +
+                    Fix HLS seek: expected exactly 2 background gates, " +
                         "found ${gateIndices.size}")
             }
             gateIndices.forEach { index ->

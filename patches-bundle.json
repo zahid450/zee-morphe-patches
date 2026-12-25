@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T03:20:00",
-  "description": "# Zee Morphe Patches v1.2.1\n\nFixes v1.2.0, which Morphe Manager could not load ('latest release has no patches Morphe can load'): the CI bundle was missing classes.dex. One integrated bundle (160 patches, 105 default ON) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI (run 51676446835) with classes.dex verified present. Add this repo as a Morphe source and Morphe Manager downloads this bundle automatically.\n\nPatch-time verified (list-patches 160/105, ADM test-patch 3 applied, no force). Clone device-test on arm64-v8a Android 16 still pending \u2014 test in a clone first.",
-  "download_url": "https://github.com/zahid450/zee-morphe-patches/releases/download/v1.2.1/patches-1.2.1.mpp",
+  "created_at": "2026-12-25T08:19:22Z",
+  "description": "# Zee Morphe Patches v2.1.7 (PR #10 test branch, not released)\n\nOne integrated bundle (159 patches, 101 default ON; Brave 71/57) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI with classes.dex verified present; exact CI run/head SHA bound in bundles/patches-2.1.7.provenance.json. Decisions applied: Brave Origin VPN switch and VPN library removed (Rewards/News/Wallet/Leo preserved), Social Embeds Blocked preserved with default OFF, Block Third-Party Cookies default OFF.\n\nPatch-time all-patches tests per app recorded in the final repair list. Clone device-test on arm64-v8a Android 16 still pending - test in a clone first. Main branch is untouched; no merge or release without Zahid's approval.",
+  "download_url": "https://github.com/zahid450/zee-morphe-patches/releases/download/v2.1.7/patches-2.1.7.mpp",
   "signature_download_url": "",
-  "version": "2.1.6"
+  "version": "2.1.7"
 }

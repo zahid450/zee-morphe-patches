@@ -39,6 +39,19 @@ jobs:
           print(sys.argv[1], 'classes.dex present,', len(names), 'entries')
           PYEOF
           SHA256="$(sha256sum "$ASSET" | awk '{print $1}')"
+          PROV="bundles/patches-${VERSION}.provenance.json"
+          if [ ! -f "$PROV" ]; then
+            echo "::error::$PROV missing - release must bind to exact CI run/head SHA provenance"
+            exit 1
+          fi
+          python3 - "$PROV" "$SHA256" "$VERSION" <<'PYEOF'
+          import json, sys
+          prov = json.load(open(sys.argv[1]))
+          assert prov["version"] == sys.argv[3], "provenance version mismatch"
+          assert prov["mpp_sha256"] == sys.argv[2], "bundle sha256 does not match provenance (not the exact CI artifact)"
+          assert prov.get("ci_run_id") and prov.get("head_sha"), "provenance lacks CI run/head SHA"
+          print("provenance OK: CI run", prov["ci_run_id"], "head", prov["head_sha"])
+          PYEOF
           echo "SHA256 $ASSET $SHA256"
           echo "$SHA256  $(basename "$ASSET")" > "$ASSET.sha256"
           if gh release view "$TAG" >/dev/null 2>&1; then
