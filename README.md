@@ -47,34 +47,95 @@ This is an independent project. It is not affiliated with Morphe or any supporte
 
 | Item | Published status |
 |---|---|
-| Latest published release | [v2.1.9](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.1.9) (main) |
-| Release bundle | `patches-2.1.9.mpp` (one integrated bundle, source-built in CI on main) |
+| Latest published release | [v2.1.9](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.1.9) |
+| Release bundle | `patches-2.1.9.mpp` (one integrated bundle, built by GitHub Actions) |
 | Previous release | [v1.2.1](https://github.com/zahid450/zee-morphe-patches/releases/tag/v1.2.1) |
-| Patch inventory | 158 patches (68 Brave-specific, Vivaldi 38, Beeper 10, Video Downloader 10, ADM 3, ARY PLUS 3, 1DM 2, plus 24 universal) |
+| Published v2.1.9 inventory | 158 patches (release asset; see [v2.1.9 release notes](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.1.9)) |
 
-> **Tested Brave build:** Brave **1.102.72** (Chromium 160.0.8195.60), `BraveMonoarm64.apk`, downloaded from the official [Brave v1.102.72 GitHub release](https://github.com/brave/brave-browser/releases/tag/v1.102.72). This is a GitHub release build, not yet the Google Play Store stable (Play is still on the 1.101.x line; the 1.102 public rollout is expected 5 January 2027). For the tested result, download that specific Monoarm64 build from Brave's GitHub releases. `Bravearm64Universal.apk` is untested with this bundle.
+> **Published-release Brave test:** Brave **1.102.72** (Chromium 160.0.8195.60), `BraveMonoarm64.apk`, downloaded from the official [Brave v1.102.72 GitHub release](https://github.com/brave/brave-browser/releases/tag/v1.102.72). This records the v2.1.9 release test; `Bravearm64Universal.apk` was not tested with that release bundle.
 
-| Enabled by default | 101 patches (55 Brave-specific) |
-| Build | Generated from this repository by GitHub Actions |
-| Android bundle check | Required `classes.dex` entry present |
+### Current `main` source inventory (unreleased)
 
-The v2.1.9 release includes the finalized Brave repairs, patch-default cleanup and the source-built e171 runtime. The integrated bundle contains 158 patches, including 68 Brave-specific patches, 55 enabled by default (plus 24 universal patches, all OFF by default)
+The following counts describe the current source tree on `main`, not the published v2.1.9 `.mpp` asset. The latest main-branch inventory contains **261 patches**: **172 enabled by default**, **89 disabled by default**, including **34 universal patches (all OFF)**. It covers **60 app/app-family entries across 61 Android package IDs**; Brave stable, Beta and Nightly are separate package targets. The latest main commit's GitHub Actions build and regression-test workflows passed, but this does not establish runtime compatibility for every imported patch.
 
-## Supported apps
+| Main-branch source status | Current result |
+|---|---|
+| Patch inventory | 261 total |
+| Default selection | 172 ON / 89 OFF |
+| Universal patches | 34, all OFF |
+| App coverage | 60 app/app-family entries; 61 Android package IDs |
+| Latest main CI | Build patches bundle: success; Regression tests: success |
+| Published release | Still v2.1.9; the main-branch additions are not yet a new release |
 
-The current patch collection covers these app families:
+## Supported apps and patch counts
 
-| App | Category | Recorded target build* |
-|---|---|---|
-| Brave | Web browser | 1.102.72 Monoarm64 |
-| Vivaldi | Web browser | 8.3.4192.96 arm64 |
-| 1DM | Download manager | 21.0 arm64 |
-| ADM | Download manager | 14.0.44 |
-| ARY PLUS | Streaming app | 3.8.3 |
-| Beeper | Messaging app | 4.70.2 |
-| Video Downloader | Video utility | 2.8.0 arm64 |
+The table below is generated from the current `patches-list.json` on `main`. It describes patch definitions and their configured defaults, not a claim that every patch has passed device runtime testing. The catalogue covers 60 app/app-family entries and 61 Android package IDs; Brave stable, Beta and Nightly are represented as separate package targets. Universal patches are listed separately.
 
-*These are the target versions recorded in the project's patch-time validation notes. Patch compatibility is version-specific: a different app build may fail fingerprint matching and should not be assumed compatible. Check the [latest release notes](https://github.com/zahid450/zee-morphe-patches/releases/latest) before patching.
+| App / app family | Patches | Default ON | Default OFF |
+|---|---:|---:|---:|
+| 1DM | 2 | 2 | 0 |
+| ADM | 3 | 3 | 0 |
+| Adobe Lightroom | 3 | 3 | 0 |
+| Adobe Photoshop | 1 | 1 | 0 |
+| Adobe Premiere | 1 | 1 | 0 |
+| Arc Player | 1 | 1 | 0 |
+| ARY PLUS | 3 | 3 | 0 |
+| Audio Editor | 1 | 1 | 0 |
+| Beeper | 10 | 6 | 4 |
+| Brave Browser | 24 | 15 | 9 |
+| Brave Private Web Browser, VPN | 44 | 40 | 4 |
+| Calendar | 1 | 1 | 0 |
+| Call Filter | 1 | 1 | 0 |
+| Camera Opus Companion | 2 | 2 | 0 |
+| Days Matter | 1 | 1 | 0 |
+| Device Info | 1 | 1 | 0 |
+| DramaBox | 1 | 1 | 0 |
+| DramaWave | 1 | 1 | 0 |
+| Duolingo | 4 | 4 | 0 |
+| ESET Mobile Security | 1 | 1 | 0 |
+| Finch | 2 | 1 | 1 |
+| HiTV | 2 | 2 | 0 |
+| Hongguo | 3 | 1 | 2 |
+| Huanxiu Sleep | 1 | 1 | 0 |
+| iDrama | 1 | 1 | 0 |
+| InShot | 2 | 2 | 0 |
+| Knowunity | 1 | 1 | 0 |
+| MagoVideo | 1 | 1 | 0 |
+| Mangra - Manga Translator | 1 | 1 | 0 |
+| MiXplorer | 4 | 0 | 4 |
+| Mouse Jiggler | 1 | 1 | 0 |
+| Music Pitcher Radio | 1 | 1 | 0 |
+| Music Player | 1 | 1 | 0 |
+| MX Player Pro | 1 | 1 | 0 |
+| My Diary | 1 | 1 | 0 |
+| My Drama | 1 | 1 | 0 |
+| Nova Launcher | 2 | 2 | 0 |
+| Photex Companion | 2 | 1 | 1 |
+| PhotoApp | 1 | 1 | 0 |
+| Photoshop Express | 1 | 1 | 0 |
+| Polarr | 1 | 0 | 1 |
+| Pou | 2 | 2 | 0 |
+| ReelShort | 1 | 1 | 0 |
+| Remini | 1 | 0 | 1 |
+| Ringtone Maker: Music Cutter | 1 | 1 | 0 |
+| Screen Translate | 2 | 2 | 0 |
+| SideMe | 2 | 1 | 1 |
+| SofaScore | 2 | 0 | 2 |
+| Telegram | 2 | 2 | 0 |
+| TikTok | 2 | 2 | 0 |
+| To-Do List | 1 | 1 | 0 |
+| TrebEdit | 1 | 1 | 0 |
+| Video Downloader | 10 | 9 | 1 |
+| Video Guru | 1 | 1 | 0 |
+| VivaCut | 1 | 1 | 0 |
+| Vivaldi Browser - Fast & Safe | 38 | 23 | 15 |
+| Voice Changer | 1 | 1 | 0 |
+| Wearfit Pro | 1 | 1 | 0 |
+| WhatsApp | 20 | 11 | 9 |
+| 记账助手 | 1 | 1 | 0 |
+| Universal (not tied to one app) | 34 | 0 | 34 |
+
+Target versions are recorded per patch in [`patches-list.json`](patches-list.json). Compatibility is fingerprint- and version-dependent: do not assume a patch supports an app version merely because the app appears here. Use the published v2.1.9 release notes for the compatibility claims and test new main-branch patches in a clone.
 
 ## Quick start
 
@@ -83,7 +144,7 @@ The current patch collection covers these app families:
 1. Open this page on the Android device that has Morphe Manager installed.
 2. Tap **Add to Morphe** above.
 3. Review the source details in Morphe Manager and confirm the addition.
-4. Refresh the source to see the latest published bundle (v2.1.9).
+4. Refresh the source to see the latest published release (v2.1.9). Newer main-branch source changes are not available as a release until a new version is published.
 
 To add it manually, open Morphe Manager and go to **Sources → + → Remote**, then enter:
 
@@ -109,7 +170,7 @@ Verification is reported in separate stages so that a successful build is not co
 |---|---|
 | CI build | Successful; the release bundle was built by GitHub Actions |
 | Bundle structure | Checked for `classes.dex`, which Morphe Manager requires |
-| Patch inventory | Generated `patches-list.json`: 158 patches, 101 enabled by default; 68 Brave-specific, 55 default ON, plus 24 universal OFF |
+| Published v2.1.9 inventory | 158 patches, 101 enabled by default; this is the released bundle, not the current main-branch source inventory |
 | Direct patch test | ADM 14.0.44 default test-patch applied 3 patches without `--force` |
 | Full target coverage | The same patch definitions were patch-time tested against the seven recorded stock targets during v1.2.0 validation |
 | Clone-device runtime test | Owner clone-device test reported before release on an arm64-v8a Android 16 device; ECH trace included `sni=encrypted`. This does not verify every app/selection at runtime |
@@ -146,11 +207,9 @@ The patch implementation is published in this repository. Some runtime extension
 | `extensions/` | Extension modules built from source in this repository |
 | `extension-sources/` | Additional extension source material |
 | `bundles/` | Versioned integrated and historical `.mpp` bundles; only the asset attached to the latest GitHub release is the current download |
-| `docs/` | Release process, audit evidence, runtime test matrix and migration notes |
 | `tools/` | Archived one-off helper tools (e.g. Video Downloader dump/scan helpers), retained for reference; not wired into build or CI |
 | `patches-list.json` | Patch catalogue and defaults |
 | `patches-bundle.json` | Morphe source metadata |
-| `docs/` | Release and migration notes |
 | `PREBUILT.md` | Inventory of prebuilt runtime inputs |
 
 ## Support and contributing
