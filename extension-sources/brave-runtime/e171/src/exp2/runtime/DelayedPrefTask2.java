@@ -56,31 +56,29 @@ public final class DelayedPrefTask2 implements Runnable {
             return;
         }
         synchronized (PENDING) {
-            if (PENDING[id] || DONE[id]) return;
+            if (DONE[id]) return;
             // 1.0.6: NO flag check here. 1.0.5 checked the flag file inside
             // schedule() on the startup (main) thread, inside the lock, for
             // every patch: reflection Context lookup + getFilesDir() (disk
             // stat/mkdir) + File.exists() x9 during onProfileAdded. The
-            // once-ever check now happens in run() at +6s, off the startup
-            // path; schedule() only records the id and posts one Handler.
-            PENDING[id] = true;
-            if (profile == null) profile = p;
+            // once-ever check now happens in run() off the startup path;
+            // schedule() only records the id and posts one Handler.
+            if (!PENDING[id]) {
+                PENDING[id] = true;
+                if (profile == null) profile = p;
+            }
             if (started) return;
             started = true;
-        }
-        // 1.0.4: no thread spawn at startup; the main looper holds the delay.
-        // 1.0.22 (mirrors Experimental 1 1.0.18): check the post result.
-        // Ignoring a failed/throwing post left started stuck true and no
-        // helper ever ran in that process. On failure reset started and
-        // keep PENDING/profile so the next profile addition retries.
-        if (!postSafeMain(new DelayedPrefTask2(), DELAY_MS)) {
-            // A failed post must release this id as well as the started
-            // latch; otherwise a later schedule(id, ...) sees PENDING[id]
-            // and returns without ever retrying the task.
-            synchronized (PENDING) {
-                PENDING[id] = false;
+            // Keep the post INSIDE the same lock as the started/PENDING
+            // transition. Otherwise a second profile can add an ID, see
+            // started=true and return, then the first post can fail and
+            // reset started=false: that second ID is left pending with no
+            // queued Handler. With the post serialized under this lock,
+            // the waiting caller observes the failed post and retries it.
+            // Handler.postDelayed is non-blocking; no disk or profile work
+            // is performed while holding this lock.
+            if (!postSafeMain(new DelayedPrefTask2(), DELAY_MS)) {
                 started = false;
-                if (!anyPending()) profile = null;
             }
         }
     }
