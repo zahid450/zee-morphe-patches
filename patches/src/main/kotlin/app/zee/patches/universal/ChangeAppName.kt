@@ -1,11 +1,12 @@
 package app.zee.patches.universal
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.document
 
 @Suppress("unused")
-val changeAppNamePatch = resourcePatch(
+val changeAppNamePatch = patch(
     name = "Change app name",
     description = "Sets a custom application / launcher display name " +
         "(strings.xml + manifest labels).",

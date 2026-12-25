@@ -2,11 +2,13 @@ package app.zee.patches.me.pou.app
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 @Suppress("unused")
-val unlockEverythingPatch = bytecodePatch(
+val unlockEverythingPatch = patch(
     name = "Unlock everything",
     description = "Sets shop item prices to zero and relaxes lock UI gates so " +
         "items can be obtained freely (works best with Unlimited coins).",

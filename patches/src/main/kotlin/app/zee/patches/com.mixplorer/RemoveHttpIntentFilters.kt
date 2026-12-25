@@ -1,8 +1,9 @@
 package app.zee.patches.com.mixplorer
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import app.morphe.patcher.patch.document
 
 /**
  * Removes http/https data schemes from VIEW (+ BROWSABLE) intent-filters so
@@ -11,7 +12,7 @@ import org.w3c.dom.Node
  * Alternative to hiding only DownloadActivity. Does not touch file/content/smb/ftp.
  */
 @Suppress("unused")
-val removeHttpIntentFiltersPatch = resourcePatch(
+val removeHttpIntentFiltersPatch = patch(
     name = "Remove HTTP/HTTPS intent filters",
     description = "Strips http/https schemes from VIEW/BROWSABLE intent-filters " +
         "so MiXplorer is not offered for web links.",

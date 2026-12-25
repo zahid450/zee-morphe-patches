@@ -3,10 +3,12 @@ package app.zee.patches.com.whatsapp
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 private const val READ_RECEIPTS_ANCHOR = "ReadReceipts/sendReceiptForIncomingMessage ignoring key="
 private const val SEND_READ_RECEIPT_JOB =
@@ -25,7 +27,7 @@ private const val JOB_QUEUE_PARAM = "Lorg/whispersystems/jobqueue/Job;"
  * unread while no receipt goes to the server.
  */
 @Suppress("unused")
-val disableReadReceiptsPatch = bytecodePatch(
+val disableReadReceiptsPatch = patch(
     name = "Read receipts",
     description = "Blocks outgoing read receipts (blue ticks). Local read state is kept.",
     default = true,

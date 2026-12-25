@@ -3,10 +3,9 @@ package app.zee.patches.com.huanxiu.hxaweme
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock SVIP Features",
     description = "Unlocks Huanxiu SVIP by forcing getSvipStatus to return 3 (SVIP).",
     default = true

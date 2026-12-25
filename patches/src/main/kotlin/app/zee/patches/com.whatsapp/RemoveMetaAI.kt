@@ -1,9 +1,11 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.booleanOption
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Hide Meta AI entry points in WhatsApp (home FAB / pill, hub tab, related gates).
@@ -17,7 +19,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * methods. Soft-success so missing anchors do not fail the patch session.
  */
 @Suppress("unused")
-val removeMetaAIPatch = bytecodePatch(
+val removeMetaAIPatch = patch(
     name = "Remove Meta AI",
     description = "Hides Meta AI on the chats home screen (FAB / pill), related hub entry " +
         "points, and common feature gates. Does not delete existing Meta AI chats.",

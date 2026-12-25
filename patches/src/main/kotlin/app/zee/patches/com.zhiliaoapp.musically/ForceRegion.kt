@@ -2,10 +2,12 @@ package app.zee.patches.com.zhiliaoapp.musically
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.zee.patches.shared.searchableInstructionText
 import java.util.Locale
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Force TikTok store/SIM region via store_region getters + option ISO code.
@@ -14,7 +16,7 @@ import java.util.Locale
  * changes), the patch no longer hard-fails so other patches can still apply.
  */
 @Suppress("unused")
-val forceRegionPatch = bytecodePatch(
+val forceRegionPatch = patch(
     name = "Force region",
     description = "Forces TikTok store_region-related getters to a chosen ISO country code. Soft-success on new builds.",
     default = true

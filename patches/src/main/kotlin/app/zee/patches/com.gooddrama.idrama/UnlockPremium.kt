@@ -2,8 +2,10 @@ package app.zee.patches.com.gooddrama.idrama
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * iDrama (com.gooddrama.idrama) Unlock Premium — 1.36.5 verified.
@@ -19,7 +21,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Server-locked episodes / DRM may still apply.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Forces local VIP checks (isVip / isVipVideo / benefits) so locked " +
         "episodes and VIP UI open on the client.",

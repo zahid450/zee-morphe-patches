@@ -3,10 +3,9 @@ package app.zee.patches.org.telegram.messenger
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Telegram Premium",
     description = "Unlocks Telegram Premium features by forcing isPremium() to return true.",
     default = true

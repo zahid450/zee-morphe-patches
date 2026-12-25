@@ -1,8 +1,10 @@
 package app.zee.patches.com.captha.didymoi
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * HiTV (com.captha.didymoi) — Unlock VIP / Premium (issue #100).
@@ -15,7 +17,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success. Prefer also enabling "Free Unlimited Watch".
  */
 @Suppress("unused")
-val unlockVipPatch = bytecodePatch(
+val unlockVipPatch = patch(
     name = "Unlock VIP",
     description = "Forces local VIP / member / premium and film-unlock gates. " +
         "Soft-success on packed Flutter builds.",

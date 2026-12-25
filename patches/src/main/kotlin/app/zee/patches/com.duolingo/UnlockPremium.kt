@@ -2,8 +2,10 @@ package app.zee.patches.com.duolingo
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Unlock Duolingo Super / Max with Zee options (hxreborn-style gates).
@@ -13,7 +15,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success. Max Video Call may still need the server.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Unlocks Super and/or Max flags and optional full energy. " +
         "Configure via Zee options. Soft-success.",

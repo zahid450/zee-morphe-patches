@@ -3,10 +3,11 @@ package app.zee.patches.com.adobe.photoshop.retail
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Photoshop Premium",
     description = "Forces local Adobe Photoshop entitlement checks to paid/ENTITLED. " +
         "Cloud-only features may still require a server-side Adobe subscription.",

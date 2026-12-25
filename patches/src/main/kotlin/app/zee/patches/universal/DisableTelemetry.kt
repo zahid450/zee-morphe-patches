@@ -1,13 +1,14 @@
 package app.zee.patches.universal
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 /**
  * Universal best-effort: no-op common analytics entry points found by string markers.
  */
 @Suppress("unused")
-val disableAllTelemetryPatch = bytecodePatch(
+val disableAllTelemetryPatch = patch(
     name = "Disable all telemetry",
     description = "Best-effort disable of Firebase/AppsFlyer/Mixpanel/Segment style track methods.",
     default = false

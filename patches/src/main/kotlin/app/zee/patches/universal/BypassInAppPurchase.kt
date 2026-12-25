@@ -2,8 +2,10 @@ package app.zee.patches.universal
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Universal best-effort: treat local Google Play Billing purchases as owned.
@@ -22,7 +24,7 @@ import app.morphe.patcher.string
  * Use only where you are allowed to modify the app (e.g. your own builds / offline titles).
  */
 @Suppress("unused")
-val bypassInAppPurchasePatch = bytecodePatch(
+val bypassInAppPurchasePatch = patch(
     name = "Bypass in-app purchase",
     description = "Best-effort local Play Billing bypass for offline games " +
         "(Purchase state = PURCHASED, acknowledged = true). " +

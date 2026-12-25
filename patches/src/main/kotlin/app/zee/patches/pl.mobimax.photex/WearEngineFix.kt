@@ -3,10 +3,9 @@ package app.zee.patches.pl.mobimax.photex
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
 @Suppress("unused")
-val wearEngineFixPatch = bytecodePatch(
+val wearEngineFixPatch = patch(
     name = "Wear Engine Scope Fix (Experimental)",
     description = "Fixes Wear Engine scope authorization errors in Photex Companion by forcing the error code check to succeed. WARNING: May cause crashes.",
     default = true

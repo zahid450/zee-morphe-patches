@@ -1,8 +1,10 @@
 package app.zee.patches.com.captha.didymoi
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * HiTV — Viewing / download restrictions (issue #100).
@@ -17,7 +19,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * side where found in DEX. Server-side limits and Flutter UI may still apply.
  */
 @Suppress("unused")
-val removeRestrictionsPatch = bytecodePatch(
+val removeRestrictionsPatch = patch(
     name = "Remove Viewing/Download Restrictions",
     description = "Relaxes client-side download and viewing login/pass gates. " +
         "Soft-success; server limits may remain.",

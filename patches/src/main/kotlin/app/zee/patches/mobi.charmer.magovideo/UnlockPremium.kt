@@ -3,7 +3,7 @@ package app.zee.patches.mobi.charmer.magovideo
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.zee.patches.shared.containsStringLiteral
 import app.zee.patches.shared.searchableInstructionText
 
@@ -22,7 +22,7 @@ import app.zee.patches.shared.searchableInstructionText
  * Also patches UI facade La8/b i()/h().
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Unlocks MagoVideo premium / VIP (no watermark, pro features).",
     default = true

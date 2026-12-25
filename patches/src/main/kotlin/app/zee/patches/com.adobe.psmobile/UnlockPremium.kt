@@ -1,15 +1,17 @@
 package app.zee.patches.com.adobe.psmobile
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Unlock Adobe Photoshop Express premium (issue #48).
  * GrowthSDK EntitlementUtils + isPremium gates. Soft-success.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Photoshop Express Premium",
     description = "Forces local premium / entitlement checks so paid tools and " +
         "exports unlock offline. Cloud features may still require Adobe login. Soft-success.",

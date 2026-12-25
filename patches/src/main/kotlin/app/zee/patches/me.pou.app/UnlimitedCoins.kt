@@ -1,11 +1,13 @@
 package app.zee.patches.me.pou.app
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 @Suppress("unused")
-val unlimitedCoinsPatch = bytecodePatch(
+val unlimitedCoinsPatch = patch(
     name = "Unlimited Coins",
     description = "Gives unlimited coins in Pou.",
     default = true,

@@ -1,14 +1,13 @@
 package app.zee.patches.com.whatsapp
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 /**
  * In-app English strings aligned with WhatsApp Settings tone
  * (short titles + one-line summaries, like Privacy / Chats rows).
  */
 @Suppress("unused")
-val addModsSettingsResourcesPatch = resourcePatch(
+val addModsSettingsResourcesPatch = patch(
     name = "Mods settings resources",
     description = "Adds English strings for the Zee section in WhatsApp Settings.",
     default = true,
@@ -16,7 +15,7 @@ val addModsSettingsResourcesPatch = resourcePatch(
     compatibleWith(WhatsAppCompatibility.WHATSAPP)
 
     execute {
-        val file = get("res/values/strings.xml")
+        val file = resourceFile("res/values/strings.xml")
         if (!file.exists()) return@execute
         var xml = file.readText()
         if (xml.contains("zee_mods_title")) return@execute
@@ -52,7 +51,7 @@ val addModsSettingsResourcesPatch = resourcePatch(
 }
 
 @Suppress("unused")
-val addModsSettingsEntryPatch = bytecodePatch(
+val addModsSettingsEntryPatch = patch(
     name = "Mods settings entry",
     description = "Reserves a Zee row in Settings. Full dialog wiring needs the " +
         "settings-list fingerprint for this WhatsApp build. Off by default to avoid install issues.",

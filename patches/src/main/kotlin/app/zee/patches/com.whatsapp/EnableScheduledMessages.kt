@@ -1,8 +1,10 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Experimental: force local scheduled-message gates.
@@ -10,7 +12,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * ScheduledMessageDateTimePicker, ScheduledMessageSendTooltipNux.
  */
 @Suppress("unused")
-val enableScheduledMessagesPatch = bytecodePatch(
+val enableScheduledMessagesPatch = patch(
     name = "Enable scheduled messages (Experimental)",
     description = "Forces local is_scheduled_messages / schedule entry gates. " +
         "Server may still block create/send. Soft-success on 2.26.48.x.",

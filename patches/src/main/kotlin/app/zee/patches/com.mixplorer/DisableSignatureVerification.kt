@@ -3,7 +3,7 @@ package app.zee.patches.com.mixplorer
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -19,7 +19,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
  * (field u92.p) to the allow-list so any signer is accepted.
  */
 @Suppress("unused")
-val disableSignatureVerificationPatch = bytecodePatch(
+val disableSignatureVerificationPatch = patch(
     name = "Disable signature verification",
     description = "Allows re-signed MiXplorer builds by adding the installed " +
         "signing cert fingerprint to the internal allow-list.",

@@ -1,11 +1,13 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.zee.patches.shared.searchableInstructionText
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 @Suppress("unused")
-val viewOnceUnlockPatch = bytecodePatch(
+val viewOnceUnlockPatch = patch(
     name = "View once media",
     description = "Allow reopening and saving view once photos and videos.",
     default = true,

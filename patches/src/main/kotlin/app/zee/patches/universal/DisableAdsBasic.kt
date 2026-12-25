@@ -1,13 +1,14 @@
 package app.zee.patches.universal
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 /**
  * Universal best-effort: no-op common ad load/show methods.
  */
 @Suppress("unused")
-val disableAdsBasicPatch = bytecodePatch(
+val disableAdsBasicPatch = patch(
     name = "Disable ads (basic)",
     description = "Best-effort no-op of common ad SDK load/show methods.",
     default = false

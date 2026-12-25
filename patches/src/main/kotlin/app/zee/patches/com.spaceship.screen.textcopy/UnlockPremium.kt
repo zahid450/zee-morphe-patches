@@ -3,8 +3,10 @@ package app.zee.patches.com.spaceship.screen.textcopy
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Screen Translate (com.spaceship.screen.textcopy) — Unlock Premium.
@@ -17,7 +19,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * PremiumUtilsKt$isPremium which no longer appears after obfuscation.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium Features",
     description = "Unlocks Screen Translate Premium features and disables premium-only gates.",
     default = true,

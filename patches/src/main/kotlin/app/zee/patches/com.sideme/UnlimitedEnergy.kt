@@ -1,8 +1,10 @@
 package app.zee.patches.com.sideme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.zee.patches.shared.searchableInstructionText
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Optional energy bypass for SideMe lessons.
@@ -13,7 +15,7 @@ import app.zee.patches.shared.searchableInstructionText
  * Unlock Premium.
  */
 @Suppress("unused")
-val unlimitedEnergyPatch = bytecodePatch(
+val unlimitedEnergyPatch = patch(
     name = "Unlimited Energy",
     description = "Optional: tries to bypass lesson energy limits. Off by default " +
         "(aggressive matching previously caused startup crashes).",

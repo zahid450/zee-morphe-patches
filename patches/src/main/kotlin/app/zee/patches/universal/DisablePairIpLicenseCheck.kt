@@ -2,8 +2,10 @@ package app.zee.patches.universal
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Universal PairIP / Play-install license gate bypass.
@@ -11,7 +13,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * related paywall entry points that show "Get this app from Play" on sideloaded builds.
  */
 @Suppress("unused")
-val disablePairIpLicenseCheckPatch = bytecodePatch(
+val disablePairIpLicenseCheckPatch = patch(
     name = "Disable PairIP license check",
     description = "Bypasses PairIP LicenseClient installer/license checks that block " +
         "sideloaded or re-signed apps with a Play Store paywall dialog.",

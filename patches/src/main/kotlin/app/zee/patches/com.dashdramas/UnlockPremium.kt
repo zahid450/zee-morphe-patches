@@ -3,8 +3,9 @@ package app.zee.patches.com.dashdramas
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 /**
  * My Drama (com.dashdramas) Unlock Premium — verified on 1.81.0.
  *
@@ -16,7 +17,7 @@ import app.morphe.patcher.patch.bytecodePatch
  * Hermes JS still mentions isSubscribed; pure server episode locks may remain.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Forces Adapty access levels and subscriptions to active/lifetime " +
         "so My Drama treats the account as premium.",

@@ -3,12 +3,15 @@ package app.zee.patches.com.whatsapp
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.util.logging.Logger
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 
 /**
  * Keep "Delete for everyone" messages visible locally on WhatsApp 2.26.43.x - 2.26.48.x.
@@ -35,7 +38,7 @@ import java.util.logging.Logger
  * Verified against 2.26.45.93, 2.26.46.76, 2.26.46.82 and 2.26.48.72.
  */
 @Suppress("unused")
-val keepDeletedMessagesPatch = bytecodePatch(
+val keepDeletedMessagesPatch = patch(
     name = "Keep deleted messages",
     description = "Show messages that were deleted for everyone. Client-side only; " +
         "already-wiped history cannot be restored.",

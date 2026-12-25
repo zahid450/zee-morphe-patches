@@ -1,14 +1,15 @@
 package app.zee.patches.universal
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.document
 
 /**
  * Universal: strip INTERNET (and related) permissions from the manifest.
  * Useful for offline-only launchers / tools. Will break online features.
  */
 @Suppress("unused")
-val removeInternetPermissionPatch = resourcePatch(
+val removeInternetPermissionPatch = patch(
     name = "Remove INTERNET permission",
     description = "Removes INTERNET / ACCESS_NETWORK_STATE permissions from the manifest.",
     default = false

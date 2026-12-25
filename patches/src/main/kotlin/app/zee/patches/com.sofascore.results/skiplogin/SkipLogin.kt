@@ -3,10 +3,9 @@ package app.zee.patches.com.sofascore.results.skiplogin
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
 @Suppress("unused")
-val skipLoginPatch = bytecodePatch(
+val skipLoginPatch = patch(
     name = "Bypass Login Requirements",
     description = "Skips SofaScore login requirement by forcing isLoggedIn to true.",
     default = false

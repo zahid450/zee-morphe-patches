@@ -3,8 +3,9 @@ package app.zee.patches.com.adobe.premiere
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 /**
  * Adobe Premiere (com.adobe.premiere) — local entitlement / premium flags.
  *
@@ -17,7 +18,7 @@ import app.morphe.patcher.patch.bytecodePatch
  * fully unlocked offline.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premiere Premium",
     description = "Forces local Adobe Premiere entitlement checks (CC services / " +
         "isPremium gates). Core editing is already free; cloud AI credits remain server-side.",

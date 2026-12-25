@@ -2,8 +2,10 @@ package app.zee.patches.com.storymatrix.drama
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * DramaBox Unlock Premium + section/chapter unlock.
@@ -13,7 +15,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * local gates on Section / Chapter / UnlockStatus models.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Forces DramaBox VIP checks and unlocks section/chapter lock flags " +
         "so premium episodes do not freeze. Server-side DRM may still apply.",

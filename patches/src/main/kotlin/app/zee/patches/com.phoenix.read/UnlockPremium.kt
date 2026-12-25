@@ -1,8 +1,10 @@
 package app.zee.patches.com.phoenix.read
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Hongguo (红果短剧) unlock VIP / locked episodes (issue #78).
@@ -11,7 +13,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Server-side episode DRM may still apply. Soft-success.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium / VIP",
     description = "Forces local VIP / unlock gates so locked short-drama episodes " +
         "are treated as unlocked. Server DRM may still block some streams. Soft-success.",

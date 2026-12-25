@@ -1,9 +1,11 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.document
 
 /**
  * Black AMOLED theme for WhatsApp (issue #54).
@@ -15,7 +17,7 @@ import org.w3c.dom.Element
  * Experimental: resource names drift between builds; soft where possible.
  */
 @Suppress("unused")
-val enableAmoledThemeResourcePatch = resourcePatch(
+val enableAmoledThemeResourcePatch = patch(
     name = "Black AMOLED theme (resources)",
     description = "Sets common background / surface colors to pure black for OLED. " +
         "Pairs with the night-mode gate patch. Experimental.",
@@ -98,7 +100,7 @@ val enableAmoledThemeResourcePatch = resourcePatch(
 }
 
 @Suppress("unused")
-val enableAmoledThemeBytecodePatch = bytecodePatch(
+val enableAmoledThemeBytecodePatch = patch(
     name = "Black AMOLED theme (Experimental)",
     description = "Forces dark / night mode gates and depends on pure-black color " +
         "resources for OLED. Experimental — may miss some screens.",

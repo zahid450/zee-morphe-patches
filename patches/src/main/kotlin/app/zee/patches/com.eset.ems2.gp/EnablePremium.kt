@@ -2,9 +2,11 @@ package app.zee.patches.com.eset.ems2.gp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.zee.patches.shared.searchableInstructionText
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Best-effort Enable Premium for ESET Mobile Security.
@@ -12,7 +14,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Native libems + server checks may still limit some features.
  */
 @Suppress("unused")
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable premium license",
     description = "Best-effort unlock of ESET premium UI / client-side license flags. " +
         "Native libems + server checks may still limit some features.",

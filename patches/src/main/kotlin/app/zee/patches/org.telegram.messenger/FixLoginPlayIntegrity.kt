@@ -1,8 +1,10 @@
 package app.zee.patches.org.telegram.messenger
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Fix Telegram phone login stuck spinner after re-sign (issue #80).
@@ -20,7 +22,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * fall back to normal SMS / call code types.
  */
 @Suppress("unused")
-val fixLoginPlayIntegrityPatch = bytecodePatch(
+val fixLoginPlayIntegrityPatch = patch(
     name = "Fix login (Play Integrity / SafetyNet)",
     description = "Unsticks phone-number login after re-sign by softening " +
         "SafetyNet / Play Integrity gates used for Firebase SMS (issue #80). " +

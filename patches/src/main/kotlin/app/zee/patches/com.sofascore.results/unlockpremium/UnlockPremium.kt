@@ -3,10 +3,9 @@ package app.zee.patches.com.sofascore.results.unlockpremium
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium & Remove Ads",
     description = "Unlocks SofaScore premium and disables ads.",
     default = false

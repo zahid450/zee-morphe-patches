@@ -2,8 +2,10 @@ package app.zee.patches.com.newleaf.app.android.victor
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * ReelShort Unlock Premium + episode unlock.
@@ -17,7 +19,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Server DRM / paid stream tokens may still apply on some titles.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium Features",
     description = "Forces local VIP membership and unlocks episode lock / paywall flags " +
         "so locked chapters do not freeze the player. Does not forge server purchases.",

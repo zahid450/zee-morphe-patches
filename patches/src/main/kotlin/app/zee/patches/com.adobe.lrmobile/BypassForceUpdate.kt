@@ -1,12 +1,14 @@
 package app.zee.patches.com.adobe.lrmobile
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /** Soft-bypass Lightroom force-update / outdated gates (issue #70). */
 @Suppress("unused")
-val bypassForceUpdatePatch = bytecodePatch(
+val bypassForceUpdatePatch = patch(
     name = "Bypass force update (Lightroom)",
     description = "Skips client force-update / outdated checks that block export. Soft-success.",
     default = true,

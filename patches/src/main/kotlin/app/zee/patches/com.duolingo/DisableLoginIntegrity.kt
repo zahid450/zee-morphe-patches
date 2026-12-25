@@ -1,8 +1,10 @@
 package app.zee.patches.com.duolingo
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Soft-disable Duolingo Play Integrity / SecuritySignal login gates
@@ -11,7 +13,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Anchors: PlayIntegrityToken, SecuritySignal, PlayIntegritySignalGatherer.
  */
 @Suppress("unused")
-val disableLoginIntegrityPatch = bytecodePatch(
+val disableLoginIntegrityPatch = patch(
     name = "Disable login integrity",
     description = "Soft-bypasses Play Integrity / SecuritySignal checks that can " +
         "block patched logins. Soft-success.",

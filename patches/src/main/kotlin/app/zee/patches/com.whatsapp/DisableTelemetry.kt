@@ -2,8 +2,10 @@ package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import java.util.logging.Logger
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 
 private const val FALCO_LOGGER =
     "Lcom/whatsapp/infra/analytics/WAFalcoLoggerImpl;"
@@ -20,7 +22,7 @@ private const val FALCO_LOGGER =
  * disabling them can affect account setup or diagnostics.
  */
 @Suppress("unused")
-val disableTelemetryPatch = bytecodePatch(
+val disableTelemetryPatch = patch(
     name = "Usage data",
     description = "Disables Falco analytics event logging and uploads. Leaves crash " +
         "reporting and core WAM/registration telemetry alone.",

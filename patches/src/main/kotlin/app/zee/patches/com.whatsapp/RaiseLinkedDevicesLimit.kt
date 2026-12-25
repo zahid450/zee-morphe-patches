@@ -1,9 +1,11 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Raise client-side linked companion device limit.
@@ -12,7 +14,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Server may still enforce the official max.
  */
 @Suppress("unused")
-val raiseLinkedDevicesLimitPatch = bytecodePatch(
+val raiseLinkedDevicesLimitPatch = patch(
     name = "Raise linked devices limit (Experimental)",
     description = "Raises client-side linked PC/Web device limit (option Max linked devices, default 10). " +
         "Server may still cap companions. Soft-success on 2.26.48.x.",

@@ -3,11 +3,12 @@ package app.zee.patches.universal
 import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import org.w3c.dom.Element
 import org.w3c.dom.NodeList
 import java.util.logging.Logger
+import app.morphe.patcher.patch.document
 
 lateinit var packageNameOption: Option<String>
 
@@ -24,7 +25,7 @@ private fun NodeList.asElementSequence(): Sequence<Element> =
     (0 until length).asSequence().mapNotNull { item(it) as? Element }
 
 @Suppress("unused")
-val changePackageNamePatch = resourcePatch(
+val changePackageNamePatch = patch(
     name = "Change package name",
     description = "Appends \".zee\" to the package name by default. " +
         "Changing the package name of the app can lead to unexpected issues.",

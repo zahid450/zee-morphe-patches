@@ -1,8 +1,10 @@
 package app.zee.patches.be.mm.mouse_jiggler
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Unlock Mouse Jiggler Premium (RevenueCat / Flutter).
@@ -15,7 +17,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Restore / paywall UI may still appear; core premium flags should read as active.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Unlocks Mouse Jiggler Premium by forcing RevenueCat entitlement " +
         "isActive gates. Soft-success on 1.0.94+ Flutter builds.",

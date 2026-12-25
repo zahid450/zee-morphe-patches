@@ -3,7 +3,7 @@ package app.zee.patches.universal
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.string
 
@@ -25,7 +25,7 @@ import app.morphe.patcher.string
  *    with recognizable strings — not every ConnectivityManager call site.
  */
 @Suppress("unused")
-val spoofDeviceAndNetworkPatch = bytecodePatch(
+val spoofDeviceAndNetworkPatch = patch(
     name = "Spoof device & network",
     description = "Spoofs device model/manufacturer, hides common root/emulator " +
         "signals, and can force simple in-app network type checks.",

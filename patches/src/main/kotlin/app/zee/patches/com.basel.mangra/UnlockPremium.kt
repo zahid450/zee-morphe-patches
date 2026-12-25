@@ -2,8 +2,10 @@ package app.zee.patches.com.basel.mangra
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Unlock Mangra Pro (RevenueCat + app isPro).
@@ -15,7 +17,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success: paywall UI may still appear; core Pro gates should pass.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Unlocks Mangra Pro by forcing RevenueCat isActive gates and " +
         "app isPro flags. Soft-success on 1.5+ / 1.7.",

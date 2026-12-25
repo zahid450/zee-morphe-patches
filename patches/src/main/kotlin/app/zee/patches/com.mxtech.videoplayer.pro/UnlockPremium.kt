@@ -3,10 +3,9 @@ package app.zee.patches.com.mxtech.videoplayer.pro
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock MX Player Pro",
     description = "Unlocks MX Player Pro by disabling ads and forcing pro status.",
     default = true

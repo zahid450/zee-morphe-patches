@@ -1,8 +1,10 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Bypass WhatsApp client-side "software expired" / force-update / registration block.
@@ -22,7 +24,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success. Server-side rejection of very old builds can still occur.
  */
 @Suppress("unused")
-val bypassSoftwareExpiredPatch = bytecodePatch(
+val bypassSoftwareExpiredPatch = patch(
     name = "Bypass software expired / force update",
     description = "Skips client-side software-expired, force-upgrade, and OTP " +
         "version-block dialogs on 2.26.48.x (\"Something is wrong with your version…\"). " +

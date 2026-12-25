@@ -1,7 +1,8 @@
 package app.zee.patches.com.teslacoilsw.launcher
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.document
 
 private val NETWORK_COMPONENTS = setOf(
     "com.google.firebase.messaging.FirebaseMessagingService",
@@ -12,7 +13,7 @@ private val NETWORK_COMPONENTS = setOf(
 )
 
 @Suppress("unused")
-val removeInternetPermissionPatch = resourcePatch(
+val removeInternetPermissionPatch = patch(
     name = "Remove Internet permission (Nova)",
     description = "Removes INTERNET permission from Nova Launcher and disables network-only entry points so Nova does not crash.",
     default = true

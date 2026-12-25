@@ -2,15 +2,17 @@ package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Freeze last-seen broadcasts.
  * Anchors on 2.26.48.72: last_seen, LastSeen, presence, QueryOnlineStatusLastSeenFromPDP.
  */
 @Suppress("unused")
-val freezeLastSeenPatch = bytecodePatch(
+val freezeLastSeenPatch = patch(
     name = "Freeze last seen (Experimental)",
     description = "Stops sending last-seen presence updates when possible. Soft-success on 2.26.48.x.",
     default = false,

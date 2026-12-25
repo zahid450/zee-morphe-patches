@@ -2,8 +2,10 @@ package app.zee.patches.com.spaceship.screen.textcopy
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Bypass Google Play install / PairIP license gate on Screen Translate.
@@ -14,7 +16,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success if PairIP methods are missing.
  */
 @Suppress("unused")
-val bypassPlayInstallGatePatch = bytecodePatch(
+val bypassPlayInstallGatePatch = patch(
     name = "Bypass Play install gate",
     description = "Skips PairIP / Play installer checks that block sideloaded Screen Translate " +
         "builds with the \"Get this app from Play\" dialog.",

@@ -1,8 +1,10 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Typing indicator control (issue #107).
@@ -20,7 +22,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success. Anchors on 2.26.48.x: composing, ChatState, send_composing.
  */
 @Suppress("unused")
-val hideTypingPatch = bytecodePatch(
+val hideTypingPatch = patch(
     name = "Typing indicator",
     description = "Adds an optional typing-indicator control. Stock behavior by " +
         "default; enable in Zee settings to hide when you type. Soft-success.",

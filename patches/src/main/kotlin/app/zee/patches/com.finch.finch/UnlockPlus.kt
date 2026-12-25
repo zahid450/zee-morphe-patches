@@ -2,8 +2,10 @@ package app.zee.patches.com.finch.finch
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Finch (com.finch.finch) — Unlock Finch Plus.
@@ -15,7 +17,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * server-gated content may still require a network grant.
  */
 @Suppress("unused")
-val unlockPlusPatch = bytecodePatch(
+val unlockPlusPatch = patch(
     name = "Unlock Plus",
     description = "Forces RevenueCat Plus entitlement and local isPlus/isPro checks. Soft-success.",
     default = true,

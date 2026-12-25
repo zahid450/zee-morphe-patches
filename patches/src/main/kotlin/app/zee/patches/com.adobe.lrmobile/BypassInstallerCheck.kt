@@ -1,8 +1,10 @@
 package app.zee.patches.com.adobe.lrmobile
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Bypass Google Play install-source / integrity gate that shows a full-screen
@@ -13,7 +15,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success — server-side Play Integrity may still limit cloud features.
  */
 @Suppress("unused")
-val bypassInstallerCheckPatch = bytecodePatch(
+val bypassInstallerCheckPatch = patch(
     name = "Bypass Play installer / integrity check",
     description = "Skips client checks that force a Play Store reinstall after " +
         "sideload (getInstallerPackageName / integrity / redirect-to-playstore). " +

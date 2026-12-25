@@ -1,13 +1,12 @@
 package app.zee.patches.com.duolingo
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 /**
  * Zee strings for Duolingo Settings (our branding, not hxreborn).
  */
 @Suppress("unused")
-val addModsSettingsResourcesPatch = resourcePatch(
+val addModsSettingsResourcesPatch = patch(
     name = "Zee settings resources",
     description = "Adds English strings for the Zee section in Duolingo.",
     default = true,
@@ -15,7 +14,7 @@ val addModsSettingsResourcesPatch = resourcePatch(
     compatibleWith(DuolingoCompatibility.DUOLINGO)
 
     execute {
-        val file = get("res/values/strings.xml")
+        val file = resourceFile("res/values/strings.xml")
         if (!file.exists()) return@execute
         var xml = file.readText()
         if (xml.contains("zee_duo_title")) return@execute
@@ -43,7 +42,7 @@ val addModsSettingsResourcesPatch = resourcePatch(
  * Prefer Morphe Manager options on Unlock Premium for reliable control.
  */
 @Suppress("unused")
-val addModsSettingsEntryPatch = bytecodePatch(
+val addModsSettingsEntryPatch = patch(
     name = "Zee settings entry",
     description = "Prepares Zee strings. Use Unlock Premium options in Morphe " +
         "Manager for Super / Max / energy. In-app row is soft.",

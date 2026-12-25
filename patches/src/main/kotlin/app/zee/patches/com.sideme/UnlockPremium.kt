@@ -2,9 +2,11 @@ package app.zee.patches.com.sideme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.zee.patches.shared.searchableInstructionText
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * SideMe Super / Premium unlock.
@@ -18,7 +20,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * unrelated models and crash startup.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Unlocks SideMe Super / Premium by forcing UserSubscription.isActive to true.",
     default = true,

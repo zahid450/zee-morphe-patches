@@ -1,15 +1,17 @@
 package app.zee.patches.com.phoenix.read
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Soft ad-free gates for Hongguo (issue #78 secondary).
  * Anchors: ad_free, isAdFree, is_adFree_vip, adFreeDuration.
  */
 @Suppress("unused")
-val forceAdFreePatch = bytecodePatch(
+val forceAdFreePatch = patch(
     name = "Force ad-free (Experimental)",
     description = "Forces local ad-free / no-ad VIP flags. Some interstitial ads may " +
         "still load from server. Experimental.",

@@ -2,15 +2,17 @@ package app.zee.patches.com.adobe.lrmobile
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Unlock Adobe Lightroom premium (soft). Issue #70: hard Lr4/a broke on 12.x.
  * Cloud AI quotas may still require a real Adobe account.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Lightroom Premium",
     description = "Forces local premium / paid entitlement checks so exports and " +
         "paid tools unlock offline. Cloud AI quotas may still apply. Soft-success.",

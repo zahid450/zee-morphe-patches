@@ -1,14 +1,15 @@
 package app.zee.patches.com.zhiliaoapp.musically
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 /**
  * Best-effort ad removal for TikTok — no-ops common load/show methods
  * in classes found via ad-related string markers.
  */
 @Suppress("unused")
-val removeAdsPatch = bytecodePatch(
+val removeAdsPatch = patch(
     name = "Remove ads",
     description = "Disables common TikTok ad load/show methods (best-effort).",
     default = true

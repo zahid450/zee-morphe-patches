@@ -1,7 +1,8 @@
 package app.zee.patches.com.mixplorer
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.document
 
 /**
  * Removes all intent-filters from DownloadActivity so MiXplorer no longer
@@ -10,7 +11,7 @@ import org.w3c.dom.Element
  * Does not remove the activity class itself (internal use may remain).
  */
 @Suppress("unused")
-val hideBrowserDownloadComponentPatch = resourcePatch(
+val hideBrowserDownloadComponentPatch = patch(
     name = "Hide browser Download component",
     description = "Removes DownloadActivity intent-filters so MiXplorer is not " +
         "offered in browser/Firefox download choosers.",

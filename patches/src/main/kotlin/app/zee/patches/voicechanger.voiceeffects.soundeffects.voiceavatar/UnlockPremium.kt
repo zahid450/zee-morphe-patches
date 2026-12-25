@@ -4,7 +4,7 @@ import app.zee.patches.voicechanger.voiceeffects.soundeffects.voiceavatar.VoiceC
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium Features",
     description = "Forces the purchase verification method to always return true, unlocking premium features in Voice Changer. "
 ) {

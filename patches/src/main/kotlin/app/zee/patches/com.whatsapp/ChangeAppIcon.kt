@@ -3,10 +3,11 @@ package app.zee.patches.com.whatsapp
 import app.morphe.patcher.patch.ImageSize
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.imageOption
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import java.io.File
 import java.util.logging.Logger
+import app.morphe.patcher.patch.resourceFile
 
 /**
  * Applies a custom WhatsApp launcher icon.
@@ -18,7 +19,7 @@ import java.util.logging.Logger
  * When [customIconFile] is set, it wins over the style preset.
  */
 @Suppress("unused")
-val changeAppIconPatch = resourcePatch(
+val changeAppIconPatch = patch(
     name = "App icon",
     description = "Choose a blue/red/gold launcher icon, or pick a PNG from your phone.",
     default = false,
@@ -76,7 +77,7 @@ val changeAppIconPatch = resourcePatch(
         }
 
         val colorsPath = "res/values/colors.xml"
-        val colorsFile = get(colorsPath)
+        val colorsFile = resourceFile(colorsPath)
         if (colorsFile.exists()) {
             var colors = colorsFile.readText()
             if (!colors.contains("zee_icon_bg")) {
@@ -116,7 +117,7 @@ val changeAppIconPatch = resourcePatch(
         // launcher/splash icon loader.
         val foregroundName = "${resName}_foreground"
         fun writeBytes(path: String, bytes: ByteArray) {
-            val file = get(path)
+            val file = resourceFile(path)
             file.parentFile?.mkdirs()
             file.writeBytes(bytes)
         }
@@ -140,11 +141,11 @@ val changeAppIconPatch = resourcePatch(
             </adaptive-icon>
         """.trimIndent() + "\n"
 
-        val adaptiveFile = get("res/mipmap-anydpi-v26/$resName.xml")
+        val adaptiveFile = resourceFile("res/mipmap-anydpi-v26/$resName.xml")
         adaptiveFile.parentFile?.mkdirs()
         adaptiveFile.writeText(adaptiveXml)
 
-        val manifest = get("AndroidManifest.xml")
+        val manifest = resourceFile("AndroidManifest.xml")
         if (manifest.exists()) {
             var xml = manifest.readText()
             xml = xml.replace(
@@ -165,7 +166,7 @@ val changeAppIconPatch = resourcePatch(
             log.info("Applied launcher icon style=$style res=$resName custom=${customFile != null}")
         }
 
-        get("assets/zee_icon.txt").writeText(
+        resourceFile("assets/zee_icon.txt").writeText(
             buildString {
                 appendLine("Zee icon style: $style")
                 if (customFile != null) {

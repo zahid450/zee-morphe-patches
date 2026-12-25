@@ -1,8 +1,10 @@
 package app.zee.patches.com.phoenix.read
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Experimental: nudge Hongguo app_language toward Indonesian (id_ID / in_ID).
@@ -11,7 +13,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * locale preference getters when the app already supports the locale. Issue #78.
  */
 @Suppress("unused")
-val forceLanguageIndonesianPatch = bytecodePatch(
+val forceLanguageIndonesianPatch = patch(
     name = "Force Indonesian language (Experimental)",
     description = "Attempts to force app_language / locale preference to Indonesian " +
         "if the build exposes that gate. Does not translate Chinese strings. Experimental.",

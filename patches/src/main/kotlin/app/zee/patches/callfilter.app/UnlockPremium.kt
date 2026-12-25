@@ -1,8 +1,10 @@
 package app.zee.patches.callfilter.app
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Call Filter premium unlock (1.50.2) + soft expired gates (#55).
@@ -10,7 +12,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success (no hard fail if sites missing).
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Forces Call Filter subscription gates so premium and cloud " +
         "blocklist features work. Soft-success.",

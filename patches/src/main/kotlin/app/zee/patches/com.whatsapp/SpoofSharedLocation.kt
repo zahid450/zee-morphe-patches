@@ -1,9 +1,11 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Experimental: one-shot shared location snapshot override helpers.
@@ -14,7 +16,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft client hooks on 2.26.48.72 location / mock gates. Live location unsupported.
  */
 @Suppress("unused")
-val spoofSharedLocationPatch = bytecodePatch(
+val spoofSharedLocationPatch = patch(
     name = "Spoof shared location (Experimental)",
     description = "Optional one-shot location pin helpers (lat/lng options). " +
         "USE ONLY LAWFULLY AND ETHICALLY under local law. Soft-success. Live location not supported.",

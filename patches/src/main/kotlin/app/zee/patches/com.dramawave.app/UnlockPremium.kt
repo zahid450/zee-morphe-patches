@@ -2,8 +2,10 @@ package app.zee.patches.com.dramawave.app
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * DramaWave (com.dramawave.app) Unlock Premium.
@@ -15,7 +17,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Client-side only; server episode locks may remain.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Forces DramaWave VIP / VIP Pro local checks (UserInfo and related flags).",
     default = true,

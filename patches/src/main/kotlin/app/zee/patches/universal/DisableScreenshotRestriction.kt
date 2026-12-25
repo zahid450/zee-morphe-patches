@@ -1,8 +1,10 @@
 package app.zee.patches.universal
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.zee.patches.shared.searchableInstructionText
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Universal Remove Flag Secure / Disable screenshot restriction.
@@ -11,7 +13,7 @@ import app.zee.patches.shared.searchableInstructionText
  * LayoutParams.flags writes when those sequences are found. Soft-success.
  */
 @Suppress("unused")
-val disableScreenshotRestrictionPatch = bytecodePatch(
+val disableScreenshotRestrictionPatch = patch(
     name = "Remove Flag Secure",
     description = "Best-effort clear of FLAG_SECURE so screenshots and screen recording are not blocked.",
     default = false,

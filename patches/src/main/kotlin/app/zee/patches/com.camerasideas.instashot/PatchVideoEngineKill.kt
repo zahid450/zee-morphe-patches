@@ -1,8 +1,8 @@
 package app.zee.patches.com.camerasideas.instashot
 
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.rawResourcePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 private fun bytesOf(vararg values: Int): ByteArray =
     ByteArray(values.size) { values[it].toByte() }
 
@@ -65,7 +65,7 @@ private val killSites = listOf(
 )
 
 @Suppress("unused")
-val patchVideoEngineKillPatch = rawResourcePatch(
+val patchVideoEngineKillPatch = patch(
     name = "Fix video engine on re-sign",
     description = "Stops libisvideoengine.so from terminating the process after the APK " +
         "is re-signed. Supports arm64-v8a / armeabi-v7a; patterns cover 2.214.x and " +
@@ -81,7 +81,7 @@ val patchVideoEngineKillPatch = rawResourcePatch(
 
         for (site in killSites) {
             val path = "lib/${site.abiFolder}/libisvideoengine.so"
-            val file = get(path)
+            val file = resourceFile(path)
             if (!file.exists()) {
                 notes += "$path: missing"
                 continue

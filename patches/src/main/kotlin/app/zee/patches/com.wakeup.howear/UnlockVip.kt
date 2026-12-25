@@ -1,8 +1,10 @@
 package app.zee.patches.com.wakeup.howear
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Wearfit Pro (com.wakeup.howear) — Unlock VIP / member (issue #87).
@@ -15,7 +17,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Soft-success. Server-side order validation may still apply for paid dials.
  */
 @Suppress("unused")
-val unlockVipPatch = bytecodePatch(
+val unlockVipPatch = patch(
     name = "Unlock VIP",
     description = "Forces local VIP / member flags (isVip, isVipUser) so Wearfit Pro " +
         "treats the account as subscribed. Soft-success on 5.6.22.",

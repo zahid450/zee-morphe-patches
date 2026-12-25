@@ -3,12 +3,14 @@ package app.zee.patches.com.bigwinepot.nwdn.international
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Remini (com.bigwinepot.nwdn.international) — Unlock Premium (soft-success).
@@ -20,7 +22,7 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
  *  3) Soft-success if nothing matches (experimental)
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium (Experimental)",
     description = "Unlocks Remini premium gates client-side when found. Soft-success; " +
         "server quotas may still apply. May be unstable on some builds.",

@@ -1,8 +1,10 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Soft MicroG / non-GMS friendliness for WhatsApp.
@@ -19,7 +21,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  *    prefer local Databases backup on degoogled devices.
  */
 @Suppress("unused")
-val microGCompatibilityPatch = bytecodePatch(
+val microGCompatibilityPatch = patch(
     name = "MicroG compatibility",
     description = "Treats Google Play Services checks as successful so WhatsApp " +
         "works better with microG. Does not replace microG itself.",

@@ -2,8 +2,10 @@ package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Prefer HD / original media quality.
@@ -11,7 +13,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * DualUploadOriginalImageQuality, StatusMediaQualityDialogFragment.
  */
 @Suppress("unused")
-val hdMediaPatch = bytecodePatch(
+val hdMediaPatch = patch(
     name = "HD media (Experimental)",
     description = "Forces local HD / original media quality gates. Server may still recompress. Soft-success.",
     default = false,

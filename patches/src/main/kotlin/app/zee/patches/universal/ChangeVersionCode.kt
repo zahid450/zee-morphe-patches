@@ -1,14 +1,15 @@
 package app.zee.patches.universal
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.document
 
 /**
  * Universal: set android:versionCode / versionName on the manifest root.
  */
 @Suppress("unused")
-val changeVersionCodePatch = resourcePatch(
+val changeVersionCodePatch = patch(
     name = "Change version code",
     description = "Overrides android:versionCode (and optional versionName).",
     default = false

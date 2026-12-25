@@ -1,7 +1,8 @@
 package app.zee.patches.com.mixplorer
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.document
 
 /**
  * Limits CopyActivity to the system share sheet only.
@@ -13,7 +14,7 @@ import org.w3c.dom.Element
  * Does not touch ImageViewerActivity / PlayerActivity / other handlers.
  */
 @Suppress("unused")
-val limitCopyToShareMenuPatch = resourcePatch(
+val limitCopyToShareMenuPatch = patch(
     name = "Limit Copy to share menu",
     description = "Removes CopyActivity VIEW filters (open-with) while keeping " +
         "SEND filters so Copy remains in the system share menu.",

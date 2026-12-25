@@ -1,8 +1,9 @@
 package app.zee.patches.com.finch.finch
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 /**
  * Best-effort telemetry reduction for Finch.
  *
@@ -11,7 +12,7 @@ import app.morphe.patcher.patch.bytecodePatch
  * when fingerprints match.
  */
 @Suppress("unused")
-val disableTelemetryPatch = bytecodePatch(
+val disableTelemetryPatch = patch(
     name = "Disable telemetry",
     description = "Reduces Adjust / analytics style callbacks where possible. " +
         "Flutter Sentry/Amplitude may still run partially.",

@@ -2,8 +2,10 @@ package app.zee.patches.de.knowunity.app
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
 
 /**
  * Unlock Knowunity Pro / Max (Flutter + RevenueCat).
@@ -17,7 +19,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * some cloud features. Prefer local Pro gates for study tools.
  */
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium",
     description = "Unlocks Knowunity Pro (and optional Max flags) via local " +
         "isPro / isMax / RevenueCat isActive gates. Soft-success on 6.49.6.",

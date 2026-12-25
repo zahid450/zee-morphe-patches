@@ -3,10 +3,9 @@ package app.zee.patches.com.videoplayer.arcplayer
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-
+import app.morphe.patcher.patch.patch
 @Suppress("unused")
-val unlockPremiumPatch = bytecodePatch(
+val unlockPremiumPatch = patch(
     name = "Unlock Premium Features",
     description = "Unlocks Arc Player premium by forcing isPremiumUser to return true.",
     default = true

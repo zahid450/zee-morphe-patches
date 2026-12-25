@@ -1,10 +1,12 @@
 package app.zee.patches.com.whatsapp
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
 import org.w3c.dom.Element
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.document
 
 /**
  * Improve local / non-GMS backup friendliness for WhatsApp.
@@ -22,7 +24,7 @@ import org.w3c.dom.Element
  *  - Decrypt or merge cloud backups.
  */
 @Suppress("unused")
-val enableLocalBackupResourcePatch = resourcePatch(
+val enableLocalBackupResourcePatch = patch(
     name = "Enable local backup (manifest)",
     description = "Sets android:allowBackup=true so the package can participate in " +
         "device backup agents (Seedvault / adb). Does not implement Drive.",
@@ -44,7 +46,7 @@ val enableLocalBackupResourcePatch = resourcePatch(
 }
 
 @Suppress("unused")
-val enableLocalBackupBytecodePatch = bytecodePatch(
+val enableLocalBackupBytecodePatch = patch(
     name = "Enable local backup (gates)",
     description = "Soft-bypasses client gates that block local chat backup when " +
         "Google Drive / Play Services appear missing. Prefer offline Databases folder.",
