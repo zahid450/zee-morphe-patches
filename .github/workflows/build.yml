@@ -57,8 +57,9 @@ jobs:
 
       - name: Verify bundle has classes.dex and stage exact artifact
         run: |
-          ls -lh patches/build/libs/
-          python3 - <<'PYEOF'
+          ls -lh patches/build/libs/ > verify.log 2>&1 || true
+          set -o pipefail
+          python3 - <<'PYEOF' 2>&1 | tee -a verify.log || { echo "::error::$(tail -n 30 verify.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
           import zipfile, json, os, re, shutil, sys
           version = None
           for line in open('gradle.properties'):
