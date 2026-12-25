@@ -69,13 +69,13 @@ public final class ParallelDownload {
                 return;
             }
             String existing = getSwitchValue(commandLine, singleton, "enable-features");
-            if (existing != null && existing.contains("ParallelDownloading")) {
+            if (hasFeature(existing, "ParallelDownloading")) {
                 applied = true;
                 Log.i(TAG, "ParallelDownloading already in enable-features; left as-is");
                 return;
             }
             String disable = getSwitchValue(commandLine, singleton, "disable-features");
-            if (disable != null && disable.contains("ParallelDownloading")) {
+            if (hasFeature(disable, "ParallelDownloading")) {
                 Log.w(TAG, "ParallelDownloading also in disable-features; "
                         + "disable may win - check brave://flags");
             }
@@ -91,6 +91,15 @@ public final class ParallelDownload {
             // applied, so the second hook can still retry in-process.
             Log.w(TAG, "parallel downloading switch failed; continuing stock", error);
         }
+    }
+
+    /** Match comma-separated Chromium feature names exactly, ignoring whitespace. */
+    private static boolean hasFeature(String list, String feature) {
+        if (list == null || list.isEmpty()) return false;
+        for (String item : list.split(",", -1)) {
+            if (feature.equals(item.trim())) return true;
+        }
+        return false;
     }
 
     private static boolean isInitialized(Class<?> commandLine) throws Exception {
