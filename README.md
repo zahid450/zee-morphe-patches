@@ -41,7 +41,7 @@ This is an independent project. It is not affiliated with Morphe or any supporte
 
 <p align="center">
   <a href="https://morphe.software/add-source?github=zahid450/zee-morphe-patches&name=Zee%20Morphe%20Patches">
-    <img src="assets/add-to-morphe.svg" alt="Add Zee Morphe Patches to Morphe Manager" width="420">
+    <img src="assets/add-to-morphe.svg" alt="Add Zee Morphe Patches to Morphe Manager" width="560">
   </a>
 </p>
 
