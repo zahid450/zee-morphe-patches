@@ -7,9 +7,9 @@
 - `zahid-exr/src/` — Exp1 DelayedPrefTask runtime (latest surviving tree;
   not yet verified byte/behaviour-equal to shipped `zahid-exr.mpe`).
 
-These are retained for audit/manual rebuild. The Gradle build currently
-ships the prebuilt `e171.mpe` / `zahid-exr.mpe` from
-`patches/src/main/resources/extensions/` (see `PREBUILT.md`). They live
-outside `extensions/` because the Morphe Gradle plugin discovers every
-`extensions/*` directory as an extension module, and these trees are not
-standard modules (stub exclusion from dex is not wired yet).
+These are retained as canonical source for audit and reproducible builds.
+The e171 runtime is now built by the `extensions/e171` Gradle module. Its
+compile-only Chromium profile stubs are excluded from the runtime dex, and
+`AntiAdblock.java` is deliberately excluded from the module. The separate
+`zahid-exr` and `exp2b` extensions remain prebuilt resources pending their
+own source-build work (see `PREBUILT.md`).
