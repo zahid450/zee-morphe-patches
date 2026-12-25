@@ -322,6 +322,11 @@ public final class DelayedPrefTask2 implements Runnable {
         }
     }
 
+    private static boolean anyPending() {
+        for (boolean value : PENDING) if (value) return true;
+        return false;
+    }
+
     private static void clearPassActive() {
         synchronized (PENDING) { passActive = false; }
     }
