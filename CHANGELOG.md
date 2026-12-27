@@ -1,4 +1,4 @@
-## Unreleased — current `main` source update (25 December 2026)
+## Unreleased — current `main` source update (updated 27 December 2026)
 
 > **Status:** These changes are committed to `main` but are not yet included in a newly published release. The latest published release remains [v2.1.9](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.1.9). Do not treat the main-branch inventory below as the contents of the v2.1.9 download.
 
@@ -22,7 +22,7 @@
 - Enlarges and emphasizes the **Add to Morphe** button (`assets/add-to-morphe.svg`) and updates README presentation (`fa843c2`, `cdefe1f`).
 
 ### Verification recorded on latest main commit
-- Latest commit: [`cea14cb`](https://github.com/zahid450/zee-morphe-patches/commit/cea14cbaa28faef55cbcdfa97ccb14b86fe381fb).
+- Inventory verified again on 27 December 2026 against `patches-list.json`: 261 patches, 172 default ON. Documentation/presentation audit recorded in `docs/audit/PROFESSIONAL-AUDIT-2026-12-27.md` (branch, pending owner review).
 - GitHub Actions **Build patches bundle** and **Regression tests** completed successfully on the 261-patch main branch (`4e092d5` recorded `:patches:generatePatchesList`, `:patches:checkAndroidApi` and `:patches:buildAndroid` passing with 261 patches, 172 default ON, 34 universal patches and `classes.dex` present).
 - These are source/build/regression checks. They do **not** establish that every imported patch has been tested against its listed APK version or run successfully on a physical Android device. New and imported patches require patch-time and runtime validation before being described as fully verified or included in a release.
 
