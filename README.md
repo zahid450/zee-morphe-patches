@@ -140,7 +140,7 @@ The table below is calculated from the exact patch-list JSON produced by the v2.
 | 记账助手 | 1 | 1 | 0 |
 | Universal (not tied to one app) | 34 | 0 | 34 |
 
-Target versions are recorded per patch in the patch catalogue generated for the v2.2.0 bundle. Compatibility is fingerprint- and version-dependent: do not assume a patch supports an app version merely because the app appears here. Review the [v2.2.0 release notes](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.2.0) and test unfamiliar patch selections in a clone.
+Target versions are recorded in the patch definitions generated for the v2.2.0 bundle. Compatibility is fingerprint- and version-dependent: do not assume a patch supports an app version merely because the app appears here. Review the [v2.2.0 release notes](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.2.0) and test unfamiliar patch selections in a clone.
 
 ## Quick start
 
@@ -171,14 +171,13 @@ https://github.com/zahid450/zee-morphe-patches
 
 Verification is reported in separate stages so that a successful build is not confused with a successful runtime test.
 
-| Stage | v2.1.9 release record |
+| Stage | v2.2.0 release record |
 |---|---|
-| CI build | Successful; the release bundle was built by GitHub Actions |
-| Bundle structure | Checked for `classes.dex`, which Morphe Manager requires |
-| Published v2.1.9 inventory | 158 patches, 101 enabled by default; this is the released bundle, not the current main-branch source inventory |
-| Direct patch test | ADM 14.0.44 default test-patch applied 3 patches without `--force` |
-| Full target coverage | The same patch definitions were patch-time tested against the seven recorded stock targets during v1.2.0 validation |
-| Clone-device runtime test | Owner clone-device test reported before release on an arm64-v8a Android 16 device; ECH trace included `sni=encrypted`. This does not verify every app/selection at runtime |
+| CI build | Successful; [Build patches bundle #52837063136](https://github.com/zahid450/zee-morphe-patches/actions/runs/52837063136) |
+| Bundle structure | `classes.dex` present; e171 DEX audit passed |
+| Published inventory | 262 patches: 172 enabled by default, 90 disabled; 34 universal patches (all OFF) |
+| Regression checks | [Regression tests #52837063175](https://github.com/zahid450/zee-morphe-patches/actions/runs/52837063175) passed |
+| Runtime coverage | The release does not claim every patch has been patch-time or runtime-tested against every listed app version and device. The historical v2.1.9 clone-device report is not a v2.2.0 runtime test. |
 
 Runtime behaviour can vary with Android version, app build, device configuration and patch selection. Please report reproducible issues with the exact versions and logs.
 
@@ -213,7 +212,7 @@ The patch implementation is published in this repository. Some runtime extension
 | `extension-sources/` | Additional extension source material |
 | `bundles/` | Versioned integrated and historical `.mpp` bundles; only the asset attached to the latest GitHub release is the current download |
 | `tools/` | Archived one-off helper tools (e.g. Video Downloader dump/scan helpers), retained for reference; not wired into build or CI |
-| `patches-list.json` | Patch catalogue and defaults |
+| `patches-list.json` | Tracked catalogue snapshot (v2.1.9); CI regenerates the current patch catalogue when building a release |
 | `patches-bundle.json` | Morphe source metadata |
 | `PREBUILT.md` | Inventory of prebuilt runtime inputs |
 | `assets/` | README banner and Add-to-Morphe artwork |
