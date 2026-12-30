@@ -26,7 +26,12 @@ jobs:
           set -euo pipefail
           [ "$HEAD_BRANCH" = main ] || exit 0
           [ "$(git rev-parse HEAD)" = "$HEAD_SHA" ] || { echo 'Build SHA mismatch'; exit 1; }
-          VERSION="$(sed -nE 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*([^[:space:]]+).*$/\\1/p' gradle.properties | head -n1)"
+          CURRENT_MAIN_SHA="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          if [ "$CURRENT_MAIN_SHA" != "$HEAD_SHA" ]; then
+            echo "::notice::Skipping stale build $RUN_ID; main has advanced."
+            exit 0
+          fi
+          VERSION="$(awk -F= '/^[[:space:]]*version[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' gradle.properties)"
           TAG="v$VERSION"
           if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already exists; skipping"; exit 0; fi
           RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID")"
