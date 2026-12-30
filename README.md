@@ -211,6 +211,9 @@ The patch implementation is published in this repository. Some runtime extension
 | `patches-list.json` | Patch catalogue and defaults |
 | `patches-bundle.json` | Morphe source metadata |
 | `PREBUILT.md` | Inventory of prebuilt runtime inputs |
+| `assets/` | README banner and Add-to-Morphe artwork |
+| `docs/` | Release guide, runtime test matrix and audit notes |
+| `tests/` | Regression fixtures run in CI |
 
 ## Support and contributing
 
@@ -230,4 +233,4 @@ The repository is licensed under [GNU GPL-3.0](LICENSE). Third-party components 
 
 ## Disclaimer
 
-Use patches only on apps and devices you are authorised to modify. Patching can affect stability, app data, signatures and compatibility. The project is provided without warranty and is not endorsed by the developers of Morphe, Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper or Video Downloader.
+Use patches only on apps and devices you are authorised to modify. Patching can affect stability, app data, signatures and compatibility. The project is provided without warranty and is not endorsed by Morphe or by the developers of any supported app.
