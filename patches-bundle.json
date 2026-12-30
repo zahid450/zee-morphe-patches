@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T15:54:15Z",
-  "description": "# Zee Morphe Patches v2.1.9\n\nOne integrated bundle (158 patches, 101 default ON; Brave-compatible 70/57) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader. Finalized PR #10 repairs, defaults cleanup and source-built e171 runtime (PR #16) on main. Internal Anti-Adblock Wall Off patch removed (owner decision); Brave native Shields stay. Disable Google Safe Browsing in WebView default ON. Owner clone-device test reported; ECH trace included sni=encrypted.",
-  "download_url": "https://github.com/zahid450/zee-morphe-patches/releases/download/v2.1.9/patches-2.1.9.mpp",
+  "created_at": "2026-12-30T20:51:17Z",
+  "description": "# Zee Morphe Patches v2.2.0\n\nOne integrated Morphe Manager bundle with 262 patches (172 enabled by default, 90 disabled), including 34 universal patches (all OFF), across 65 app labels and 61 Android package IDs. Includes browser, downloader, media, messaging and productivity app patches. Built by GitHub Actions from the main source; the bundle contains classes.dex and the e171 DEX audit passed. Compatibility is version-specific, and a successful build does not mean every patch has been runtime-tested on every device. Check the README and release notes before patching.",
+  "download_url": "https://github.com/zahid450/zee-morphe-patches/releases/download/v2.2.0/patches-2.2.0.mpp",
   "signature_download_url": "",
-  "version": "2.1.9"
+  "version": "2.2.0"
 }
