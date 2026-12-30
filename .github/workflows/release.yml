@@ -4,27 +4,36 @@ on:
     workflows: ["Build patches bundle"]
     types: [completed]
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (must match gradle.properties)
+        required: true
+      run_id:
+        description: Successful Build patches bundle workflow run ID for this source commit
+        required: true
 permissions:
   actions: read
   contents: write
 jobs:
   release:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
       - name: Verify and publish the exact CI artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          [ "$HEAD_BRANCH" = main ] || exit 0
+          [ "$HEAD_BRANCH" = main ] || { echo 'Release is restricted to main'; exit 1; }
           [ "$(git rev-parse HEAD)" = "$HEAD_SHA" ] || { echo 'Build SHA mismatch'; exit 1; }
           CURRENT_MAIN_SHA="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
           if [ "$CURRENT_MAIN_SHA" != "$HEAD_SHA" ]; then
@@ -32,11 +41,17 @@ jobs:
             exit 0
           fi
           VERSION="$(awk -F= '/^[[:space:]]*version[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' gradle.properties)"
-          TAG="v$VERSION"
+          if [ -n "$INPUT_TAG" ]; then TAG="$INPUT_TAG"; else TAG="v$VERSION"; fi
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
+            echo "::error::Invalid release tag format: $TAG"
+            exit 1
+          fi
+          [ "$TAG" = "v$VERSION" ] || { echo 'Release tag does not match gradle.properties'; exit 1; }
           if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already exists; skipping"; exit 0; fi
           RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID")"
           [ "$(jq -r .name <<< "$RUN")" = 'Build patches bundle' ] || exit 1
           [ "$(jq -r .conclusion <<< "$RUN")" = success ] || exit 1
+          [ "$(jq -r .head_sha <<< "$RUN")" = "$HEAD_SHA" ] || { echo 'Run SHA mismatch'; exit 1; }
           ART="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" | jq -c '[.artifacts[] | select(.name=="zee-morphe-patches-mpp" and .expired==false)] | first // empty')"
           [ -n "$ART" ] || { echo 'Build artifact missing'; exit 1; }
           AID="$(jq -r .id <<< "$ART")"
