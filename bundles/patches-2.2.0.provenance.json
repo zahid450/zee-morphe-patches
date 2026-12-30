@@ -1,0 +1,13 @@
+{
+  "version": "2.2.0",
+  "mpp_sha256": "c5c3e0ab2563657b27937e27d1e1a231c1dd4bc0e8256cf7ddb4c6dee45d9825",
+  "mpp_size": 4442390,
+  "ci_run_id": 52837063136,
+  "head_sha": "c745e9e424b655db7249a30dd9109e29e0468c2f",
+  "artifact_id": 18275877795,
+  "artifact_name": "zee-morphe-patches-mpp",
+  "artifact_sha256": "755a9e57df7da6cec773d61061f66172843a6c341c3ee12deb5e706898fa98ac",
+  "classes_dex_present": true,
+  "patch_count": 262,
+  "default_on_count": 172
+}
