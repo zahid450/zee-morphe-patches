@@ -1,4 +1,5 @@
 name: Release bundles
+
 on:
   workflow_run:
     workflows: ["Build patches bundle"]
@@ -12,19 +13,38 @@ on:
       run_id:
         description: Successful Build patches bundle workflow run ID for this source commit
         required: true
+
+# The workflow_run trigger is a privileged boundary. Keep its default token
+# read-only and grant write access only to the publishing job after source-run
+# validation. Fork PR builds are never eligible release inputs.
 permissions:
   actions: read
-  contents: write
+  contents: read
+
 jobs:
   release:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: >-
+      ${{
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+        (
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == github.repository
+        )
+      }}
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout exact source commit
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
-      - name: Verify and publish the exact CI artifact
+
+      - name: Verify trusted successful build run
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
@@ -33,13 +53,23 @@ jobs:
           INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          [ "$HEAD_BRANCH" = main ] || { echo 'Release is restricted to main'; exit 1; }
-          [ "$(git rev-parse HEAD)" = "$HEAD_SHA" ] || { echo 'Build SHA mismatch'; exit 1; }
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::Build run ID must be numeric."; exit 1; }
+          [ "$HEAD_BRANCH" = "main" ] || { echo "::error::Release is restricted to main."; exit 1; }
+          [ "$(git rev-parse HEAD)" = "$HEAD_SHA" ] || { echo "::error::Checkout SHA does not match build source."; exit 1; }
+
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$RUNNER_TEMP/build-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml" > "$RUNNER_TEMP/build-workflow.json"
+          python3 scripts/validate_release_run.py \
+            --run-json "$RUNNER_TEMP/build-run.json" \
+            --workflow-json "$RUNNER_TEMP/build-workflow.json" \
+            --repository "$GITHUB_REPOSITORY" \
+            --head-sha "$HEAD_SHA" \
+            --head-branch "$HEAD_BRANCH"
+
           CURRENT_MAIN_SHA="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
           if [ "$CURRENT_MAIN_SHA" != "$HEAD_SHA" ]; then
-            # The build job may have pushed only its generated catalogue using
-            # GITHUB_TOKEN. Accept that metadata-only advance, but never publish
-            # an artifact after source, workflow or documentation changes.
+            # The catalogue sync job may advance main by patches-list.json only.
+            # Never publish an artifact after any source/workflow/docs change.
             git fetch origin main
             ADVANCE_FILES="$(git diff --name-only "$HEAD_SHA" origin/main)"
             if [ "$ADVANCE_FILES" = "patches-list.json" ]; then
@@ -50,26 +80,32 @@ jobs:
               exit 0
             fi
           fi
+
           VERSION="$(awk -F= '/^[[:space:]]*version[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' gradle.properties)"
           if [ -n "$INPUT_TAG" ]; then TAG="$INPUT_TAG"; else TAG="v$VERSION"; fi
           if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
             echo "::error::Invalid release tag format: $TAG"
             exit 1
           fi
-          [ "$TAG" = "v$VERSION" ] || { echo 'Release tag does not match gradle.properties'; exit 1; }
+          [ "$TAG" = "v$VERSION" ] || { echo "::error::Release tag does not match gradle.properties."; exit 1; }
           if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already exists; skipping"; exit 0; fi
-          RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID")"
-          [ "$(jq -r .name <<< "$RUN")" = 'Build patches bundle' ] || exit 1
-          [ "$(jq -r .conclusion <<< "$RUN")" = success ] || exit 1
-          [ "$(jq -r .head_sha <<< "$RUN")" = "$HEAD_SHA" ] || { echo 'Run SHA mismatch'; exit 1; }
-          ART="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" | jq -c '[.artifacts[] | select(.name=="zee-morphe-patches-mpp" and .expired==false)] | first // empty')"
-          [ -n "$ART" ] || { echo 'Build artifact missing'; exit 1; }
+
+          ARTS="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" | jq -c '[.artifacts[] | select(.name=="zee-morphe-patches-mpp" and .expired==false)]')"
+          ART_COUNT="$(jq 'length' <<< "$ARTS")"
+          [ "$ART_COUNT" -eq 1 ] || { echo "::error::Expected exactly one unexpired build artifact; found $ART_COUNT."; exit 1; }
+          ART="$(jq -c '.[0]' <<< "$ARTS")"
           AID="$(jq -r .id <<< "$ART")"
           DIGEST="$(jq -r '(.digest // "") | sub("^sha256:"; "")' <<< "$ART")"
           ZIP="$RUNNER_TEMP/build.zip"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" > "$ZIP"
           ASHA="$(sha256sum "$ZIP" | cut -d' ' -f1)"
-          [ -z "$DIGEST" ] || [ "$DIGEST" = "$ASHA" ] || { echo 'Artifact digest mismatch'; exit 1; }
+          python3 - "$DIGEST" "$ASHA" <<'PY'
+          import sys
+          from scripts.validate_release_run import validate_artifact_digest
+          validate_artifact_digest(sys.argv[1], sys.argv[2])
+          print("GitHub artifact SHA-256 verified.")
+          PY
+
           export VERSION RUN_ID HEAD_SHA AID ASHA ZIP
           python3 - <<'PY'
           import hashlib, io, json, os, zipfile
@@ -95,10 +131,7 @@ jobs:
           universal=int(stats['universal_count'])
           app_label_count=int(stats['app_label_count'])
           package_id_count=int(stats['package_id_count'])
-          # Keep the checked-in source catalogue byte-for-byte identical to the
-          # catalogue bundled beside this exact CI-built .mpp artifact.
           Path('patches-list.json').write_bytes(list_bytes)
-          # Regenerate and validate every release-facing Morphe source field.
           manifest_path=Path('patches-bundle.json')
           manifest=json.loads(manifest_path.read_text())
           manifest=update_manifest(manifest, v, os.environ['GITHUB_REPOSITORY'], stats)
@@ -124,6 +157,7 @@ jobs:
           (d/f'{name}.sha256').write_text(f'{sha}  {name}'+chr(10))
           print(f'{name}: {len(bundle)} bytes; SHA-256 {sha}; {patch_count} patches; {on} ON / {off} OFF; {universal} universal OFF')
           PY
+
           ASSET="bundles/releases/patches-$VERSION.mpp"
           PROV="bundles/releases/patches-$VERSION.provenance.json"
           SUM="$ASSET.sha256"

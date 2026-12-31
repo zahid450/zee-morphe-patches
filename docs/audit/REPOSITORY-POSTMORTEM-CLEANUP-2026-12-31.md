@@ -108,3 +108,28 @@ Suggested topics: `android`, `morphe`, `morphe-patches`, `kotlin`, `android-cust
 ## Review gate
 
 This branch is intended for review and CI validation. It does not merge itself into `main`. Review the resulting PR and green workflow checks before merging.
+
+
+## Follow-up security review — release workflow boundary (31 December 2026)
+
+PR #20 was merged to `main` by the repository owner at merge commit `d24ae0b621e22907017e02e8497ff1cd8dae8d6f`. Its PR-head Build patches bundle and Regression tests workflows both completed successfully. The subsequent main-branch build was still running when this follow-up review began.
+
+The next review package is isolated on branch `security/release-workflow-boundary` and is intended for PR review; its changes are not active on `main` until merged.
+
+### Release-source validation changes proposed
+
+- Workflow-level permissions are reduced to `actions: read` and `contents: read`; only the `release` job requests `contents: write`.
+- The job condition accepts automatic runs only from a successful `main` build whose head repository is this repository. Manual release dispatch is accepted only from the `main` ref.
+- A new `scripts/validate_release_run.py` checks the GitHub API metadata for the selected run and configured build workflow: workflow ID, name, path and active state; allowed event (`push` or `workflow_dispatch`); completed-success status; `main` branch; exact source SHA; and both repository identities.
+- The run ID is validated as numeric before it is used in an API path.
+- Artifact selection requires exactly one unexpired `zee-morphe-patches-mpp` artifact rather than silently selecting the first match. The API-provided SHA-256 must be present, well-formed and equal the downloaded artifact hash; missing or mismatched digests fail closed.
+- Unit tests cover accepted push/manual runs and rejection of pull-request runs, fork sources, wrong workflow identity/path, inactive workflows, unsuccessful or incomplete runs, wrong branch/SHA/repository, invalid metadata and missing/malformed/mismatched artifact digests.
+- Release instructions document the validation boundary and job-scoped permissions.
+
+### Remaining repository-level control
+
+The GitHub branch endpoint reported that `main` is not protected and has no required status checks configured. This follow-up does not attempt to change repository administration settings. After the workflow PR is reviewed, configure a repository ruleset or branch protection requiring pull requests and the relevant CI checks, while blocking force pushes and branch deletion. Confirm the exact required check names from actual workflow runs before enabling them.
+
+### Review state and scope
+
+The release-workflow changes remain pending CI and human review in the follow-up branch. They do not modify Kotlin patch sources, compatibility fingerprints, defaults, the v2.2.0 bundle, release tags or published assets. No release is created or replaced by this review package.
