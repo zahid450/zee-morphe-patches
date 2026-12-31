@@ -29,7 +29,7 @@ Before saving, confirm the check names in the ruleset selector against the curre
 - Keep the **Allow GitHub Actions to create and approve pull requests** setting disabled unless a reviewed workflow specifically needs it. Dependabot does not require that setting to open its normal dependency PRs.
 - Under **Settings → Code security and analysis**, enable Dependabot alerts and Dependabot security updates where available.
 - The repository now includes `.github/dependabot.yml` for weekly GitHub Actions and Gradle version-update PRs. Review those PRs normally; do not enable automatic merging for patch-source or release-workflow dependencies.
-
+- Gradle dependency verification is active through `gradle/verification-metadata.xml`. See [DEPENDENCY-VERIFICATION.md](DEPENDENCY-VERIFICATION.md) for the baseline's integrity limits and the reviewed update procedure.
 
 ## Code scanning
 

@@ -1,0 +1,35 @@
+name: Dependency verification candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-candidate:
+    name: Generate checksum candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          problem-matcher: true
+
+      # Candidate only: review new coordinates and checksums before updating the tracked file.
+      - name: Generate SHA-256 verification metadata
+        run: ./gradlew --write-verification-metadata sha256 :patches:generatePatchesList --no-daemon --console=plain
+
+      - name: Upload candidate metadata
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verification-metadata-candidate
+          path: gradle/verification-metadata.xml
+          if-no-files-found: error
+          retention-days: 7
