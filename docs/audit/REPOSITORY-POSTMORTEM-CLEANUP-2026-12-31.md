@@ -38,6 +38,20 @@ As a result, the release was correct but the browsable source catalogue was not 
 
 When the branch is merged, the first main build refreshes the stale root catalogue. The build job's `GITHUB_TOKEN` push does not itself trigger another workflow run, so the matching `workflow_run` release job explicitly accepts a `main` advance only when the sole changed path is `patches-list.json`, then fast-forwards to that metadata commit and continues with the original verified artifact. Any source, workflow or documentation change makes the build stale and causes it to be skipped. Because v2.2.0 already exists, this catalogue refresh does not create or replace a release.
 
+### Follow-up workflow hardening
+
+The follow-up review identified that the catalogue write-back originally ran before the .mpp bundle had passed its structural gate and been uploaded. It now runs only after the verified bundle artifact upload succeeds.
+
+- Builds for the same Git ref are serialized. A newer pending main build supersedes an older pending snapshot; running builds still use a non-force push.
+- Before synchronizing, the build compares the triggering commit with the latest origin/main. It only accepts a catalogue-only advance. If source, workflow or documentation files advanced, the older build skips synchronization so a newer main build can publish the correct snapshot.
+- If a concurrent build has already pushed the exact same catalogue, the losing push verifies that the remote catalogue is byte-identical and exits successfully. It never force-pushes over main.
+- A shared Python validator runs before bundle creation and again against the exact release artifact. It checks catalogue version, non-empty patch inventory, patch names, boolean defaults, compatibility metadata and package IDs. It explicitly rejects any universal patch whose default is ON; null and empty compatibility arrays are both treated as universal.
+- The regression workflow now runs unit tests for the validator, including positive inventory counts, universal-default rejection, malformed defaults, version mismatch, missing package IDs and manifest consistency.
+- Release metadata is regenerated through the same tested validator. The Morphe manifest's version, download URL and inventory description are checked; provenance now records default ON/OFF counts, universal count, app-label/package-ID coverage and the generated catalogue SHA-256 alongside the bundle and artifact hashes.
+- The release push is non-force. If main advances while release metadata is being committed, publishing stops before creating the release tag so the latest build can be reviewed and retried safely.
+
+These controls improve build/release integrity. They do not replace list-patches, patch-time tests against stock APKs or device runtime testing.
+
 ### Clear bundle organization
 
 The archive is organized as:
