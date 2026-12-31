@@ -1,6 +1,6 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.1.9",
+  "NOTE": "Do NOT manually edit this generated file. It is produced by \"./gradlew :patches:generatePatchesList\" from the patch source. When patch compatibility, target versions, names, defaults, or options change, regenerate it and review the result. Before publishing a release, keep this file, patches-bundle.json, the Gradle project version, and the exact .mpp bundle in sync. The main-branch build workflow commits the generated catalogue when it changes. The release workflow also synchronizes this exact artifact catalogue and Morphe source metadata with the versioned bundle before publishing.",
+  "version": "2.2.0",
   "patches": [
     {
       "name": "ADM: Disable ads",
@@ -3296,6 +3296,33 @@
             },
             {
               "version": "3.72.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "DramaBox 7.4.1 API Audit",
+      "description": "Checks exact 7.4.1 method descriptors without changing app behavior.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.storymatrix.drama",
+          "name": "DramaBox 7.4.1 API Audit",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E91E63",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.4.1",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
