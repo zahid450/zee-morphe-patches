@@ -37,8 +37,18 @@ jobs:
           [ "$(git rev-parse HEAD)" = "$HEAD_SHA" ] || { echo 'Build SHA mismatch'; exit 1; }
           CURRENT_MAIN_SHA="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
           if [ "$CURRENT_MAIN_SHA" != "$HEAD_SHA" ]; then
-            echo "::notice::Skipping stale build $RUN_ID; main has advanced."
-            exit 0
+            # The build job may have pushed only its generated catalogue using
+            # GITHUB_TOKEN. Accept that metadata-only advance, but never publish
+            # an artifact after source, workflow or documentation changes.
+            git fetch origin main
+            ADVANCE_FILES="$(git diff --name-only "$HEAD_SHA" origin/main)"
+            if [ "$ADVANCE_FILES" = "patches-list.json" ]; then
+              git merge --ff-only origin/main
+              echo "::notice::Accepted catalogue-only main advance for build $RUN_ID."
+            else
+              echo "::notice::Skipping stale build $RUN_ID; main changed outside patches-list.json."
+              exit 0
+            fi
           fi
           VERSION="$(awk -F= '/^[[:space:]]*version[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' gradle.properties)"
           if [ -n "$INPUT_TAG" ]; then TAG="$INPUT_TAG"; else TAG="v$VERSION"; fi

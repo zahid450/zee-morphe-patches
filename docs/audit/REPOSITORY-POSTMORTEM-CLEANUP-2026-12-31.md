@@ -36,7 +36,7 @@ As a result, the release was correct but the browsable source catalogue was not 
 - The release workflow also regenerates `patches-bundle.json` version, download URL and inventory summary from that verified artifact.
 - The generator's note and the release guide now describe the actual synchronization process.
 
-When the branch is merged, the first main build will refresh the stale root catalogue. That build's release job is expected to be skipped as stale because its catalogue-sync commit advances `main`; the follow-up build runs against the new head and proceeds through the normal release guard. Because v2.2.0 already exists, this does not create or replace a release.
+When the branch is merged, the first main build refreshes the stale root catalogue. The build job's `GITHUB_TOKEN` push does not itself trigger another workflow run, so the matching `workflow_run` release job explicitly accepts a `main` advance only when the sole changed path is `patches-list.json`, then fast-forwards to that metadata commit and continues with the original verified artifact. Any source, workflow or documentation change makes the build stale and causes it to be skipped. Because v2.2.0 already exists, this catalogue refresh does not create or replace a release.
 
 ### Clear bundle organization
 
