@@ -74,6 +74,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, io, json, os, zipfile
           from pathlib import Path
+          from scripts.validate_patch_catalogue import update_manifest, validate_catalogue
           v=os.environ['VERSION']
           name=f'patches-{v}.mpp'
           with zipfile.ZipFile(os.environ['ZIP']) as z:
@@ -84,39 +85,25 @@ jobs:
               list_bytes=z.read(p[0])
               data=json.loads(list_bytes)
               bundle=z.read(m[0])
-          if data.get('version') != v:
-              raise SystemExit('Patch-list version mismatch')
+          stats=validate_catalogue(data, expected_version=v)
           with zipfile.ZipFile(io.BytesIO(bundle)) as z:
               if 'classes.dex' not in z.namelist():
                   raise SystemExit('Missing classes.dex')
-          patches=data.get('patches', [])
-          if not patches:
-              raise SystemExit('Generated patch catalogue is empty')
-          on=sum(x.get('default') is True for x in patches)
-          off=len(patches)-on
-          universal=sum(not x.get('compatiblePackages') for x in patches)
-          app_labels={c.get('name') for x in patches for c in (x.get('compatiblePackages') or []) if c.get('name')}
-          package_ids={c.get('packageName') for x in patches for c in (x.get('compatiblePackages') or []) if c.get('packageName')}
-          if universal > len(patches):
-              raise SystemExit('Invalid universal-patch count')
+          patch_count=int(stats['patch_count'])
+          on=int(stats['default_on_count'])
+          off=int(stats['default_off_count'])
+          universal=int(stats['universal_count'])
+          app_label_count=int(stats['app_label_count'])
+          package_id_count=int(stats['package_id_count'])
           # Keep the checked-in source catalogue byte-for-byte identical to the
           # catalogue bundled beside this exact CI-built .mpp artifact.
           Path('patches-list.json').write_bytes(list_bytes)
-          # Keep the Morphe source metadata aligned with the verified artifact.
+          # Regenerate and validate every release-facing Morphe source field.
           manifest_path=Path('patches-bundle.json')
           manifest=json.loads(manifest_path.read_text())
-          manifest['version']=v
-          manifest['download_url']=f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/releases/download/v{v}/{name}'
-          manifest['description']=(
-              f'# Zee Morphe Patches v{v}\n\n'
-              f'One integrated Morphe Manager bundle with {len(patches)} patches '
-              f'({on} enabled by default, {off} disabled), including {universal} universal patches (all OFF), '
-              f'across {len(app_labels)} app labels and {len(package_ids)} Android package IDs. '
-              'Includes browser, downloader, media, messaging, utility and productivity app patches. '
-              'Built by GitHub Actions; classes.dex and the e171 DEX audit passed. '
-              'Compatibility is version-specific; a successful build does not mean every patch has been runtime-tested.'
-          )
+          manifest=update_manifest(manifest, v, os.environ['GITHUB_REPOSITORY'], stats)
           manifest_path.write_text(json.dumps(manifest, indent=2) + chr(10))
+          patches_list_sha256=hashlib.sha256(list_bytes).hexdigest()
           sha=hashlib.sha256(bundle).hexdigest()
           d=Path('bundles/releases')
           d.mkdir(parents=True, exist_ok=True)
@@ -127,12 +114,15 @@ jobs:
               'artifact_id':int(os.environ['AID']),
               'artifact_name':'zee-morphe-patches-mpp',
               'artifact_sha256':os.environ['ASHA'],
-              'classes_dex_present':True, 'patch_count':len(patches),
-              'default_on_count':on
+              'classes_dex_present':True, 'patch_count':patch_count,
+              'default_on_count':on, 'default_off_count':off,
+              'universal_count':universal, 'app_label_count':app_label_count,
+              'package_id_count':package_id_count,
+              'patches_list_sha256':patches_list_sha256
           }
           (d/f'patches-{v}.provenance.json').write_text(json.dumps(prov,indent=2)+chr(10))
           (d/f'{name}.sha256').write_text(f'{sha}  {name}'+chr(10))
-          print(f'{name}: {len(bundle)} bytes; SHA-256 {sha}; {len(patches)} patches; {on} default ON')
+          print(f'{name}: {len(bundle)} bytes; SHA-256 {sha}; {patch_count} patches; {on} ON / {off} OFF; {universal} universal OFF')
           PY
           ASSET="bundles/releases/patches-$VERSION.mpp"
           PROV="bundles/releases/patches-$VERSION.provenance.json"
@@ -142,21 +132,31 @@ jobs:
           git add "$ASSET" "$PROV" "$SUM" patches-list.json patches-bundle.json
           if ! git diff --cached --quiet; then
             git commit -m "release: publish $TAG bundle and provenance"
-            git push origin HEAD:main
+            if ! git push origin HEAD:main; then
+              echo "::error::main advanced while release metadata was being committed. No release tag was created; rerun after the latest main build."
+              exit 1
+            fi
           fi
           RC="$(git rev-parse HEAD)"
           COUNT="$(jq -r .patch_count "$PROV")"
           ON="$(jq -r .default_on_count "$PROV")"
-          OFF="$((COUNT-ON))"
+          OFF="$(jq -r .default_off_count "$PROV")"
+          UNIVERSAL="$(jq -r .universal_count "$PROV")"
+          APP_LABELS="$(jq -r .app_label_count "$PROV")"
+          PACKAGE_IDS="$(jq -r .package_id_count "$PROV")"
           SHA="$(sha256sum "$ASSET" | cut -d' ' -f1)"
+          CATALOGUE_SHA="$(jq -r .patches_list_sha256 "$PROV")"
           cat > "$RUNNER_TEMP/notes.md" <<EOF
           ## Zee Morphe Patches $TAG
 
           - Integrated bundle: $(basename "$ASSET")
           - Inventory: **$COUNT** patches (**$ON** default ON, **$OFF** default OFF).
+          - Universal patches: **$UNIVERSAL**, all default OFF.
+          - Coverage: **$APP_LABELS** app labels across **$PACKAGE_IDS** Android package IDs.
           - CI source commit: $HEAD_SHA (run #$RUN_ID).
           - classes.dex present; e171 DEX audit passed in CI.
           - Bundle SHA-256: $SHA
+          - Generated catalogue SHA-256: $CATALOGUE_SHA
           - Provenance and checksum are attached and committed under bundles/releases/.
 
           A successful build does not mean every patch has been runtime-tested on every app version or device.
