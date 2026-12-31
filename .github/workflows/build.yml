@@ -11,6 +11,12 @@
 # classes.dex gate before upload.
 name: Build patches bundle
 
+# Serialize builds per ref. A newer main commit supersedes an older pending build;
+# a running build uses a non-force catalogue push and refuses to publish stale data.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches: [main, dev]
