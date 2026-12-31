@@ -6,7 +6,7 @@ This repository publishes one integrated Morphe bundle per release. The source c
 
 1. Confirm the intended target app versions and patch defaults.
 2. Update the project version in `gradle.properties`.
-3. Do not hand-edit `patches-list.json`; the build generates it from source. The shared validator checks version, patch shape, default flags, universal-patch defaults and app/package metadata before the bundle build proceeds. After the verified bundle artifact is uploaded, main-branch CI commits the generated catalogue when changed. Pull-request builds never write back to the repository.
+3. Do not hand-edit `patches-list.json`; the build generates it from source. The shared validator checks version, patch shape, default flags, universal-patch defaults and app/package metadata before the bundle build proceeds. After the verified bundle artifact is uploaded, a separate main-only sync job downloads that exact artifact and commits the generated catalogue when changed. The build job has read-only repository permission; only the sync job receives contents-write permission. Pull-request builds never write back to the repository.
 4. Update `CHANGELOG.md` with user-visible changes and known limitations.
 
 ## Build and verify
@@ -38,4 +38,4 @@ Use precise labels in release notes:
 - **Patch-time verified:** Morphe accepted the bundle and applied patches to the stated stock APK versions.
 - **Device runtime verified:** the patched app was installed and exercised on the stated device / Android version.
 
-Always disclose pending tests, unsupported versions, prebuilt runtime inputs and known limitations. Never imply that every patch is enabled by default or that every target app was runtime-tested unless the evidence says so. Build runs for the same ref are serialized; catalogue synchronization uses a non-force push and will skip stale source snapshots rather than overwrite a newer main branch.
+Always disclose pending tests, unsupported versions, prebuilt runtime inputs and known limitations. Never imply that every patch is enabled by default or that every target app was runtime-tested unless the evidence says so. Build runs for the same ref are serialized; catalogue synchronization runs in a separate, least-privilege job, uses a non-force push and skips stale source snapshots rather than overwriting a newer main branch.
