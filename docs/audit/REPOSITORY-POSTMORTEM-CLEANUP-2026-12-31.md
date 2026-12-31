@@ -114,9 +114,9 @@ This branch is intended for review and CI validation. It does not merge itself i
 
 PR #20 was merged to `main` by the repository owner at merge commit `d24ae0b621e22907017e02e8497ff1cd8dae8d6f`. Its PR-head Build patches bundle and Regression tests workflows both completed successfully. The subsequent main-branch build was still running when this follow-up review began.
 
-The next review package is isolated on branch `security/release-workflow-boundary` and is intended for PR review; its changes are not active on `main` until merged.
+PR #21, `security: harden release workflow source validation`, was merged to `main` at `651956df8a148f17df230d9d44306ce592636dd3` on 31 December 2026. Its release-source validation and job-scoped permissions are active on `main`.
 
-### Release-source validation changes proposed
+### Release-source validation changes merged in PR #21
 
 - Workflow-level permissions are reduced to `actions: read` and `contents: read`; only the `release` job requests `contents: write`.
 - The job condition accepts automatic runs only from a successful `main` build whose head repository is this repository. Manual release dispatch is accepted only from the `main` ref.
@@ -130,16 +130,16 @@ The next review package is isolated on branch `security/release-workflow-boundar
 
 The GitHub branch endpoint reported that `main` is not protected and has no required status checks configured. This follow-up does not attempt to change repository administration settings. After the workflow PR is reviewed, configure a repository ruleset or branch protection requiring pull requests and the relevant CI checks, while blocking force pushes and branch deletion. Confirm the exact required check names from actual workflow runs before enabling them.
 
-### Review state and scope
+### PR #21 verification and scope
 
-The release-workflow changes remain pending CI and human review in the follow-up branch. They do not modify Kotlin patch sources, compatibility fingerprints, defaults, the v2.2.0 bundle, release tags or published assets. No release is created or replaced by this review package.
+PR #21's latest commit completed both Build patches bundle and Regression tests successfully before merge. The release-workflow validation is active on `main`. It did not modify Kotlin patch sources, compatibility fingerprints, defaults, the v2.2.0 bundle, release tags or published assets. No release was created or replaced.
 
 
 ## Workflow dependency pinning and visual presentation review — 31 December 2026
 
 ### Immutable GitHub Actions references
 
-The follow-up PR pins every external Marketplace action reference in all three workflows to a full 40-character commit SHA. The selected upstream release tags were checked against GitHub's tag refs, and each resolved commit reports a valid GitHub signature:
+The action-pin follow-up branch `security/release-workflow-boundary` pins every external Marketplace action reference in all three workflows to a full 40-character commit SHA. These pin changes are separate from merged PR #21 and are not yet active on `main`. The selected upstream release tags were checked against GitHub's tag refs, and each resolved commit reports a valid GitHub signature:
 
 | Action | Release | Commit SHA |
 |---|---|---|
@@ -158,3 +158,12 @@ The visual redesign is already implemented on `main`; this review found no missi
 ### Scope
 
 These additions are workflow supply-chain and documentation hardening only. No Kotlin patch source, compatibility fingerprint, target version, default, hook, v2.2.0 bundle, release tag or published release asset is modified.
+
+
+### Dependency update automation
+
+A Dependabot configuration is included in the action-pin follow-up to propose weekly updates for GitHub Actions and Gradle dependencies. Its update PRs remain subject to the repository's normal CI and human review; Dependabot does not publish releases or merge updates automatically.
+
+### Main branch protection still requires owner settings
+
+At the latest repository review, GitHub reported that the `main` branch had no branch protection or required status checks configured. The connected GitHub integration can read this setting but does not expose the repository-administration write permission needed to change it. The repository owner should enable a ruleset requiring pull requests, require the Build patches bundle and Regression tests checks, and block force pushes and branch deletion. Confirm the exact check names on the current PR before selecting them in Settings.
