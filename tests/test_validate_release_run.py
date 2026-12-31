@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.validate_release_run import validate_release_run
+from scripts.validate_release_run import validate_artifact_digest, validate_release_run
 
 
 def valid_metadata(event="push"):
@@ -146,6 +146,23 @@ class ReleaseRunValidationTests(unittest.TestCase):
                 [], {}, repository="owner/repo",
                 head_sha="a" * 40, head_branch="main",
             )
+
+
+    def test_accepts_matching_artifact_digest(self):
+        digest = "c" * 64
+        self.assertEqual(validate_artifact_digest(digest, digest), digest)
+
+    def test_rejects_missing_artifact_digest(self):
+        with self.assertRaisesRegex(ValueError, "API-provided"):
+            validate_artifact_digest("", "c" * 64)
+
+    def test_rejects_malformed_artifact_digest(self):
+        with self.assertRaisesRegex(ValueError, "valid lowercase SHA-256"):
+            validate_artifact_digest("z" * 64, "c" * 64)
+
+    def test_rejects_artifact_digest_mismatch(self):
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            validate_artifact_digest("c" * 64, "d" * 64)
 
 
 if __name__ == "__main__":
