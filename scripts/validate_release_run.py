@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +68,18 @@ def validate_release_run(
         "head_sha": head_sha,
         "run_id": str(run.get("id", "")),
     }
+
+
+
+def validate_artifact_digest(expected_digest: str, actual_digest: str) -> str:
+    """Require an API-provided SHA-256 digest and match it to downloaded bytes."""
+    if not isinstance(expected_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_digest):
+        raise ValueError("Artifact metadata must include a valid lowercase SHA-256 digest.")
+    if not isinstance(actual_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", actual_digest):
+        raise ValueError("Downloaded artifact hash is not a valid lowercase SHA-256 digest.")
+    if expected_digest != actual_digest:
+        raise ValueError("Downloaded artifact SHA-256 does not match GitHub artifact metadata.")
+    return actual_digest
 
 
 def main() -> int:
