@@ -119,18 +119,24 @@ def package_abi_evidence(package_path: Path) -> dict[str, Any]:
 
 
 def target_matches(target: dict[str, Any], identity: dict[str, str]) -> bool:
+    # A declared version name and ARM64 build code are a single compatibility
+    # identity: matching only one must never admit a different build.
+    target_version = target.get("version")
     version_match = (
-        bool(target.get("version"))
-        and str(target["version"]) == identity["version_name"]
+        not target_version or str(target_version) == identity["version_name"]
     )
     codes = target.get("versionCodes") or {}
-    arm64_code = codes.get("ARM64_V8A")
-    if arm64_code is not None:
-        code_match = str(arm64_code) == identity["version_code"]
+    if codes:
+        # This campaign verifies the ARM64_V8A target specifically. Do not
+        # silently fall back to a 32-bit or x86 build code when ARM64 is absent.
+        arm64_code = codes.get("ARM64_V8A")
+        code_match = (
+            arm64_code is not None
+            and str(arm64_code) == identity["version_code"]
+        )
     else:
-        code_match = any(str(value) == identity["version_code"] for value in codes.values())
-    any_version = not target.get("version") and not codes
-    return version_match or code_match or any_version
+        code_match = True
+    return version_match and code_match
 
 
 def select_patches(
@@ -188,6 +194,8 @@ def adb_smoke(package_name: str, apk_path: Path, output_dir: Path) -> dict[str, 
             "launched": False,
             "error": install.stdout[-4000:],
         }
+    # Isolate this launch from earlier patch attempts so stale crashes do not contaminate the result.
+    run_command([adb, "logcat", "-c"], timeout=30)
     launch = run_command([adb, "shell", "monkey", "-p", package_name, "1"], timeout=90)
     (output_dir / "adb-launch.log").write_text(launch.stdout, encoding="utf-8")
     time.sleep(12)
