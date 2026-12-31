@@ -1,0 +1,56 @@
+# This is a Gradle generated file for dependency locking.
+# Manual edits can break the build and are not advised.
+# This file is expected to be part of source control.
+# To regenerate this file, run: ./gradlew :patches:dependencies --write-locks
+antlr:antlr:2.7.7=patcherProvidedClasspath,runtimeClasspath
+com.android.tools.build:apksig:9.1.1=patcherProvidedClasspath,runtimeClasspath
+com.android.tools.build:apkzlib:9.1.1=patcherProvidedClasspath,runtimeClasspath
+com.github.MorpheApp.smali:smali-dexlib2:a68ae1212f=compileClasspath,patcherProvidedClasspath,runtimeClasspath
+com.github.MorpheApp.smali:smali-util:a68ae1212f=patcherProvidedClasspath,runtimeClasspath
+com.github.MorpheApp.smali:smali:a68ae1212f=compileClasspath,patcherProvidedClasspath,runtimeClasspath
+com.github.MorpheApp:ARSCLib:07bc67108b=patcherProvidedClasspath,runtimeClasspath
+com.google.code.findbugs:jsr305:3.0.2=patcherProvidedClasspath,runtimeClasspath
+com.google.code.gson:gson:2.15.0=compileClasspath,patchListGeneratorClasspath
+com.google.errorprone:error_prone_annotations:2.41.0=patcherProvidedClasspath,runtimeClasspath
+com.google.errorprone:error_prone_annotations:2.50.0=compileClasspath,patchListGeneratorClasspath
+com.google.guava:failureaccess:1.0.3=patcherProvidedClasspath,runtimeClasspath
+com.google.guava:guava:33.5.0-jre=patcherProvidedClasspath,runtimeClasspath
+com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava=patcherProvidedClasspath,runtimeClasspath
+com.google.j2objc:j2objc-annotations:3.1=patcherProvidedClasspath,runtimeClasspath
+com.toasttab.android:gummy-bears-api-26:0.17.0=signature
+io.github.morpheapp:morphe-patcher:2.9.2=compileClasspath,patcherProvidedClasspath,runtimeClasspath
+org.antlr:ST4:4.0.8=compileClasspath,patcherProvidedClasspath,runtimeClasspath
+org.antlr:antlr-runtime:3.5.2=compileClasspath,patcherProvidedClasspath,runtimeClasspath
+org.antlr:antlr:3.5.2=compileClasspath,patcherProvidedClasspath,runtimeClasspath
+org.antlr:stringtemplate:3.2.1=patcherProvidedClasspath,runtimeClasspath
+org.bouncycastle:bcpkix-jdk18on:1.79=patcherProvidedClasspath,runtimeClasspath
+org.bouncycastle:bcprov-jdk18on:1.79=patcherProvidedClasspath,runtimeClasspath
+org.bouncycastle:bcutil-jdk18on:1.79=patcherProvidedClasspath,runtimeClasspath
+org.codehaus.mojo:animal-sniffer-annotations:1.24=animalsniffer
+org.codehaus.mojo:animal-sniffer:1.24=animalsniffer
+org.jcommander:jcommander:1.85=patcherProvidedClasspath,runtimeClasspath
+org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-build-tools-compat:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-build-tools-cri-impl:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-compiler-runner:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-daemon-client:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-daemon-embeddable:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-reflect:1.6.10=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlin:kotlin-script-runtime:2.4.21=kotlinBuildToolsApiClasspath,kotlinCompilerPluginClasspathMain
+org.jetbrains.kotlin:kotlin-scripting-common:2.4.21=kotlinCompilerPluginClasspathMain
+org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable:2.4.21=kotlinCompilerPluginClasspathMain
+org.jetbrains.kotlin:kotlin-scripting-compiler-impl-embeddable:2.4.21=kotlinCompilerPluginClasspathMain
+org.jetbrains.kotlin:kotlin-scripting-jvm:2.4.21=kotlinCompilerPluginClasspathMain
+org.jetbrains.kotlin:kotlin-stdlib:2.4.21=compileClasspath,kotlinBuildToolsApiClasspath,kotlinCompilerPluginClasspathMain,patcherProvidedClasspath,runtimeClasspath
+org.jetbrains.kotlin:kotlin-tooling-core:2.4.21=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2=patcherProvidedClasspath,runtimeClasspath
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2=patcherProvidedClasspath,runtimeClasspath
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0=kotlinBuildToolsApiClasspath
+org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2=patcherProvidedClasspath,runtimeClasspath
+org.jetbrains:annotations:13.0=compileClasspath,kotlinBuildToolsApiClasspath,kotlinCompilerPluginClasspathMain
+org.jetbrains:annotations:23.0.0=patcherProvidedClasspath,runtimeClasspath
+org.jspecify:jspecify:1.0.0=patcherProvidedClasspath,runtimeClasspath
+org.ow2.asm:asm:9.7=animalsniffer
+empty=extensionConfiguration,kotlinScriptDefExtensions,testKotlinScriptDefExtensions
