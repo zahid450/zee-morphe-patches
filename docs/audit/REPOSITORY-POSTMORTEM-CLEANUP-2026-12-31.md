@@ -167,3 +167,6 @@ A Dependabot configuration is included in the action-pin follow-up to propose we
 ### Main branch protection still requires owner settings
 
 At the latest repository review, GitHub reported that the `main` branch had no branch protection or required status checks configured. The connected GitHub integration can read this setting but does not expose the repository-administration write permission needed to change it. The repository owner should enable a ruleset requiring pull requests, require the Build patches bundle and Regression tests checks, and block force pushes and branch deletion. Confirm the exact check names on the current PR before selecting them in Settings.
+
+
+The repository-admin handoff is documented in [`docs/REPOSITORY-ADMIN-SETUP.md`](../REPOSITORY-ADMIN-SETUP.md). It records the observed unprotected-main state and the recommended active ruleset, required CI checks, force-push/deletion restrictions, bypass policy and Dependabot security settings. The owner must apply these settings manually because this connection does not have repository-administration write access.
