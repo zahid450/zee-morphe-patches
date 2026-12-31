@@ -25,7 +25,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -189,15 +189,33 @@ jobs:
             dist/patches-list.json
           if-no-files-found: error
 
-      # Sync only after the exact bundle and catalogue have been built, audited and uploaded.
-      # If main advanced with source/docs changes, this older build must not publish stale metadata.
-      # Parallel builds are handled with a non-force push and an identical-catalogue retry check.
-      - name: Sync generated patch catalogue on main
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+  sync-catalogue:
+    name: Sync generated catalogue
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download exact build catalogue
+        uses: actions/download-artifact@v4
+        with:
+          name: zee-morphe-patches-mpp
+          path: dist
+
+      - name: Validate and sync catalogue
         run: |
           set -euo pipefail
-          GENERATED="$RUNNER_TEMP/patches-list.json"
-          cp patches-list.json "$GENERATED"
+          VERSION="$(awk -F= '/^[[:space:]]*version[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' gradle.properties)"
+          GENERATED="dist/patches-list.json"
+          test -s "$GENERATED"
+          python3 scripts/validate_patch_catalogue.py "$GENERATED" --expected-version "$VERSION"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch origin main
