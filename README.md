@@ -28,7 +28,7 @@
 
 ## Overview
 
-**Zee Morphe Patches** is an independent collection of patches for Android apps, distributed as a Morphe source. The project brings together browser, downloader, media and messaging app patches in one integrated bundle.
+**Zee Morphe Patches** is an independent collection of patches for Android apps, distributed as a Morphe source. The project brings together browser, downloader, media, messaging, utility and productivity patches in one integrated bundle.
 
 - **One source:** add this repository to Morphe Manager once.
 - **One release bundle:** the latest published release provides a single integrated `.mpp` file.
@@ -210,10 +210,11 @@ The patch implementation is published in this repository. Some runtime extension
 | `patches/` | Main Kotlin patch project |
 | `extensions/` | Extension modules built from source in this repository |
 | `extension-sources/` | Additional extension source material |
-| `bundles/` | Versioned integrated and historical `.mpp` bundles; only the asset attached to the latest GitHub release is the current download |
+| `bundles/releases/` | Versioned integrated `.mpp` release history; the latest GitHub Release asset is the current download |
+| `bundles/legacy/per-app/` | Historical per-app `.mpp` recovery bundles; retained for reference, not the current integrated source |
 | `tools/` | Archived one-off helper tools (e.g. Video Downloader dump/scan helpers), retained for reference; not wired into build or CI |
-| `patches-list.json` | Tracked catalogue snapshot (v2.1.9); CI regenerates the current patch catalogue when building a release |
-| `patches-bundle.json` | Morphe source metadata |
+| `patches-list.json` | Generated catalogue for the current `main` source; main-branch CI refreshes it automatically. It may be ahead of the latest published release while changes are being prepared |
+| `patches-bundle.json` | Morphe source metadata, refreshed by the release workflow |
 | `PREBUILT.md` | Inventory of prebuilt runtime inputs |
 | `assets/` | README banner and Add-to-Morphe artwork |
 | `docs/` | Release guide, runtime test matrix and audit notes |

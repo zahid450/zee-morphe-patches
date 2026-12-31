@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -45,6 +45,22 @@ jobs:
           if ! ./gradlew :patches:generatePatchesList --no-daemon --console=plain 2>&1 | tee gen.log; then
             echo "::error::$(grep -E '^e: |error:|FAILURE|What went wrong|Caused by' -A 5 gen.log | head -n 40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
             exit 1
+          fi
+
+      # The generator writes the root catalogue before buildAndroid dexes the bundle.
+      # Commit that generated source snapshot on main so repository metadata cannot go stale.
+      # Pull requests (including forks) never write back to the repository.
+      - name: Sync generated patch catalogue on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add patches-list.json
+          if git diff --cached --quiet; then
+            echo "Generated patch catalogue is already current."
+          else
+            git commit -m "chore: sync generated patch catalogue"
+            git push origin HEAD:main
           fi
 
       - name: Build bundle (buildAndroid LAST - adds classes.dex)

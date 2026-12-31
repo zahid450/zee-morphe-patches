@@ -1,6 +1,6 @@
 ## v2.2.0 — integrated release (31 December 2026)
 
-> **Status:** Published as [v2.2.0](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.2.0). The exact CI-built bundle, SHA-256 checksum and provenance are attached to the GitHub Release and the bundle/provenance files are committed under `bundles/`.
+> **Status:** Published as [v2.2.0](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.2.0). The exact CI-built bundle, SHA-256 checksum and provenance are attached to the GitHub Release and the bundle/provenance files are committed under `bundles/releases/`.
 
 ### Released inventory
 - The CI-generated patch list shipped with v2.2.0 contains **262 patches**: **172 enabled by default** and **90 disabled by default**.
@@ -48,7 +48,7 @@
 ### Build and verification
 - Source commit: [`5565022`](https://github.com/zahid450/zee-morphe-patches/commit/5565022158e13109b235b0cbb0f654a8be963576) (PR #16).
 - GitHub Actions build [#51809910698](https://github.com/zahid450/zee-morphe-patches/actions/runs/51809910698) and regression tests [#51809910620](https://github.com/zahid450/zee-morphe-patches/actions/runs/51809910620) passed for that commit.
-- The published bundle contains `classes.dex` and exactly one source-built `extensions/e171.mpe`. The CI artifact and published file were downloaded and SHA-256 verified; the exact values are recorded in [the provenance file](bundles/patches-2.1.9.provenance.json).
+- The published bundle contains `classes.dex` and exactly one source-built `extensions/e171.mpe`. The CI artifact and published file were downloaded and SHA-256 verified; the exact values are recorded in [the provenance file](bundles/releases/patches-2.1.9.provenance.json).
 - Owner-reported clone-device testing was completed before publication on an arm64-v8a Android 16 device; the reported ECH trace included `sni=encrypted`. This is not a claim that every app, device or patch combination has been runtime-tested.
 
 ### Compatibility and safety

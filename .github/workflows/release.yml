@@ -71,7 +71,8 @@ jobs:
               p=[n for n in z.namelist() if Path(n).name=='patches-list.json']
               if len(m)!=1 or len(p)!=1:
                   raise SystemExit('Unexpected artifact entries')
-              data=json.loads(z.read(p[0]))
+              list_bytes=z.read(p[0])
+              data=json.loads(list_bytes)
               bundle=z.read(m[0])
           if data.get('version') != v:
               raise SystemExit('Patch-list version mismatch')
@@ -79,10 +80,36 @@ jobs:
               if 'classes.dex' not in z.namelist():
                   raise SystemExit('Missing classes.dex')
           patches=data.get('patches', [])
+          if not patches:
+              raise SystemExit('Generated patch catalogue is empty')
           on=sum(x.get('default') is True for x in patches)
+          off=len(patches)-on
+          universal=sum(not x.get('compatiblePackages') for x in patches)
+          app_labels={c.get('name') for x in patches for c in (x.get('compatiblePackages') or []) if c.get('name')}
+          package_ids={c.get('packageName') for x in patches for c in (x.get('compatiblePackages') or []) if c.get('packageName')}
+          if universal > len(patches):
+              raise SystemExit('Invalid universal-patch count')
+          # Keep the checked-in source catalogue byte-for-byte identical to the
+          # catalogue bundled beside this exact CI-built .mpp artifact.
+          Path('patches-list.json').write_bytes(list_bytes)
+          # Keep the Morphe source metadata aligned with the verified artifact.
+          manifest_path=Path('patches-bundle.json')
+          manifest=json.loads(manifest_path.read_text())
+          manifest['version']=v
+          manifest['download_url']=f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/releases/download/v{v}/{name}'
+          manifest['description']=(
+              f'# Zee Morphe Patches v{v}\\n\\n'
+              f'One integrated Morphe Manager bundle with {len(patches)} patches '
+              f'({on} enabled by default, {off} disabled), including {universal} universal patches (all OFF), '
+              f'across {len(app_labels)} app labels and {len(package_ids)} Android package IDs. '
+              'Includes browser, downloader, media, messaging, utility and productivity app patches. '
+              'Built by GitHub Actions; classes.dex and the e171 DEX audit passed. '
+              'Compatibility is version-specific; a successful build does not mean every patch has been runtime-tested.'
+          )
+          manifest_path.write_text(json.dumps(manifest, indent=2) + chr(10))
           sha=hashlib.sha256(bundle).hexdigest()
-          d=Path('bundles')
-          d.mkdir(exist_ok=True)
+          d=Path('bundles/releases')
+          d.mkdir(parents=True, exist_ok=True)
           (d/name).write_bytes(bundle)
           prov={
               'version':v, 'mpp_sha256':sha, 'mpp_size':len(bundle),
@@ -97,12 +124,12 @@ jobs:
           (d/f'{name}.sha256').write_text(f'{sha}  {name}'+chr(10))
           print(f'{name}: {len(bundle)} bytes; SHA-256 {sha}; {len(patches)} patches; {on} default ON')
           PY
-          ASSET="bundles/patches-$VERSION.mpp"
-          PROV="bundles/patches-$VERSION.provenance.json"
+          ASSET="bundles/releases/patches-$VERSION.mpp"
+          PROV="bundles/releases/patches-$VERSION.provenance.json"
           SUM="$ASSET.sha256"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "$ASSET" "$PROV" "$SUM"
+          git add "$ASSET" "$PROV" "$SUM" patches-list.json patches-bundle.json
           if ! git diff --cached --quiet; then
             git commit -m "release: publish $TAG bundle and provenance"
             git push origin HEAD:main
@@ -120,7 +147,7 @@ jobs:
           - CI source commit: $HEAD_SHA (run #$RUN_ID).
           - classes.dex present; e171 DEX audit passed in CI.
           - Bundle SHA-256: $SHA
-          - Provenance and checksum are attached and committed under bundles/.
+          - Provenance and checksum are attached and committed under bundles/releases/.
 
           A successful build does not mean every patch has been runtime-tested on every app version or device.
           EOF
