@@ -210,7 +210,7 @@ jobs:
           target = Path("verification-inputs/stock-app" + suffix)
           shutil.copyfile(source, target)
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write(f"STOCK_APK={Path.cwd() / target}\\n")
+              env.write(f"STOCK_APK={Path.cwd() / target}\n")
           PY
 
       - name: Run each compatible patch individually on ARM64 Android
