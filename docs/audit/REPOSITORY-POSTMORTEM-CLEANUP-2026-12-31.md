@@ -133,3 +133,28 @@ The GitHub branch endpoint reported that `main` is not protected and has no requ
 ### Review state and scope
 
 The release-workflow changes remain pending CI and human review in the follow-up branch. They do not modify Kotlin patch sources, compatibility fingerprints, defaults, the v2.2.0 bundle, release tags or published assets. No release is created or replaced by this review package.
+
+
+## Workflow dependency pinning and visual presentation review — 31 December 2026
+
+### Immutable GitHub Actions references
+
+The follow-up PR pins every external Marketplace action reference in all three workflows to a full 40-character commit SHA. The selected upstream release tags were checked against GitHub's tag refs, and each resolved commit reports a valid GitHub signature:
+
+| Action | Release | Commit SHA |
+|---|---|---|
+| `actions/checkout` | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| `actions/setup-java` | v6.3.0 | `d1374f8ac74474200d16ef8ecee22c7ae7a51880` |
+| `actions/setup-node` | v7.2.0 | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` |
+| `actions/upload-artifact` | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
+| `actions/download-artifact` | v8.0.2 | `9000827ccba6bdab643e8b6fd33ac0654aef8333` |
+
+A new regression test, `tests/test_workflow_action_pins.py`, scans all workflow files and rejects external action references without an immutable SHA and human-readable release label. Because setup-java v6.3.0 makes compiler annotations opt-in, `problem-matcher: true` is explicit to preserve build diagnostics.
+
+### Visual redesign status
+
+The visual redesign is already implemented on `main`; this review found no missing core deliverable that warrants replacing it. `README.md` uses `assets/banner.svg` as its full-width project banner and a prominent linked `assets/add-to-morphe.svg` call-to-action. It also has release/build/license/star badges, compact section navigation, a release summary, compatibility/verification tables, app inventory, quick-start guidance and repository-layout documentation. The CTA links to the Morphe source-add flow. No visual asset or published README change is needed in this follow-up.
+
+### Scope
+
+These additions are workflow supply-chain and documentation hardening only. No Kotlin patch source, compatibility fingerprint, target version, default, hook, v2.2.0 bundle, release tag or published release asset is modified.
