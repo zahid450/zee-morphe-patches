@@ -122,8 +122,8 @@ The next review package is isolated on branch `security/release-workflow-boundar
 - The job condition accepts automatic runs only from a successful `main` build whose head repository is this repository. Manual release dispatch is accepted only from the `main` ref.
 - A new `scripts/validate_release_run.py` checks the GitHub API metadata for the selected run and configured build workflow: workflow ID, name, path and active state; allowed event (`push` or `workflow_dispatch`); completed-success status; `main` branch; exact source SHA; and both repository identities.
 - The run ID is validated as numeric before it is used in an API path.
-- Artifact selection requires exactly one unexpired `zee-morphe-patches-mpp` artifact rather than silently selecting the first match.
-- Unit tests cover accepted push/manual runs and rejection of pull-request runs, fork sources, wrong workflow identity/path, inactive workflows, unsuccessful or incomplete runs, wrong branch/SHA/repository and invalid metadata.
+- Artifact selection requires exactly one unexpired `zee-morphe-patches-mpp` artifact rather than silently selecting the first match. The API-provided SHA-256 must be present, well-formed and equal the downloaded artifact hash; missing or mismatched digests fail closed.
+- Unit tests cover accepted push/manual runs and rejection of pull-request runs, fork sources, wrong workflow identity/path, inactive workflows, unsuccessful or incomplete runs, wrong branch/SHA/repository, invalid metadata and missing/malformed/mismatched artifact digests.
 - Release instructions document the validation boundary and job-scoped permissions.
 
 ### Remaining repository-level control
