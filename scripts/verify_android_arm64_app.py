@@ -3,7 +3,9 @@
 
 The runner verifies target identity/version, applies each eligible app-specific
 patch separately, validates fingerprints and patched DEX/APK output, and can
-install/launch each result in a connected Android ARM64 guest. A launch check
+install/launch each result in a connected Android guest. The GitHub-hosted
+guest is x86_64 with arm64-v8a in its ABI list (ARM64 translation), not a
+native ARM64 guest. A launch check
 does not prove that the patch's intended feature works.
 """
 from __future__ import annotations
@@ -310,13 +312,29 @@ def main() -> int:
         )
 
     emulator_abi = run_command(["adb", "shell", "getprop", "ro.product.cpu.abi"], timeout=30)
+    emulator_abilist = run_command(
+        ["adb", "shell", "getprop", "ro.product.cpu.abilist"], timeout=30
+    )
     emulator_sdk = run_command(["adb", "shell", "getprop", "ro.build.version.sdk"], timeout=30)
     actual_abi = emulator_abi.stdout.strip()
+    actual_abilist = emulator_abilist.stdout.strip()
     actual_sdk = emulator_sdk.stdout.strip()
-    if actual_abi != "arm64-v8a" or actual_sdk != "36":
+    # Accept a native arm64-v8a guest, or the x86_64 Google APIs guest whose
+    # ABI list includes arm64-v8a via ARM64 translation (the only guest the
+    # emulator will boot on an x86_64 GitHub-hosted runner). Anything else
+    # cannot install/launch ARM64 native code and is refused.
+    native_arm64 = actual_abi == "arm64-v8a"
+    arm64_translation = (
+        actual_abi == "x86_64" and "arm64-v8a" in actual_abilist.split(",")
+    )
+    if not (native_arm64 or arm64_translation) or actual_sdk != "36":
         raise SystemExit(
-            f"Refusing runtime verification on unexpected guest: ABI={actual_abi}, API={actual_sdk}."
+            "Refusing runtime verification on unexpected guest: "
+            f"ABI={actual_abi}, ABI list={actual_abilist}, API={actual_sdk}. "
+            "Expected API 36 with either a native arm64-v8a guest or an x86_64 "
+            "guest with arm64-v8a in its ABI list (ARM64 translation)."
         )
+    guest_mode = "native-arm64" if native_arm64 else "arm64-translation"
 
     patches, excluded = select_patches(
         catalogue, args.package_name, identity, args.include_experimental
@@ -334,7 +352,7 @@ def main() -> int:
             "stock_file": str(args.apk),
             "stock_sha256": hashlib.sha256(args.apk.read_bytes()).hexdigest(),
             "catalogue_version": catalogue.get("version"),
-            "guest": {"abi": actual_abi, "api": actual_sdk},
+            "guest": {"abi": actual_abi, "abilist": actual_abilist, "api": actual_sdk, "mode": guest_mode},
             "stock_abi_evidence": abi_evidence,
             "include_experimental": args.include_experimental,
         }, indent=2),
@@ -390,7 +408,7 @@ def main() -> int:
 
     summary = {
         "package": identity,
-        "guest": {"abi": actual_abi, "api": actual_sdk},
+        "guest": {"abi": actual_abi, "abilist": actual_abilist, "api": actual_sdk, "mode": guest_mode},
         "catalogue_version": catalogue.get("version"),
         "patches_selected": len(patches),
         "patches_excluded": excluded,
@@ -408,7 +426,7 @@ def main() -> int:
         f"# Android ARM64 verification — {identity['package_name']}",
         "",
         f"- Stock version: {identity['version_name']} (code {identity['version_code']})",
-        f"- Guest: Android API {actual_sdk}, ABI {actual_abi}",
+        f"- Guest: Android API {actual_sdk}, ABI {actual_abi} ({guest_mode})",
         f"- Catalogue: {catalogue.get('version')}",
         f"- Individually selected patches: {len(patches)}",
         "",
