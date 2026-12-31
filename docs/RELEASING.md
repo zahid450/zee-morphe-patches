@@ -41,3 +41,20 @@ Use precise labels in release notes:
 - **Device runtime verified:** the patched app was installed and exercised on the stated device / Android version.
 
 Always disclose pending tests, unsupported versions, prebuilt runtime inputs and known limitations. Never imply that every patch is enabled by default or that every target app was runtime-tested unless the evidence says so. Build runs for the same ref are serialized; catalogue synchronization runs in a separate, least-privilege job, uses a non-force push and skips stale source snapshots rather than overwriting a newer main branch.
+
+
+## GitHub Actions dependency pinning
+
+Every external GitHub Action used by CI must be referenced by its full 40-character commit SHA, not a floating branch or version tag. Keep a human-readable upstream release tag in a trailing comment. Before updating a pin, verify that the upstream release tag resolves to the selected commit and that the commit has a valid GitHub signature; then run the full build and regression workflows.
+
+Current pins in this repository:
+
+| Action | Upstream release | Verified commit |
+|---|---|---|
+| `actions/checkout` | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| `actions/setup-java` | v6.3.0 | `d1374f8ac74474200d16ef8ecee22c7ae7a51880` |
+| `actions/setup-node` | v7.2.0 | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` |
+| `actions/upload-artifact` | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
+| `actions/download-artifact` | v8.0.2 | `9000827ccba6bdab643e8b6fd33ac0654aef8333` |
+
+A regression test scans every workflow YAML file and rejects unpinned external actions or missing version comments. `setup-java` v6.3.0 makes compiler problem annotations opt-in, so the build workflow explicitly sets `problem-matcher: true` to preserve diagnostic annotations.
