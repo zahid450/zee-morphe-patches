@@ -1,0 +1,82 @@
+name: Commit reviewed dependency verification candidate
+
+on:
+  push:
+    branches:
+      - security/dependency-verification-2026-12-31
+
+permissions:
+  contents: read
+
+jobs:
+  commit-candidate:
+    name: Add candidate to review branch
+    if: github.event.ref == 'refs/heads/security/dependency-verification-2026-12-31' && github.event.before == '6545b3348ca1b2c88fbb648ad6c87492ae2d83df'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Checkout review branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download candidate from read-only bootstrap run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verification-metadata-candidate
+          path: candidate
+          run-id: 52933399131
+          github-token: ${{ github.token }}
+
+      - name: Validate candidate structure
+        run: |
+          python3 - <<'PY'
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          path = Path("candidate/verification-metadata.xml")
+          if not path.is_file():
+              raise SystemExit("verification-metadata.xml is missing from the candidate artifact")
+
+          ns = "{https://schema.gradle.org/dependency-verification}"
+          root = ET.parse(path).getroot()
+          if root.tag != ns + "verification-metadata":
+              raise SystemExit("Unexpected Gradle verification metadata namespace")
+
+          components = root.find(ns + "components")
+          if components is None:
+              raise SystemExit("Candidate has no components section")
+
+          artifacts = components.findall(".//" + ns + "artifact")
+          checksums = components.findall(".//" + ns + "sha256")
+          if len(components.findall(ns + "component")) < 1 or not artifacts:
+              raise SystemExit("Candidate contains no dependency artifacts")
+          if len(checksums) != len(artifacts):
+              raise SystemExit("Every artifact must have exactly one SHA-256 checksum")
+          for entry in checksums:
+              if not re.fullmatch(r"[0-9a-f]{64}", entry.attrib.get("value", "")):
+                  raise SystemExit("Invalid SHA-256 value")
+          if components.findall(".//" + ns + "sha1") or components.findall(".//" + ns + "md5"):
+              raise SystemExit("Weak checksum algorithm found")
+          if components.findall(".//" + ns + "pgp"):
+              raise SystemExit("Unexpected PGP entries in checksum-only baseline")
+          if root.find(ns + "trusted-keys") is not None or root.find(ns + "trusted-artifacts") is not None:
+              raise SystemExit("Unexpected blanket or key trust section")
+
+          print(f"Validated {len(components.findall(ns + 'component'))} components, "
+                f"{len(artifacts)} artifacts and {len(checksums)} SHA-256 checksums.")
+          PY
+
+      - name: Install candidate metadata
+        run: |
+          install -D candidate/verification-metadata.xml gradle/verification-metadata.xml
+
+      - name: Commit candidate to review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add gradle/verification-metadata.xml
+          git commit -m "build: add Gradle dependency verification checksums"
+          git push origin HEAD:refs/heads/security/dependency-verification-2026-12-31
