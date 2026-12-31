@@ -186,7 +186,25 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors \
             "$STOCK_APK_URL" --output verification-inputs/stock-app-package
           echo "$STOCK_APK_SHA256  verification-inputs/stock-app-package" | sha256sum --check
-          echo "STOCK_APK=$GITHUB_WORKSPACE/verification-inputs/stock-app-package" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import os, shutil, urllib.parse, zipfile
+          from pathlib import Path
+          source = Path("verification-inputs/stock-app-package")
+          suffix = Path(urllib.parse.urlparse(os.environ["STOCK_APK_URL"]).path).suffix.lower()
+          if suffix not in {".apk", ".apks", ".apkm", ".xapk"}:
+              with zipfile.ZipFile(source) as archive:
+                  names = archive.namelist()
+                  if "AndroidManifest.xml" in names:
+                      suffix = ".apk"
+                  elif any(name.lower().endswith(".apk") for name in names):
+                      suffix = ".apks"
+                  else:
+                      raise SystemExit("Downloaded file is neither an APK nor a split-APK archive.")
+          target = Path("verification-inputs/stock-app" + suffix)
+          shutil.copyfile(source, target)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write(f"STOCK_APK={Path.cwd() / target}\\n")
+          PY
 
       - name: Run each compatible patch individually on ARM64 Android
         if: github.event_name == 'workflow_dispatch'
