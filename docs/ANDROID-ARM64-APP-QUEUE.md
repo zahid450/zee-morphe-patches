@@ -79,7 +79,7 @@ There are 34 universal patch definitions. They are not automatically combined wi
 ## Evidence requirements for each app
 
 1. Exact stock APK/split package identity: package ID, version name, version code, file type, signer and SHA-256.
-2. The emulator guest must report Android API 36 and primary ABI arm64-v8a.
+2. The guest must report Android API 36 and either primary ABI arm64-v8a (native ARM64), or primary ABI x86_64 with arm64-v8a present in the ABI list (ARM64 translation). Reports must label which mode actually ran; translation is never a native ARM64 pass.
 3. Every eligible app-specific patch is run individually, with strict version compatibility, fingerprint uniqueness validation, and Android SDK DEX/APK verification.
 4. The generated APK is installed/launched in the ARM64 guest, with app-scoped logcat captured.
 5. The app's default-enabled combination is run separately.
