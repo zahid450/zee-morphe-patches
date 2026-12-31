@@ -1,6 +1,6 @@
 # Build the patch bundle (.mpp) from source on every push/PR/tag and attach
 # it as a workflow artifact. This is the source-build CI; releases are cut
-# separately (release.yml attaches only bundles/patches-<version>.mpp).
+# separately (release.yml attaches only bundles/releases/patches-<version>.mpp).
 #
 # ORDER MATTERS (v1.2.0 bug): buildAndroid dexes the jar in place, adding
 # classes.dex that Morphe Manager (Android) requires. generatePatchesList
@@ -11,6 +11,12 @@
 # classes.dex gate before upload.
 name: Build patches bundle
 
+# Serialize builds per ref. A newer main commit supersedes an older pending build;
+# a running build uses a non-force catalogue push and refuses to publish stale data.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches: [main, dev]
@@ -19,7 +25,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -46,6 +52,11 @@ jobs:
             echo "::error::$(grep -E '^e: |error:|FAILURE|What went wrong|Caused by' -A 5 gen.log | head -n 40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
             exit 1
           fi
+
+      - name: Validate generated catalogue
+        run: |
+          VERSION="$(awk -F= '/^[[:space:]]*version[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' gradle.properties)"
+          python3 scripts/validate_patch_catalogue.py patches-list.json --expected-version "$VERSION"
 
       - name: Build bundle (buildAndroid LAST - adds classes.dex)
         run: |
@@ -177,3 +188,43 @@ jobs:
             dist/patches-*.mpp
             dist/patches-list.json
           if-no-files-found: error
+
+      # Sync only after the exact bundle and catalogue have been built, audited and uploaded.
+      # If main advanced with source/docs changes, this older build must not publish stale metadata.
+      # Parallel builds are handled with a non-force push and an identical-catalogue retry check.
+      - name: Sync generated patch catalogue on main
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          set -euo pipefail
+          GENERATED="$RUNNER_TEMP/patches-list.json"
+          cp patches-list.json "$GENERATED"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          REMOTE_SHA="$(git rev-parse origin/main)"
+          if [ "$REMOTE_SHA" != "$GITHUB_SHA" ]; then
+            ADVANCE_FILES="$(git diff --name-only "$GITHUB_SHA" "$REMOTE_SHA")"
+            if [ "$ADVANCE_FILES" != "patches-list.json" ]; then
+              echo "::notice::Skipping catalogue sync: main advanced beyond this build with source or documentation changes."
+              exit 0
+            fi
+          fi
+          git checkout --force -B catalogue-sync "$REMOTE_SHA"
+          cp "$GENERATED" patches-list.json
+          git add patches-list.json
+          if git diff --cached --quiet; then
+            echo "Generated patch catalogue is already current."
+            exit 0
+          fi
+          git commit -m "chore: sync generated patch catalogue"
+          if git push origin HEAD:main; then
+            echo "Generated patch catalogue synchronized."
+          else
+            git fetch origin main
+            if git show origin/main:patches-list.json | cmp -s - "$GENERATED"; then
+              echo "::notice::Another build synchronized the identical catalogue first."
+              exit 0
+            fi
+            echo "::error::main advanced before the catalogue could be synchronized; a new main build must retry."
+            exit 1
+          fi

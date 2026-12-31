@@ -86,8 +86,9 @@ private fun generatePatchList(version: String, patches: Set<Patch>) {
                 "When patch compatibility, target versions, names, defaults, or options change, " +
                 "regenerate it and review the result. Before publishing a release, keep this file, " +
                 "patches-bundle.json, the Gradle project version, and the exact .mpp bundle in sync. " +
-                "The repository's release.yml workflow uploads an already-built, verified bundle; " +
-                "it does not generate or update this metadata."
+                "The main-branch build workflow commits the generated catalogue when it changes. " +
+                "The release workflow also synchronizes this exact artifact catalogue and Morphe source metadata " +
+                "with the versioned bundle before publishing."
     )
     jsonObject.addProperty("version", version)
     jsonObject.add("patches", gson.toJsonTree(patchesMap))

@@ -27,7 +27,7 @@ kotlin {
 patches {
     about {
         name = "Zee Morphe Patches"
-        description = "Consolidated privacy, ad-blocking, download, and premium-unlock patches for Android apps (Zee Morphe Patches)"
+        description = "Independent Android app patches for privacy, browsing, downloading, media, messaging, utilities and productivity (Zee Morphe Patches)"
         source = "https://github.com/zahid450/zee-morphe-patches"
         author = "Zahid Usman (Zee)"
         contact = "https://github.com/zahid450/zee-morphe-patches/issues"

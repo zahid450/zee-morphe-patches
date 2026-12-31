@@ -1,6 +1,6 @@
 ## v2.2.0 — integrated release (31 December 2026)
 
-> **Status:** Published as [v2.2.0](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.2.0). The exact CI-built bundle, SHA-256 checksum and provenance are attached to the GitHub Release and the bundle/provenance files are committed under `bundles/`.
+> **Status:** Published as [v2.2.0](https://github.com/zahid450/zee-morphe-patches/releases/tag/v2.2.0). The exact CI-built bundle, SHA-256 checksum and provenance are attached to the GitHub Release and the bundle/provenance files are committed under `bundles/releases/`.
 
 ### Released inventory
 - The CI-generated patch list shipped with v2.2.0 contains **262 patches**: **172 enabled by default** and **90 disabled by default**.
@@ -48,7 +48,7 @@
 ### Build and verification
 - Source commit: [`5565022`](https://github.com/zahid450/zee-morphe-patches/commit/5565022158e13109b235b0cbb0f654a8be963576) (PR #16).
 - GitHub Actions build [#51809910698](https://github.com/zahid450/zee-morphe-patches/actions/runs/51809910698) and regression tests [#51809910620](https://github.com/zahid450/zee-morphe-patches/actions/runs/51809910620) passed for that commit.
-- The published bundle contains `classes.dex` and exactly one source-built `extensions/e171.mpe`. The CI artifact and published file were downloaded and SHA-256 verified; the exact values are recorded in [the provenance file](bundles/patches-2.1.9.provenance.json).
+- The published bundle contains `classes.dex` and exactly one source-built `extensions/e171.mpe`. The CI artifact and published file were downloaded and SHA-256 verified; the exact values are recorded in [the provenance file](bundles/releases/patches-2.1.9.provenance.json).
 - Owner-reported clone-device testing was completed before publication on an arm64-v8a Android 16 device; the reported ECH trace included `sni=encrypted`. This is not a claim that every app, device or patch combination has been runtime-tested.
 
 ### Compatibility and safety
@@ -61,7 +61,7 @@
 ## v1.2.1 — fix: classes.dex missing, Morphe Manager could not load v1.2.0 (25 Dec 2026)
 
 - **Bug:** Morphe Manager said "latest release has no patches Morphe can load" for v1.2.0. The bundle had no `classes.dex` (JVM `.class` files only): Desktop loads that, Android Manager cannot. Cause: CI ran `buildAndroid` (which dexes the bundle in place) and *then* `generatePatchesList`, which depends on `build` -> `jar`; re-running jar stripped the dex.
-- **Fix:** CI now runs `generatePatchesList` first and `buildAndroid` last, with a hard gate that fails the build if `classes.dex` is absent; `generatePatchesList` is also `finalizedBy buildAndroid` in `patches/build.gradle.kts`. The release workflow now attaches **only** `bundles/patches-<version>.mpp` (no legacy per-app bundles) and refuses to release a bundle without `classes.dex`.
+- **Fix:** CI now runs `generatePatchesList` first and `buildAndroid` last, with a hard gate that fails the build if `classes.dex` is absent; `generatePatchesList` is also `finalizedBy buildAndroid` in `patches/build.gradle.kts`. The release workflow now attaches **only** `bundles/releases/patches-<version>.mpp` (no legacy per-app bundles) and refuses to release a bundle without `classes.dex`.
 - Same patches as v1.2.0: 160 patches, 105 default ON, identical names/defaults. Built from source in CI (run 51676446835, commit 53a865a); exact artifact downloaded and hash-verified: artifact `zee-morphe-patches-mpp` 3,595,270 bytes, sha256 `f6bebd50f49e69bc684461bd1f65930bf1154b240f0847e190917cc20af6c674` (matches GitHub artifact digest); `patches-1.2.1.mpp` 3,719,210 bytes, sha256 `d6e1a20afb8a277ce82e2c57ad5afc49da6558ed6375ee18f58ebaee596033cc`, 999 entries including `classes.dex`.
 - Verified with Morphe Desktop 2.8.0: `list-patches` 160 / 105 default ON; ADM 14.0.44 test-patch (defaults, no `--force`) 3 applied, exit 0. (v1.2.0 was already patch-time verified on all 7 stocks; patch code is unchanged.)
 - Honest status: clone device-test on my arm64-v8a Android 16 device is still pending — test in a clone first. If Manager still shows v1.2.0, remove and re-add the source, or clear Manager's cache, then refresh.
