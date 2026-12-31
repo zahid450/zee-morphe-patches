@@ -1,6 +1,6 @@
 # Build the patch bundle (.mpp) from source on every push/PR/tag and attach
 # it as a workflow artifact. This is the source-build CI; releases are cut
-# separately (release.yml attaches only bundles/patches-<version>.mpp).
+# separately (release.yml attaches only bundles/releases/patches-<version>.mpp).
 #
 # ORDER MATTERS (v1.2.0 bug): buildAndroid dexes the jar in place, adding
 # classes.dex that Morphe Manager (Android) requires. generatePatchesList
