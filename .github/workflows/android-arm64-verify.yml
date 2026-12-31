@@ -201,6 +201,9 @@ jobs:
       - name: Validate verification runner syntax
         run: python3 -m py_compile scripts/verify_android_arm64_app.py
 
+      - name: Run verification-runner unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_verify_android_arm64_app.py' -v
+
       - name: Build the current integrated MPP
         if: github.event_name == 'workflow_dispatch'
         shell: bash
