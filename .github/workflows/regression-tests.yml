@@ -20,5 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run regression tests
+      - name: Run JavaScript regression tests
         run: node --test tests/*.test.cjs
+      - name: Run Python catalogue validation tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
