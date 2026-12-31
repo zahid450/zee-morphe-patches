@@ -153,7 +153,7 @@ class ReleaseRunValidationTests(unittest.TestCase):
         self.assertEqual(validate_artifact_digest(digest, digest), digest)
 
     def test_rejects_missing_artifact_digest(self):
-        with self.assertRaisesRegex(ValueError, "API-provided"):
+        with self.assertRaisesRegex(ValueError, "Artifact metadata"):
             validate_artifact_digest("", "c" * 64)
 
     def test_rejects_malformed_artifact_digest(self):
