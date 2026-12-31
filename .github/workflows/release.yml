@@ -99,8 +99,12 @@ jobs:
           ZIP="$RUNNER_TEMP/build.zip"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" > "$ZIP"
           ASHA="$(sha256sum "$ZIP" | cut -d' ' -f1)"
-          [[ "$DIGEST" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Artifact metadata has no valid SHA-256 digest."; exit 1; }
-          [ "$DIGEST" = "$ASHA" ] || { echo "::error::Artifact digest mismatch."; exit 1; }
+          python3 - "$DIGEST" "$ASHA" <<'PY'
+          import sys
+          from scripts.validate_release_run import validate_artifact_digest
+          validate_artifact_digest(sys.argv[1], sys.argv[2])
+          print("GitHub artifact SHA-256 verified.")
+          PY
 
           export VERSION RUN_ID HEAD_SHA AID ASHA ZIP
           python3 - <<'PY'
