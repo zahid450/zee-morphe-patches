@@ -2,6 +2,8 @@
 
 ## Goal
 
+The full package-by-package status list is maintained in [ANDROID-ARM64-APP-QUEUE.md](ANDROID-ARM64-APP-QUEUE.md).
+
 Verify every app-specific patch in the integrated Zee Morphe Patches source against the exact stock app version it declares, one patch at a time, then test the app's combined default-enabled set. The campaign covers the current catalogue first and repeats when target versions or patch code change.
 
 The current main catalogue is v2.2.0: 262 patch definitions, 61 Android package IDs, and 34 universal patches. Catalogue counts are inventory, not evidence that every patch works at runtime.
