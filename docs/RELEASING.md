@@ -26,9 +26,11 @@ This repository publishes one integrated Morphe bundle per release. The source c
 1. The release workflow stores the exact verified CI bundle at `bundles/releases/patches-VERSION.mpp`.
 2. Confirm that `patches-bundle.json` uses the same version and points to the intended release asset.
 3. Update the README's current-release details and supported-target notes.
-4. For automatic publishing, push the release commit to `main` and let **Release bundles** process the matching successful main build. For a controlled manual recovery, use **workflow_dispatch** with the exact `vVERSION` tag and the successful main-branch build run ID for that same commit; the workflow rejects non-main refs and mismatched versions/SHAs.
-5. Confirm that the release contains the single integrated `patches-VERSION.mpp` asset and that it includes `classes.dex`.
-6. Review the published release page, the synchronized `patches-list.json`, and Morphe source metadata. The release job validates the same catalogue again, regenerates and checks the Morphe manifest version/URL/description, and records the bundle SHA-256 plus catalogue SHA-256 and inventory counts in provenance. Main-branch CI also keeps the catalogue aligned with the current source tree.
+4. For automatic publishing, push the release commit to `main` and let **Release bundles** process the matching successful main build. For controlled manual recovery, dispatch **Release bundles** on `main` with the exact `vVERSION` tag and the successful **Build patches bundle** run ID for that same commit.
+5. Before publishing, the release workflow independently retrieves the selected run and the configured build-workflow metadata. It verifies the workflow ID, workflow name/path/state, originating repository, head repository, main branch, permitted trigger event (`push` or `workflow_dispatch`), completed-success status and exact source SHA. Pull-request, fork, wrong-workflow, stale-SHA and unsuccessful runs are rejected.
+6. The workflow-level token is read-only. Only the release job receives `contents: write`, alongside `actions: read` for fetching the exact build artifact. The workflow requires exactly one unexpired artifact with the expected name.
+7. Confirm that the release contains the single integrated `patches-VERSION.mpp` asset and that it includes `classes.dex`.
+8. Review the published release page, the synchronized `patches-list.json`, and Morphe source metadata. The release job validates the same catalogue again, regenerates and checks the Morphe manifest version/URL/description, and records the bundle SHA-256 plus catalogue SHA-256 and inventory counts in provenance. Main-branch CI also keeps the catalogue aligned with the current source tree.
 
 ## Reporting standard
 
