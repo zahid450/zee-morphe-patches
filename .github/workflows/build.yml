@@ -193,7 +193,7 @@ jobs:
       # If main advanced with source/docs changes, this older build must not publish stale metadata.
       # Parallel builds are handled with a non-force push and an identical-catalogue retry check.
       - name: Sync generated patch catalogue on main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
           set -euo pipefail
           GENERATED="$RUNNER_TEMP/patches-list.json"
