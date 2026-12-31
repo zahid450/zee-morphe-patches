@@ -6,7 +6,7 @@ This repository publishes one integrated Morphe bundle per release. The source c
 
 1. Confirm the intended target app versions and patch defaults.
 2. Update the project version in `gradle.properties`.
-3. Do not hand-edit `patches-list.json`; the build generates it from source and main-branch CI commits it when changed. The release workflow refreshes `patches-bundle.json` from the verified artifact.
+3. Do not hand-edit `patches-list.json`; the build generates it from source. The shared validator checks version, patch shape, default flags, universal-patch defaults and app/package metadata before the bundle build proceeds. After the verified bundle artifact is uploaded, main-branch CI commits the generated catalogue when changed. Pull-request builds never write back to the repository.
 4. Update `CHANGELOG.md` with user-visible changes and known limitations.
 
 ## Build and verify
@@ -15,7 +15,7 @@ This repository publishes one integrated Morphe bundle per release. The source c
 2. Preserve the required task order:
    - `:patches:generatePatchesList` first
    - `:patches:buildAndroid` last
-3. Confirm the workflow's `classes.dex` gate passes. Morphe Manager for Android requires this entry.
+3. Confirm the workflow's catalogue validator, `classes.dex` gate and e171 DEX audit pass. The validator rejects universal patches enabled by default, non-boolean default flags, malformed compatibility entries and catalogue version mismatches. Morphe Manager for Android requires the `classes.dex` entry.
 4. Download the exact CI artifact and record its SHA-256 digest.
 5. Run `list-patches` against that artifact and compare the version, patch count, defaults and names with `patches-list.json`.
 6. Run default-selection `test-patch` checks against every supported stock app version, without `--force`. Record app versions, results and any exceptions.
@@ -26,9 +26,9 @@ This repository publishes one integrated Morphe bundle per release. The source c
 1. The release workflow stores the exact verified CI bundle at `bundles/releases/patches-VERSION.mpp`.
 2. Confirm that `patches-bundle.json` uses the same version and points to the intended release asset.
 3. Update the README's current-release details and supported-target notes.
-4. Run the **Release bundles** workflow with the matching `vVERSION` tag.
+4. For automatic publishing, push the release commit to `main` and let **Release bundles** process the matching successful main build. For a controlled manual recovery, use **workflow_dispatch** with the exact `vVERSION` tag and the successful main-branch build run ID for that same commit; the workflow rejects non-main refs and mismatched versions/SHAs.
 5. Confirm that the release contains the single integrated `patches-VERSION.mpp` asset and that it includes `classes.dex`.
-6. Review the published release page, the synchronized `patches-list.json`, and Morphe source metadata. Main-branch CI also keeps the catalogue aligned with the current source tree.
+6. Review the published release page, the synchronized `patches-list.json`, and Morphe source metadata. The release job validates the same catalogue again, regenerates and checks the Morphe manifest version/URL/description, and records the bundle SHA-256 plus catalogue SHA-256 and inventory counts in provenance. Main-branch CI also keeps the catalogue aligned with the current source tree.
 
 ## Reporting standard
 
@@ -38,4 +38,4 @@ Use precise labels in release notes:
 - **Patch-time verified:** Morphe accepted the bundle and applied patches to the stated stock APK versions.
 - **Device runtime verified:** the patched app was installed and exercised on the stated device / Android version.
 
-Always disclose pending tests, unsupported versions, prebuilt runtime inputs and known limitations. Never imply that every patch is enabled by default or that every target app was runtime-tested unless the evidence says so.
+Always disclose pending tests, unsupported versions, prebuilt runtime inputs and known limitations. Never imply that every patch is enabled by default or that every target app was runtime-tested unless the evidence says so. Build runs for the same ref are serialized; catalogue synchronization uses a non-force push and will skip stale source snapshots rather than overwrite a newer main branch.
