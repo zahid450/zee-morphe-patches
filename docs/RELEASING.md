@@ -6,7 +6,7 @@ This repository publishes one integrated Morphe bundle per release. The source c
 
 1. Confirm the intended target app versions and patch defaults.
 2. Update the project version in `gradle.properties`.
-3. Update the project version in `gradle.properties`; do not hand-edit `patches-list.json` (the build generates it from source). The release workflow refreshes `patches-bundle.json` from the verified artifact.
+3. Do not hand-edit `patches-list.json`; the build generates it from source and main-branch CI commits it when changed. The release workflow refreshes `patches-bundle.json` from the verified artifact.
 4. Update `CHANGELOG.md` with user-visible changes and known limitations.
 
 ## Build and verify

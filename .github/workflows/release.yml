@@ -98,7 +98,7 @@ jobs:
           manifest['version']=v
           manifest['download_url']=f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/releases/download/v{v}/{name}'
           manifest['description']=(
-              f'# Zee Morphe Patches v{v}\\n\\n'
+              f'# Zee Morphe Patches v{v}\n\n'
               f'One integrated Morphe Manager bundle with {len(patches)} patches '
               f'({on} enabled by default, {off} disabled), including {universal} universal patches (all OFF), '
               f'across {len(app_labels)} app labels and {len(package_ids)} Android package IDs. '
