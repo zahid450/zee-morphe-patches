@@ -111,22 +111,49 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.android" arm64-evidence
-          touch "$HOME/.android/repositories.cfg"
+          ANDROID_USER_HOME="$HOME/.android"
+          ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          export ANDROID_USER_HOME ANDROID_EMULATOR_HOME ANDROID_AVD_HOME
+          mkdir -p "$ANDROID_AVD_HOME" arm64-evidence
+          touch "$ANDROID_USER_HOME/repositories.cfg"
+          echo "ANDROID_USER_HOME=$ANDROID_USER_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_EMULATOR_HOME=$ANDROID_EMULATOR_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
           SDK_ROOT="$ANDROID_HOME"
-          AVDMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name avdmanager 2>/dev/null | sort | tail -n 1)"
+          AVDMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name avdmanager 2>/dev/null | sort -V | tail -n 1)"
           EMULATOR="$SDK_ROOT/emulator/emulator"
-          echo "no" | "$AVDMANAGER" create avd --force --name api36-translation \
-            --package "system-images;android-36;google_apis;x86_64" --device "pixel_2"
-          nohup "$EMULATOR" -avd api36-translation -no-window -no-audio -no-boot-anim \
-            -gpu swiftshader_indirect -no-snapshot -wipe-data \
+          test -x "$AVDMANAGER"
+          test -x "$EMULATOR"
+          AVD_NAME="api36-translation"
+          AVD_DATA_DIR="$ANDROID_AVD_HOME/$AVD_NAME.avd"
+          printf 'no\n' | "$AVDMANAGER" --verbose create avd --force \
+            --name "$AVD_NAME" \
+            --package "system-images;android-36;google_apis;x86_64" \
+            --device "pixel_2" \
+            --path "$AVD_DATA_DIR"
+          echo "=== avdmanager list avd ==="
+          "$AVDMANAGER" list avd
+          echo "=== AVD files ==="
+          find "$ANDROID_AVD_HOME" -maxdepth 2 -type f -print | sort
+          if [[ ! -s "$ANDROID_AVD_HOME/$AVD_NAME.ini" || ! -s "$AVD_DATA_DIR/config.ini" ]]; then
+            echo "::error::avdmanager did not create the expected AVD ini/config files under $ANDROID_AVD_HOME."
+            exit 1
+          fi
+          if ! "$EMULATOR" -list-avds | grep -Fxq "$AVD_NAME"; then
+            echo "::error::The emulator cannot enumerate the AVD created by avdmanager."
+            "$EMULATOR" -list-avds || true
+            exit 1
+          fi
+          nohup "$EMULATOR" -avd "$AVD_NAME" -no-window -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -no-snapshot -wipe-data -verbose \
             > arm64-evidence/emulator.log 2>&1 &
           echo $! > arm64-evidence/emulator.pid
           EMU_PID="$(cat arm64-evidence/emulator.pid)"
           sleep 5
           if ! kill -0 "$EMU_PID" 2>/dev/null; then
             echo "::error::Android emulator exited immediately; see emulator log below."
-            tail -n 160 arm64-evidence/emulator.log || true
+            tail -n 200 arm64-evidence/emulator.log || true
             exit 1
           fi
           timeout 90 adb wait-for-device
@@ -134,7 +161,7 @@ jobs:
           for attempt in $(seq 1 1200); do
             if ! kill -0 "$EMU_PID" 2>/dev/null; then
               echo "::error::Android emulator exited before booting; see emulator log below."
-              tail -n 160 arm64-evidence/emulator.log || true
+              tail -n 200 arm64-evidence/emulator.log || true
               exit 1
             fi
             state="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
@@ -146,7 +173,7 @@ jobs:
           done
           if [[ "$booted" != "1" ]]; then
             echo "::error::Android guest did not finish booting within 20 minutes."
-            tail -n 160 arm64-evidence/emulator.log || true
+            tail -n 200 arm64-evidence/emulator.log || true
             exit 1
           fi
           ABI="$(adb shell getprop ro.product.cpu.abi | tr -d '\r')"
@@ -158,6 +185,7 @@ jobs:
             echo "abi_list=$ABILIST"
             echo "android_api=$SDK"
             echo "kernel_arch=$KERNEL"
+            echo "avd_home=$ANDROID_AVD_HOME"
             adb shell getprop ro.build.version.release
             adb shell getprop ro.product.model
           } | tee arm64-evidence/device-properties.txt
