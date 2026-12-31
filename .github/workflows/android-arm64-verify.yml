@@ -70,7 +70,14 @@ jobs:
           fi
           AVDMANAGER="$(dirname "$SDKMANAGER")/avdmanager"
           test -x "$AVDMANAGER"
+          set +o pipefail
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
+          license_status=${PIPESTATUS[1]}
+          set -o pipefail
+          if [[ "$license_status" -ne 0 ]]; then
+            echo "::error::Android SDK licences could not be accepted."
+            exit "$license_status"
+          fi
           "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
             "platform-tools" \
             "emulator" \
@@ -133,7 +140,7 @@ jobs:
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
-          adb shell dumpsys package | head -n 30 > arm64-evidence/package-service.txt
+          adb shell dumpsys package > arm64-evidence/package-service.txt
 
       - name: Validate verification runner syntax
         run: python3 -m py_compile scripts/verify_android_arm64_app.py
