@@ -1,8 +1,7 @@
-name: Dependency verification bootstrap
+name: Dependency verification candidate
 
 on:
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,7 +9,6 @@ permissions:
 jobs:
   generate-candidate:
     name: Generate checksum candidate
-    if: github.head_ref == 'security/dependency-verification-2026-12-31'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -24,7 +22,7 @@ jobs:
           java-version: '21'
           problem-matcher: true
 
-      # Generate a candidate only. Do not commit these checksums without review.
+      # Candidate only: review new coordinates and checksums before updating the tracked file.
       - name: Generate SHA-256 verification metadata
         run: ./gradlew --write-verification-metadata sha256 :patches:generatePatchesList --no-daemon --console=plain
 
