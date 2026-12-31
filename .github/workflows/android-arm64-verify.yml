@@ -1,4 +1,4 @@
-name: Android ARM64 app verification
+name: Android app verification (ARM64 translation guest)
 
 on:
   pull_request:
@@ -27,7 +27,7 @@ on:
         type: boolean
         default: false
       launch_smoke:
-        description: "Install each patched output and launch it in the ARM64 Android guest"
+        description: "Install each patched output and launch it in the Android guest (ARM64 translation)"
         required: false
         type: boolean
         default: true
@@ -41,7 +41,15 @@ concurrency:
 
 jobs:
   verify:
-    name: Android 16 ARM64 guest / app patch checks
+    name: Android 16 guest / app patch checks (ARM64 translation)
+    # ubuntu-24.04 is an x86_64 host. The Android emulator (QEMU2) refuses to
+    # boot an arm64-v8a guest on an x86_64 host ("Avd's CPU Architecture
+    # 'arm64' is not supported by the QEMU2 emulator on x86_64 host"), so
+    # this job boots the x86_64 Google APIs image, whose ABI list includes
+    # arm64-v8a via ARM64 translation, with KVM acceleration. That exercises
+    # install/launch of ARM64 native code through translation; it is NOT a
+    # native ARM64 guest. Native ARM64 evidence still needs a physical
+    # ARM64 device (or an ARM64 host with a supported emulator).
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -58,7 +66,7 @@ jobs:
           java-version: "21"
           problem-matcher: true
 
-      - name: Install Android SDK emulator and ARM64 system image
+      - name: Install Android SDK emulator and x86_64 system image (ARM64 translation)
         shell: bash
         run: |
           set -euo pipefail
@@ -83,7 +91,7 @@ jobs:
             "emulator" \
             "platforms;android-36" \
             "build-tools;36.0.0" \
-            "system-images;android-36;google_apis;arm64-v8a"
+            "system-images;android-36;google_apis;x86_64"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_PATH"
@@ -91,7 +99,15 @@ jobs:
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
 
-      - name: Create and boot Android 16 ARM64 virtual device
+      - name: Enable KVM acceleration
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Create and boot Android 16 virtual device (ARM64 translation)
         shell: bash
         run: |
           set -euo pipefail
@@ -100,15 +116,27 @@ jobs:
           SDK_ROOT="$ANDROID_HOME"
           AVDMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name avdmanager 2>/dev/null | sort | tail -n 1)"
           EMULATOR="$SDK_ROOT/emulator/emulator"
-          echo "no" | "$AVDMANAGER" create avd --force --name arm64-api36 \
-            --package "system-images;android-36;google_apis;arm64-v8a" --device "pixel_2"
-          nohup "$EMULATOR" -avd arm64-api36 -no-window -no-audio -no-boot-anim \
-            -gpu swiftshader_indirect -accel off -no-snapshot -wipe-data \
+          echo "no" | "$AVDMANAGER" create avd --force --name api36-translation \
+            --package "system-images;android-36;google_apis;x86_64" --device "pixel_2"
+          nohup "$EMULATOR" -avd api36-translation -no-window -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -no-snapshot -wipe-data \
             > arm64-evidence/emulator.log 2>&1 &
           echo $! > arm64-evidence/emulator.pid
+          EMU_PID="$(cat arm64-evidence/emulator.pid)"
+          sleep 5
+          if ! kill -0 "$EMU_PID" 2>/dev/null; then
+            echo "::error::Android emulator exited immediately; see emulator log below."
+            tail -n 160 arm64-evidence/emulator.log || true
+            exit 1
+          fi
           timeout 90 adb wait-for-device
           booted=0
           for attempt in $(seq 1 1200); do
+            if ! kill -0 "$EMU_PID" 2>/dev/null; then
+              echo "::error::Android emulator exited before booting; see emulator log below."
+              tail -n 160 arm64-evidence/emulator.log || true
+              exit 1
+            fi
             state="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
             if [[ "$state" == "1" ]]; then
               booted=1
@@ -117,7 +145,7 @@ jobs:
             sleep 1
           done
           if [[ "$booted" != "1" ]]; then
-            echo "::error::Android ARM64 guest did not finish booting within 20 minutes."
+            echo "::error::Android guest did not finish booting within 20 minutes."
             tail -n 160 arm64-evidence/emulator.log || true
             exit 1
           fi
@@ -133,8 +161,8 @@ jobs:
             adb shell getprop ro.build.version.release
             adb shell getprop ro.product.model
           } | tee arm64-evidence/device-properties.txt
-          if [[ "$ABI" != "arm64-v8a" || "$SDK" != "36" ]]; then
-            echo "::error::Unexpected guest identity. Expected Android API 36 with primary ABI arm64-v8a."
+          if [[ "$ABI" != "x86_64" || "$SDK" != "36" || ",$ABILIST," != *",arm64-v8a,"* ]]; then
+            echo "::error::Unexpected guest identity. Expected Android API 36, primary ABI x86_64, with arm64-v8a in the ABI list (ARM64 translation)."
             exit 1
           fi
           adb shell settings put global window_animation_scale 0
@@ -213,7 +241,7 @@ jobs:
               env.write(f"STOCK_APK={Path.cwd() / target}\n")
           PY
 
-      - name: Run each compatible patch individually on ARM64 Android
+      - name: Run each compatible patch individually on Android (ARM64 translation guest)
         if: github.event_name == 'workflow_dispatch'
         env:
           PACKAGE_NAME: ${{ inputs.package_name }}
