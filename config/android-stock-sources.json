@@ -23,6 +23,30 @@
         "The page separately lists the ARM64 APKS variant and its config splits. This registry uses the matching multi-ABI single APK file because its published file hash and signer certificate can be pinned independently.",
         "APKPure independently lists version 14.0.44 / code 140044, an arm64-v8a XAPK variant and matching developer-signature SHA-1."
       ]
+    },
+    "com.brave.browser": {
+      "appName": "Brave Browser (Monoarm64)",
+      "versionName": "1.102.74",
+      "versionCode": "430207404",
+      "fileFormat": "apk",
+      "sourcePageUrl": "https://github.com/brave/brave-browser/releases/download/v1.102.74/BraveMonoarm64.apk",
+      "sourceName": "Brave Browser official GitHub release",
+      "sourceEvidenceUrl": "https://github.com/brave/brave-browser/releases/tag/v1.102.74",
+      "secondaryEvidenceUrl": "https://www.apkmirror.com/apk/brave-software/brave-browser/",
+      "expectedFileSha256": "1bdc564f4f66ee04fdf5b845f0f935a2c9639f9bb080c29cb03b29347e434116",
+      "expectedSignerCertificateSha256": "9c2db70513515fdbfbbc585b3edf3d7123d4dc67c94ffd306361c1d79bbf18ac",
+      "expectedNativeAbiIfNativeCode": "arm64-v8a",
+      "allowedHosts": [
+        "github.com",
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "notes": [
+        "Official Brave v1.102.74 GitHub release asset BraveMonoarm64.apk; GitHub release metadata publishes the pinned SHA-256 above.",
+        "The expected Android signing certificate SHA-256 is cross-checked against published Brave Android APK certificate records; the CI run independently verifies APK signature and exact digest.",
+        "The uploaded user copy previously matched the official GitHub asset SHA-256 and reported ARM64 native libraries; CI fetches a fresh asset and rechecks ZIP integrity, package/version/versionCode, signer certificate and ABI.",
+        "This is a prerelease build (not a stable-channel support declaration). Compatibility is test-branch only until every patch is individually validated."
+      ]
     }
   }
 }
