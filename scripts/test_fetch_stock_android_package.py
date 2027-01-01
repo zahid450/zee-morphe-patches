@@ -64,6 +64,11 @@ class DownloadLinkTests(unittest.TestCase):
         output = f"Signer #1 certificate SHA-256 digest: {digest}\n"
         self.assertEqual(parse_signer_certificate_sha256(output), digest)
 
+    def test_parses_version_prefixed_apksigner_v3_output(self) -> None:
+        digest = "9c2db70513515fdbfbbc585b3edf3d7123d4dc67c94ffd306361c1d79bbf18ac"
+        output = f"V3.0 Signer: certificate SHA-256 digest: {digest}\n"
+        self.assertEqual(parse_signer_certificate_sha256(output), digest)
+
     def test_parses_colon_separated_digest_on_following_line(self) -> None:
         raw = bytes(range(32)).hex()
         colon_digest = ":".join(raw[i:i + 2] for i in range(0, len(raw), 2))
