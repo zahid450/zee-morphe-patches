@@ -164,13 +164,13 @@ def parse_signer_certificate_sha256(output: str) -> str | None:
     contiguous hex characters or as 32 colon-separated byte pairs.
     """
     patterns = (
-        r"(?im)^\\s*Signer\\s+#\\d+\\s+certificate\\s+SHA-256\\s+digest\\s*:\\s*(.*?)\\s*$",
-        r"(?im)^\\s*certificate\\s+SHA-256\\s+digest\\s*:\\s*(.*?)\\s*$",
+        r"(?im)^\s*Signer\s+#\d+\s+certificate\s+SHA-256\s+digest\s*:\s*(.*?)\s*$",
+        r"(?im)^\s*certificate\s+SHA-256\s+digest\s*:\s*(.*?)\s*$",
     )
     for pattern in patterns:
         for match in re.finditer(pattern, output):
             value = match.group(1).strip()
-            if not re.fullmatch(r"[0-9a-fA-F:\\s]+", value):
+            if not re.fullmatch(r"[0-9a-fA-F:\s]+", value):
                 continue
             digest = re.sub(r"[^0-9a-fA-F]", "", value).lower()
             if len(digest) == 64:
@@ -255,7 +255,7 @@ def main() -> int:
             f"got {version_name} ({version_code})."
         )
 
-    native_match = re.search(r"^native-code:\\s*(.*)$", identity_result.stdout, re.MULTILINE)
+    native_match = re.search(r"^native-code:\s*(.*)$", identity_result.stdout, re.MULTILINE)
     aapt_abis = re.findall(r"'([^']+)'", native_match.group(1)) if native_match else []
     if base_apk == package_path:
         with zipfile.ZipFile(package_path) as archive:
