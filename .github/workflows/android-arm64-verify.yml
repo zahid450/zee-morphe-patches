@@ -11,7 +11,7 @@ on:
       - "docs/ANDROID-ARM64-VERIFICATION.md"
   push:
     branches:
-      - "test/android-arm64-runtime-verification"
+      - "test/brave-1.102.74"
     paths:
       - ".github/workflows/android-arm64-verify.yml"
       - "scripts/**"
@@ -26,7 +26,7 @@ on:
         description: "Exact Android package name from patches-list.json"
         required: true
         type: string
-        default: "com.dv.adm"
+        default: "com.brave.browser"
       stock_apk_url:
         description: "Optional HTTPS source-page override. Normally leave blank; the verified source registry fetches the exact package automatically."
         required: false
@@ -248,7 +248,7 @@ jobs:
       - name: Download and verify stock app package from source registry
         if: true
         env:
-          PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
+          PACKAGE_NAME: ${{ inputs.package_name || 'com.brave.browser' }}
           STOCK_APK_URL: ${{ inputs.stock_apk_url || '' }}
           STOCK_APK_SHA256: ${{ inputs.stock_apk_sha256 || '' }}
         shell: bash
@@ -278,7 +278,7 @@ jobs:
       - name: Run each compatible patch individually on Android (ARM64 translation guest)
         if: true
         env:
-          PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
+          PACKAGE_NAME: ${{ inputs.package_name || 'com.brave.browser' }}
           INCLUDE_EXPERIMENTAL: ${{ inputs.include_experimental || false }}
           LAUNCH_SMOKE: ${{ github.event_name != 'workflow_dispatch' || inputs.launch_smoke }}
         shell: bash
