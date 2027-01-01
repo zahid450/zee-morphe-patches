@@ -158,23 +158,27 @@ def run(command: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def parse_signer_certificate_sha256(output: str) -> str | None:
-    """Extract the first APK signer certificate SHA-256 from apksigner output.
+    """Extract signer #1 SHA-256, supporting apksigner's wrapped digest output."""
+    lines = output.splitlines()
+    for index, line in enumerate(lines):
+        if not re.search(
+            r"Signer\\s+#1\\s+certificate\\s+SHA-256\\s+digest\\s*:",
+            line,
+            flags=re.IGNORECASE,
+        ):
+            continue
 
-    apksigner versions differ in whether the digest is printed as 64
-    contiguous hex characters or as 32 colon-separated byte pairs.
-    """
-    patterns = (
-        r"(?im)^\s*Signer\s+#\d+\s+certificate\s+SHA-256\s+digest\s*:\s*(.*?)\s*$",
-        r"(?im)^\s*certificate\s+SHA-256\s+digest\s*:\s*(.*?)\s*$",
-    )
-    for pattern in patterns:
-        for match in re.finditer(pattern, output):
-            value = match.group(1).strip()
-            if not re.fullmatch(r"[0-9a-fA-F:\s]+", value):
-                continue
-            digest = re.sub(r"[^0-9a-fA-F]", "", value).lower()
-            if len(digest) == 64:
-                return digest
+        value = line.split(":", 1)[1].strip()
+        if not value:
+            # Some Build Tools versions print the digest on the following line.
+            for following in lines[index + 1:]:
+                if following.strip():
+                    value = following.strip()
+                    break
+
+        digest = re.sub(r"[:\\s]", "", value)
+        if re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+            return digest.lower()
     return None
 
 
