@@ -13,7 +13,7 @@ internal fun braveCompatibilities(stableExperimental: Boolean = false): List<Com
         packageName = "com.brave.browser",
         apkFileType = ApkFileType.APK,
         appIconColor = BRAVE_APP_ICON_COLOR,
-        targets = listOf(AppTarget(version = "1.102.72")),
+        targets = listOf(AppTarget(version = "1.102.74")),
     ),
     Compatibility(
         name = "Brave Beta",
