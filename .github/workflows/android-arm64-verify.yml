@@ -219,7 +219,7 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
 
       - name: Build the current integrated MPP
-        if: github.event_name != 'pull_request'
+        if: true
         shell: bash
         run: |
           set -euo pipefail
@@ -233,7 +233,7 @@ jobs:
           echo "MPP=$GITHUB_WORKSPACE/verification-inputs/patches-current-main.mpp" >> "$GITHUB_ENV"
 
       - name: Download and verify Morphe Desktop CLI
-        if: github.event_name != 'pull_request'
+        if: true
         shell: bash
         run: |
           set -euo pipefail
@@ -246,7 +246,7 @@ jobs:
           echo "MORPHE_JAR=$GITHUB_WORKSPACE/verification-inputs/morphe-desktop-2.9.0-all.jar" >> "$GITHUB_ENV"
 
       - name: Download and verify stock app package from source registry
-        if: github.event_name != 'pull_request'
+        if: true
         env:
           PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
           STOCK_APK_URL: ${{ inputs.stock_apk_url || '' }}
@@ -276,11 +276,11 @@ jobs:
           cp verification-inputs/stock-package.json arm64-evidence/stock-package.json
 
       - name: Run each compatible patch individually on Android (ARM64 translation guest)
-        if: github.event_name != 'pull_request'
+        if: true
         env:
           PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
           INCLUDE_EXPERIMENTAL: ${{ inputs.include_experimental || false }}
-          LAUNCH_SMOKE: ${{ github.event_name == 'push' || inputs.launch_smoke }}
+          LAUNCH_SMOKE: ${{ github.event_name != 'workflow_dispatch' || inputs.launch_smoke }}
         shell: bash
         run: |
           set -euo pipefail
