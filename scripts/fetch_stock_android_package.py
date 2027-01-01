@@ -156,6 +156,28 @@ def run(command: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
 
 
+
+def parse_signer_certificate_sha256(output: str) -> str | None:
+    """Extract the first APK signer certificate SHA-256 from apksigner output.
+
+    apksigner versions differ in whether the digest is printed as 64
+    contiguous hex characters or as 32 colon-separated byte pairs.
+    """
+    patterns = (
+        r"(?im)^\\s*Signer\\s+#\\d+\\s+certificate\\s+SHA-256\\s+digest\\s*:\\s*(.*?)\\s*$",
+        r"(?im)^\\s*certificate\\s+SHA-256\\s+digest\\s*:\\s*(.*?)\\s*$",
+    )
+    for pattern in patterns:
+        for match in re.finditer(pattern, output):
+            value = match.group(1).strip()
+            if not re.fullmatch(r"[0-9a-fA-F:\\s]+", value):
+                continue
+            digest = re.sub(r"[^0-9a-fA-F]", "", value).lower()
+            if len(digest) == 64:
+                return digest
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", type=Path, required=True)
@@ -254,13 +276,12 @@ def main() -> int:
     signer_result = run([str(args.apksigner), "verify", "--print-certs", str(base_apk)])
     if signer_result.returncode:
         raise SystemExit(f"APK signature verification failed:\n{signer_result.stdout[-4000:]}")
-    signer_match = re.search(
-        r"Signer #1 certificate SHA-256 digest:\s*([0-9a-fA-F]{64})",
-        signer_result.stdout,
-    )
-    if not signer_match:
-        raise SystemExit("apksigner did not report the signer certificate SHA-256 digest.")
-    signer_sha = signer_match.group(1).lower()
+    signer_sha = parse_signer_certificate_sha256(signer_result.stdout)
+    if not signer_sha:
+        raise SystemExit(
+            "apksigner verified the APK but no parseable signer certificate SHA-256 "
+            "was found. Raw apksigner output:\\n" + signer_result.stdout[-4000:]
+        )
     expected_signer = str(entry["expectedSignerCertificateSha256"]).lower()
     if signer_sha != expected_signer:
         raise SystemExit(
