@@ -19,6 +19,7 @@ on:
       - "patches-list.json"
       - "gradle.properties"
       - "patches/**"
+      - "docs/**"
   workflow_dispatch:
     inputs:
       package_name:
