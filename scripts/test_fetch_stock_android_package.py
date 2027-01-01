@@ -58,23 +58,23 @@ class DownloadLinkTests(unittest.TestCase):
 
     def test_parses_contiguous_sha256_signer_digest(self) -> None:
         digest = "0123456789abcdef" * 4
-        output = f"Signer #1 certificate SHA-256 digest: {digest}\\n"
+        output = f"Signer #1 certificate SHA-256 digest: {digest}\n"
         self.assertEqual(parse_signer_certificate_sha256(output), digest)
 
     def test_parses_colon_separated_sha256_signer_digest(self) -> None:
         raw = bytes(range(32)).hex()
         colon_digest = ":".join(raw[i:i + 2] for i in range(0, len(raw), 2))
-        output = f"Signer #1 certificate SHA-256 digest: {colon_digest}\\n"
+        output = f"Signer #1 certificate SHA-256 digest: {colon_digest}\n"
         self.assertEqual(parse_signer_certificate_sha256(output), raw)
 
     def test_parses_sha256_digest_case_insensitively(self) -> None:
         digest = "ABCDEF0123456789" * 4
-        output = f"Signer #1 certificate SHA-256 digest: {digest}\\n"
+        output = f"Signer #1 certificate SHA-256 digest: {digest}\n"
         self.assertEqual(parse_signer_certificate_sha256(output), digest.lower())
 
     def test_rejects_missing_or_malformed_signer_digest(self) -> None:
-        self.assertIsNone(parse_signer_certificate_sha256("Verified using v2 scheme (APK Signature Scheme v2): true\\n"))
-        self.assertIsNone(parse_signer_certificate_sha256("Signer #1 certificate SHA-256 digest: xyz\\n"))
+        self.assertIsNone(parse_signer_certificate_sha256("Verified using v2 scheme (APK Signature Scheme v2): true\n"))
+        self.assertIsNone(parse_signer_certificate_sha256("Signer #1 certificate SHA-256 digest: xyz\n"))
 
 
 if __name__ == "__main__":
