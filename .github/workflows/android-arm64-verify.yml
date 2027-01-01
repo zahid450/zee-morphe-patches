@@ -5,7 +5,20 @@ on:
     paths:
       - ".github/workflows/android-arm64-verify.yml"
       - "scripts/verify_android_arm64_app.py"
+      - "scripts/fetch_stock_android_package.py"
+      - "scripts/test_fetch_stock_android_package.py"
+      - "config/android-stock-sources.json"
       - "docs/ANDROID-ARM64-VERIFICATION.md"
+  push:
+    branches:
+      - "test/android-arm64-runtime-verification"
+    paths:
+      - ".github/workflows/android-arm64-verify.yml"
+      - "scripts/**"
+      - "config/android-stock-sources.json"
+      - "patches-list.json"
+      - "gradle.properties"
+      - "patches/**"
   workflow_dispatch:
     inputs:
       package_name:
@@ -14,12 +27,12 @@ on:
         type: string
         default: "com.dv.adm"
       stock_apk_url:
-        description: "HTTPS URL for the exact stock APK/APKS/APKM/XAPK"
-        required: true
+        description: "Optional HTTPS source-page override. Normally leave blank; the verified source registry fetches the exact package automatically."
+        required: false
         type: string
       stock_apk_sha256:
-        description: "Expected SHA-256 of the downloaded stock file"
-        required: true
+        description: "Optional whole-file SHA-256 override. Normally leave blank; the source registry pins the published package hash."
+        required: false
         type: string
       include_experimental:
         description: "Include experimental version targets"
@@ -199,13 +212,13 @@ jobs:
           adb shell dumpsys package > arm64-evidence/package-service.txt
 
       - name: Validate verification runner syntax
-        run: python3 -m py_compile scripts/verify_android_arm64_app.py
+        run: python3 -m py_compile scripts/verify_android_arm64_app.py scripts/fetch_stock_android_package.py
 
       - name: Run verification-runner unit tests
-        run: python3 -m unittest discover -s scripts -p 'test_verify_android_arm64_app.py' -v
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
 
       - name: Build the current integrated MPP
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
@@ -219,7 +232,7 @@ jobs:
           echo "MPP=$GITHUB_WORKSPACE/verification-inputs/patches-current-main.mpp" >> "$GITHUB_ENV"
 
       - name: Download and verify Morphe Desktop CLI
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
@@ -231,53 +244,42 @@ jobs:
             | sha256sum --check
           echo "MORPHE_JAR=$GITHUB_WORKSPACE/verification-inputs/morphe-desktop-2.9.0-all.jar" >> "$GITHUB_ENV"
 
-      - name: Download and verify stock app package
-        if: github.event_name == 'workflow_dispatch'
+      - name: Download and verify stock app package from source registry
+        if: github.event_name != 'pull_request'
         env:
-          STOCK_APK_URL: ${{ inputs.stock_apk_url }}
-          STOCK_APK_SHA256: ${{ inputs.stock_apk_sha256 }}
+          PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
+          STOCK_APK_URL: ${{ inputs.stock_apk_url || '' }}
+          STOCK_APK_SHA256: ${{ inputs.stock_apk_sha256 || '' }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import os, re, urllib.parse, sys
-          url = os.environ["STOCK_APK_URL"]
-          digest = os.environ["STOCK_APK_SHA256"]
-          parsed = urllib.parse.urlparse(url)
-          if parsed.scheme != "https" or not parsed.netloc:
-              sys.exit("stock_apk_url must be an HTTPS URL")
-          if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
-              sys.exit("stock_apk_sha256 must contain exactly 64 hexadecimal characters")
-          PY
-          curl --fail --location --retry 3 --retry-all-errors \
-            "$STOCK_APK_URL" --output verification-inputs/stock-app-package
-          echo "$STOCK_APK_SHA256  verification-inputs/stock-app-package" | sha256sum --check
-          python3 - <<'PY'
-          import os, shutil, urllib.parse, zipfile
-          from pathlib import Path
-          source = Path("verification-inputs/stock-app-package")
-          suffix = Path(urllib.parse.urlparse(os.environ["STOCK_APK_URL"]).path).suffix.lower()
-          if suffix not in {".apk", ".apks", ".apkm", ".xapk"}:
-              with zipfile.ZipFile(source) as archive:
-                  names = archive.namelist()
-                  if "AndroidManifest.xml" in names:
-                      suffix = ".apk"
-                  elif any(name.lower().endswith(".apk") for name in names):
-                      suffix = ".apks"
-                  else:
-                      raise SystemExit("Downloaded file is neither an APK nor a split-APK archive.")
-          target = Path("verification-inputs/stock-app" + suffix)
-          shutil.copyfile(source, target)
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write(f"STOCK_APK={Path.cwd() / target}\n")
-          PY
+          mkdir -p verification-inputs arm64-evidence
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          args=(
+            --registry config/android-stock-sources.json
+            --package-name "$PACKAGE_NAME"
+            --output-dir verification-inputs
+            --aapt "$AAPT"
+            --apksigner "$APKSIGNER"
+          )
+          if [[ -n "$STOCK_APK_URL" ]]; then
+            args+=(--source-url "$STOCK_APK_URL")
+          fi
+          if [[ -n "$STOCK_APK_SHA256" ]]; then
+            args+=(--sha256 "$STOCK_APK_SHA256")
+          fi
+          python3 scripts/fetch_stock_android_package.py "${args[@]}"
+          cp verification-inputs/stock-package.json arm64-evidence/stock-package.json
 
       - name: Run each compatible patch individually on Android (ARM64 translation guest)
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         env:
-          PACKAGE_NAME: ${{ inputs.package_name }}
-          INCLUDE_EXPERIMENTAL: ${{ inputs.include_experimental }}
-          LAUNCH_SMOKE: ${{ inputs.launch_smoke }}
+          PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
+          INCLUDE_EXPERIMENTAL: ${{ inputs.include_experimental || false }}
+          LAUNCH_SMOKE: ${{ github.event_name == 'push' || inputs.launch_smoke }}
         shell: bash
         run: |
           set -euo pipefail
