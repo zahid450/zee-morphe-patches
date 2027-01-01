@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from fetch_stock_android_package import (\n    find_download_link, _host_allowed, check_native_abi,\n    parse_signer_certificate_sha256,\n)
+from fetch_stock_android_package import (
+    find_download_link, _host_allowed, check_native_abi,
+    parse_signer_certificate_sha256,
+)
 
 
 class DownloadLinkTests(unittest.TestCase):
