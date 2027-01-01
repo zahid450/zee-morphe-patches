@@ -96,9 +96,9 @@ def check_native_abi(
         if name.startswith("lib/") and name.endswith(".so")
     ]
     path_abis = {
-        match.group(1)
+        parts[1]
         for name in library_paths
-        if (match := re.match(r"^lib/([^/]+)/.+\\.so$", name))
+        if len(parts := name.split("/")) >= 3 and parts[0] == "lib"
     }
     observed_abis = sorted(set(aapt_abis) | path_abis)
     has_native_code = bool(library_paths or aapt_abis)
