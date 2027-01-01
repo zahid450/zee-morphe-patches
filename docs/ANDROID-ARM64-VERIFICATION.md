@@ -12,7 +12,7 @@ The current main catalogue is v2.2.0: 262 patch definitions, 61 Android package 
 
 The GitHub Actions workflow runs on an x86-64 GitHub-hosted Linux runner. The Android emulator (QEMU2) refuses to boot an arm64-v8a guest on an x86_64 host, so the workflow boots the Android 16 / API 36 x86_64 Google APIs system image with KVM acceleration. That image's ABI list includes arm64-v8a via ARM64 translation, so install/launch smoke tests exercise ARM64 native code through translation. This is not a native ARM64 guest, kernel, or hardware: native ARM64 evidence still requires a physical ARM64 device (or an ARM64 host with a supported emulator), and a translation pass must not be recorded as a native ARM64 pass.
 
-The workflow first proves the guest ABI and API level. A workflow-dispatch run then builds the current integrated MPP, downloads a pinned Morphe Desktop CLI JAR (SHA-256 checked), and downloads the exact stock APK/APKS/APKM/XAPK supplied as an HTTPS URL plus expected SHA-256.
+The workflow first proves the guest ABI and API level. App runs build the current integrated MPP, download a pinned Morphe Desktop CLI JAR (SHA-256 checked), and fetch the exact stock package from `config/android-stock-sources.json`. The registry pins the package/version identity, source page, published whole-file SHA-256 when available, expected signing-certificate SHA-256, allowed download hosts, and required ABI. The fetcher follows the source page's download link, calculates the actual whole-file SHA-256, and independently checks the APK package name, version name/code, native ABI and signing certificate before patching. A blank source URL/hash input uses the registry automatically; a manual upload is not required.
 
 ## Per-app execution
 
@@ -50,7 +50,7 @@ Universal patches are tracked as a separate test family. They must be assessed f
 - ADM: Increase connection limits — default ON
 - Disable rating prompts — default ON
 
-The ADM test is blocked until the exact original stock APKS/APK is supplied by the operator, or a direct HTTPS download URL and its independently obtained SHA-256 are provided. The workflow intentionally does not silently substitute an APK mirror copy.
+ADM 14.0.44 has a source-registry entry. APK.GOLD publishes a multi-ABI APK for the exact package/version, the whole-file SHA-256 and the developer signing-certificate SHA-256; APKPure independently lists the same version/code and an arm64-v8a XAPK variant with the same developer signing SHA-1. The registry uses the matching multi-ABI APK because its file and signer hashes are independently pinned and the package advertises arm64-v8a. The runner still checks the actual downloaded bytes, exact package/version, signer and native ABI before any patch is applied. The catalogue's APKS package-type hint is recorded separately from this verified APK source.
 
 ## Historical evidence
 
@@ -58,6 +58,6 @@ The existing docs/runtime-test-matrix.md contains useful older physical-device o
 
 ## Run
 
-After this workflow is merged, open Actions → Android app verification (ARM64 translation guest) → Run workflow. Choose the package name from patches-list.json, provide the exact stock package HTTPS URL and SHA-256, and leave the experimental option off for the first stable pass. The first default target is com.dv.adm.
+The verification branch automatically runs the registered ADM source through the full workflow on push. For later manual runs, open Actions → Android app verification (ARM64 translation guest) → Run workflow and choose a package that already has a verified entry in `config/android-stock-sources.json`. Leave the optional URL/hash override fields blank to let the registry fetch and verify the package automatically. New apps are added to the registry only after their exact version, source provenance and signer have been checked; if no reliable exact package can be sourced, that app is marked BLOCKED rather than patched against a guessed build.
 
 Never submit credentials, personal account exports, or private app data as test inputs. Use clean stock packages and synthetic/test accounts where a feature-level check requires sign-in.
