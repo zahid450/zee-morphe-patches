@@ -80,6 +80,38 @@ def find_download_link(page_html: str, page_url: str, allowed_hosts: list[str]) 
     return candidates[0]
 
 
+def check_native_abi(
+    required_abi: str | None,
+    aapt_abis: list[str],
+    archive_names: list[str],
+) -> tuple[list[str], str]:
+    """Require the target ABI only when this package actually contains native code.
+
+    Java/Kotlin-only APKs have no ABI-specific shared libraries and are
+    installable across Android ABIs. For split bundles, inspect every nested
+    APK rather than only the base APK.
+    """
+    library_paths = [
+        name for name in archive_names
+        if name.startswith("lib/") and name.endswith(".so")
+    ]
+    path_abis = {
+        match.group(1)
+        for name in library_paths
+        if (match := re.match(r"^lib/([^/]+)/.+\\.so$", name))
+    }
+    observed_abis = sorted(set(aapt_abis) | path_abis)
+    has_native_code = bool(library_paths or aapt_abis)
+    if not has_native_code:
+        return observed_abis, "ABI-independent: no native shared libraries found"
+    if required_abi and required_abi not in observed_abis:
+        raise RuntimeError(
+            f"Native code is present but required ABI {required_abi} is absent. "
+            f"Detected ABIs: {observed_abis or 'none'}."
+        )
+    return observed_abis, f"Native ABI verified: {', '.join(observed_abis)}"
+
+
 def stream_download(url: str, destination: Path, allowed_hosts: list[str]) -> tuple[str, int]:
     current = url
     for _ in range(5):
@@ -201,13 +233,23 @@ def main() -> int:
             f"got {version_name} ({version_code})."
         )
 
-    native_match = re.search(r"^native-code:\s*(.*)$", identity_result.stdout, re.MULTILINE)
-    native_abis = re.findall(r"'([^']+)'", native_match.group(1)) if native_match else []
-    required_abi = entry.get("requiredNativeAbi")
-    if required_abi and required_abi not in native_abis:
-        raise SystemExit(
-            f"Required native ABI {required_abi} is absent. aapt reported: {native_abis or 'none'}."
-        )
+    native_match = re.search(r"^native-code:\\s*(.*)$", identity_result.stdout, re.MULTILINE)
+    aapt_abis = re.findall(r"'([^']+)'", native_match.group(1)) if native_match else []
+    if base_apk == package_path:
+        with zipfile.ZipFile(package_path) as archive:
+            all_apk_names = archive.namelist()
+    else:
+        with zipfile.ZipFile(package_path) as archive:
+            all_apk_names = []
+            for member in archive.namelist():
+                if member.lower().endswith(".apk"):
+                    try:
+                        with zipfile.ZipFile(__import__("io").BytesIO(archive.read(member))) as nested:
+                            all_apk_names.extend(nested.namelist())
+                    except zipfile.BadZipFile:
+                        continue
+    required_abi = entry.get("expectedNativeAbiIfNativeCode")
+    native_abis, native_abi_status = check_native_abi(required_abi, aapt_abis, all_apk_names)
 
     signer_result = run([str(args.apksigner), "verify", "--print-certs", str(base_apk)])
     if signer_result.returncode:
@@ -235,7 +277,8 @@ def main() -> int:
         "publishedSha256Matched": bool(expected_sha),
         "signerCertificateSha256": signer_sha,
         "nativeAbis": native_abis,
-        "requiredNativeAbi": required_abi,
+        "expectedNativeAbiIfNativeCode": required_abi,
+        "nativeAbiStatus": native_abi_status,
         "sourceName": entry.get("sourceName"),
         "sourcePageUrl": source_url,
         "sourceEvidenceUrl": entry.get("sourceEvidenceUrl"),
