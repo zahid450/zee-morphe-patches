@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - "test/brave-1.102.74"
+      - "test/brave-1.102.74-retry"
     paths:
       - ".github/workflows/android-arm64-verify.yml"
       - "scripts/**"
