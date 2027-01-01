@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "apps": {
+    "com.dv.adm": {
+      "appName": "Advanced Download Manager",
+      "versionName": "14.0.44",
+      "versionCode": "140044",
+      "fileFormat": "apk",
+      "sourcePageUrl": "https://apk.gold/download?file_id=3547684/advanced-download-manager",
+      "sourceName": "APK.GOLD",
+      "sourceEvidenceUrl": "https://advanced-download-manager.apk.gold/android-10",
+      "secondaryEvidenceUrl": "https://apkpure.net/cn/advanced-download-manager-app/com.dv.adm/download",
+      "expectedFileSha256": "e7eb815201a3717a9f38252aec294c3759d5aa2d600dc7ad1cfa1322f5c1e468",
+      "expectedSignerCertificateSha256": "6d2d2d6328c597f9a7cd7b42c5fe429d7c6a62a5af427be26db8140a18164ce9",
+      "requiredNativeAbi": "arm64-v8a",
+      "allowedHosts": [
+        "apk.gold",
+        "apkgold-vn.com"
+      ],
+      "notes": [
+        "APK.GOLD lists this exact build as version 14.0.44 / code 140044 and reports the same SHA-256 for the APK file and APKS base APK.",
+        "APK.GOLD states that the APK signature matches the developer certificate; certificate SHA-256 is pinned above.",
+        "The page separately lists the ARM64 APKS variant and its config splits. This registry uses the matching multi-ABI single APK file because its published file hash and signer certificate can be pinned independently.",
+        "APKPure independently lists version 14.0.44 / code 140044, an arm64-v8a XAPK variant and matching developer-signature SHA-1."
+      ]
+    }
+  }
+}
