@@ -162,7 +162,7 @@ def parse_signer_certificate_sha256(output: str) -> str | None:
     lines = output.splitlines()
     for index, line in enumerate(lines):
         if not re.search(
-            r"Signer\\s+#1\\s+certificate\\s+SHA-256\\s+digest\\s*:",
+            r"Signer\s+#1\s+certificate\s+SHA-256\s+digest\s*:",
             line,
             flags=re.IGNORECASE,
         ):
@@ -176,7 +176,7 @@ def parse_signer_certificate_sha256(output: str) -> str | None:
                     value = following.strip()
                     break
 
-        digest = re.sub(r"[:\\s]", "", value)
+        digest = re.sub(r"[:\s]", "", value)
         if re.fullmatch(r"[0-9a-fA-F]{64}", digest):
             return digest.lower()
     return None
