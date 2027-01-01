@@ -21,6 +21,7 @@ import sys
 import tempfile
 import urllib.parse
 import urllib.request
+import urllib.error
 import zipfile
 from typing import Any
 
@@ -185,7 +186,7 @@ def main() -> int:
     if identity_result.returncode:
         raise SystemExit(f"aapt could not read stock APK metadata:\n{identity_result.stdout[-4000:]}")
     match = re.search(
-        r"^package:\\s+name='([^']+)'\\s+versionCode='([^']+)'\\s+versionName='([^']*)'",
+        r"^package:\s+name='([^']+)'\s+versionCode='([^']+)'\s+versionName='([^']*)'",
         identity_result.stdout,
         re.MULTILINE,
     )
@@ -200,7 +201,7 @@ def main() -> int:
             f"got {version_name} ({version_code})."
         )
 
-    native_match = re.search(r"^native-code:\\s*(.*)$", identity_result.stdout, re.MULTILINE)
+    native_match = re.search(r"^native-code:\s*(.*)$", identity_result.stdout, re.MULTILINE)
     native_abis = re.findall(r"'([^']+)'", native_match.group(1)) if native_match else []
     required_abi = entry.get("requiredNativeAbi")
     if required_abi and required_abi not in native_abis:
@@ -212,7 +213,7 @@ def main() -> int:
     if signer_result.returncode:
         raise SystemExit(f"APK signature verification failed:\n{signer_result.stdout[-4000:]}")
     signer_match = re.search(
-        r"Signer #1 certificate SHA-256 digest:\\s*([0-9a-fA-F]{64})",
+        r"Signer #1 certificate SHA-256 digest:\s*([0-9a-fA-F]{64})",
         signer_result.stdout,
     )
     if not signer_match:
