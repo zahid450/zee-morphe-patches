@@ -1,0 +1,326 @@
+name: Android app verification (ARM64 translation guest)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/android-arm64-verify.yml"
+      - "scripts/verify_android_arm64_app.py"
+      - "scripts/fetch_stock_android_package.py"
+      - "scripts/test_fetch_stock_android_package.py"
+      - "config/android-stock-sources.json"
+      - "docs/ANDROID-ARM64-VERIFICATION.md"
+  push:
+    branches:
+      - "test/android-arm64-runtime-verification"
+    paths:
+      - ".github/workflows/android-arm64-verify.yml"
+      - "scripts/**"
+      - "config/android-stock-sources.json"
+      - "patches-list.json"
+      - "gradle.properties"
+      - "patches/**"
+      - "docs/**"
+  workflow_dispatch:
+    inputs:
+      package_name:
+        description: "Exact Android package name from patches-list.json"
+        required: true
+        type: string
+        default: "com.dv.adm"
+      stock_apk_url:
+        description: "Optional HTTPS source-page override. Normally leave blank; the verified source registry fetches the exact package automatically."
+        required: false
+        type: string
+      stock_apk_sha256:
+        description: "Optional whole-file SHA-256 override. Normally leave blank; the source registry pins the published package hash."
+        required: false
+        type: string
+      include_experimental:
+        description: "Include experimental version targets"
+        required: false
+        type: boolean
+        default: false
+      launch_smoke:
+        description: "Install each patched output and launch it in the Android guest (ARM64 translation)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-arm64-verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Android 16 guest / app patch checks (ARM64 translation)
+    # ubuntu-24.04 is an x86_64 host. The Android emulator (QEMU2) refuses to
+    # boot an arm64-v8a guest on an x86_64 host ("Avd's CPU Architecture
+    # 'arm64' is not supported by the QEMU2 emulator on x86_64 host"), so
+    # this job boots the x86_64 Google APIs image, whose ABI list includes
+    # arm64-v8a via ARM64 translation, with KVM acceleration. That exercises
+    # install/launch of ARM64 native code through translation; it is NOT a
+    # native ARM64 guest. Native ARM64 evidence still needs a physical
+    # ARM64 device (or an ARM64 host with a supported emulator).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          problem-matcher: true
+
+      - name: Install Android SDK emulator and x86_64 system image (ARM64 translation)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="$ANDROID_HOME"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort | tail -n 1)"
+          if [[ -z "$SDKMANAGER" ]]; then
+            echo "::error::Android SDK command-line tools were not found under $SDK_ROOT"
+            exit 1
+          fi
+          AVDMANAGER="$(dirname "$SDKMANAGER")/avdmanager"
+          test -x "$AVDMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
+          license_status=${PIPESTATUS[1]}
+          set -o pipefail
+          if [[ "$license_status" -ne 0 ]]; then
+            echo "::error::Android SDK licences could not be accepted."
+            exit "$license_status"
+          fi
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
+            "platform-tools" \
+            "emulator" \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "system-images;android-36;google_apis;x86_64"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_PATH"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+
+      - name: Enable KVM acceleration
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Create and boot Android 16 virtual device (ARM64 translation)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ANDROID_USER_HOME="$HOME/.android"
+          ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          export ANDROID_USER_HOME ANDROID_EMULATOR_HOME ANDROID_AVD_HOME
+          mkdir -p "$ANDROID_AVD_HOME" arm64-evidence
+          touch "$ANDROID_USER_HOME/repositories.cfg"
+          echo "ANDROID_USER_HOME=$ANDROID_USER_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_EMULATOR_HOME=$ANDROID_EMULATOR_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          SDK_ROOT="$ANDROID_HOME"
+          AVDMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name avdmanager 2>/dev/null | sort -V | tail -n 1)"
+          EMULATOR="$SDK_ROOT/emulator/emulator"
+          test -x "$AVDMANAGER"
+          test -x "$EMULATOR"
+          AVD_NAME="api36-translation"
+          AVD_DATA_DIR="$ANDROID_AVD_HOME/$AVD_NAME.avd"
+          printf 'no\n' | "$AVDMANAGER" --verbose create avd --force \
+            --name "$AVD_NAME" \
+            --package "system-images;android-36;google_apis;x86_64" \
+            --device "pixel_2" \
+            --path "$AVD_DATA_DIR"
+          echo "=== avdmanager list avd ==="
+          "$AVDMANAGER" list avd
+          echo "=== AVD files ==="
+          find "$ANDROID_AVD_HOME" -maxdepth 2 -type f -print | sort
+          if [[ ! -s "$ANDROID_AVD_HOME/$AVD_NAME.ini" || ! -s "$AVD_DATA_DIR/config.ini" ]]; then
+            echo "::error::avdmanager did not create the expected AVD ini/config files under $ANDROID_AVD_HOME."
+            exit 1
+          fi
+          if ! "$EMULATOR" -list-avds | grep -Fxq "$AVD_NAME"; then
+            echo "::error::The emulator cannot enumerate the AVD created by avdmanager."
+            "$EMULATOR" -list-avds || true
+            exit 1
+          fi
+          nohup "$EMULATOR" -avd "$AVD_NAME" -no-window -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -no-snapshot -wipe-data -verbose \
+            > arm64-evidence/emulator.log 2>&1 &
+          echo $! > arm64-evidence/emulator.pid
+          EMU_PID="$(cat arm64-evidence/emulator.pid)"
+          sleep 5
+          if ! kill -0 "$EMU_PID" 2>/dev/null; then
+            echo "::error::Android emulator exited immediately; see emulator log below."
+            tail -n 200 arm64-evidence/emulator.log || true
+            exit 1
+          fi
+          timeout 90 adb wait-for-device
+          booted=0
+          for attempt in $(seq 1 1200); do
+            if ! kill -0 "$EMU_PID" 2>/dev/null; then
+              echo "::error::Android emulator exited before booting; see emulator log below."
+              tail -n 200 arm64-evidence/emulator.log || true
+              exit 1
+            fi
+            state="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+            if [[ "$state" == "1" ]]; then
+              booted=1
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$booted" != "1" ]]; then
+            echo "::error::Android guest did not finish booting within 20 minutes."
+            tail -n 200 arm64-evidence/emulator.log || true
+            exit 1
+          fi
+          ABI="$(adb shell getprop ro.product.cpu.abi | tr -d '\r')"
+          ABILIST="$(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"
+          SDK="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
+          KERNEL="$(adb shell uname -m | tr -d '\r')"
+          {
+            echo "primary_abi=$ABI"
+            echo "abi_list=$ABILIST"
+            echo "android_api=$SDK"
+            echo "kernel_arch=$KERNEL"
+            echo "avd_home=$ANDROID_AVD_HOME"
+            adb shell getprop ro.build.version.release
+            adb shell getprop ro.product.model
+          } | tee arm64-evidence/device-properties.txt
+          if [[ "$ABI" != "x86_64" || "$SDK" != "36" || ",$ABILIST," != *",arm64-v8a,"* ]]; then
+            echo "::error::Unexpected guest identity. Expected Android API 36, primary ABI x86_64, with arm64-v8a in the ABI list (ARM64 translation)."
+            exit 1
+          fi
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell dumpsys package > arm64-evidence/package-service.txt
+
+      - name: Validate verification runner syntax
+        run: python3 -m py_compile scripts/verify_android_arm64_app.py scripts/fetch_stock_android_package.py
+
+      - name: Run verification-runner unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Build the current integrated MPP
+        if: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :patches:generatePatchesList --no-daemon --console=plain
+          VERSION="$(sed -nE 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*([^[:space:]]+).*$/\1/p' gradle.properties | head -n 1)"
+          test -n "$VERSION"
+          MPP="patches/build/libs/patches-$VERSION.mpp"
+          test -s "$MPP"
+          mkdir -p verification-inputs
+          cp "$MPP" verification-inputs/patches-current-main.mpp
+          echo "MPP=$GITHUB_WORKSPACE/verification-inputs/patches-current-main.mpp" >> "$GITHUB_ENV"
+
+      - name: Download and verify Morphe Desktop CLI
+        if: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification-inputs
+          curl --fail --location --retry 3 --retry-all-errors \
+            "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.9.0/morphe-desktop-2.9.0-all.jar" \
+            --output verification-inputs/morphe-desktop-2.9.0-all.jar
+          echo "3da858a137836cf0c98499183320d8689a4df90c7fc62e560156ff6c9d4b54bd  verification-inputs/morphe-desktop-2.9.0-all.jar" \
+            | sha256sum --check
+          echo "MORPHE_JAR=$GITHUB_WORKSPACE/verification-inputs/morphe-desktop-2.9.0-all.jar" >> "$GITHUB_ENV"
+
+      - name: Download and verify stock app package from source registry
+        if: true
+        env:
+          PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
+          STOCK_APK_URL: ${{ inputs.stock_apk_url || '' }}
+          STOCK_APK_SHA256: ${{ inputs.stock_apk_sha256 || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification-inputs arm64-evidence
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          args=(
+            --registry config/android-stock-sources.json
+            --package-name "$PACKAGE_NAME"
+            --output-dir verification-inputs
+            --aapt "$AAPT"
+            --apksigner "$APKSIGNER"
+          )
+          if [[ -n "$STOCK_APK_URL" ]]; then
+            args+=(--source-url "$STOCK_APK_URL")
+          fi
+          if [[ -n "$STOCK_APK_SHA256" ]]; then
+            args+=(--sha256 "$STOCK_APK_SHA256")
+          fi
+          python3 scripts/fetch_stock_android_package.py "${args[@]}"
+          cp verification-inputs/stock-package.json arm64-evidence/stock-package.json
+
+      - name: Run each compatible patch individually on Android (ARM64 translation guest)
+        if: true
+        env:
+          PACKAGE_NAME: ${{ inputs.package_name || 'com.dv.adm' }}
+          INCLUDE_EXPERIMENTAL: ${{ inputs.include_experimental || false }}
+          LAUNCH_SMOKE: ${{ github.event_name != 'workflow_dispatch' || inputs.launch_smoke }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          args=(
+            --catalogue patches-list.json
+            --package-name "$PACKAGE_NAME"
+            --apk "$STOCK_APK"
+            --mpp "$MPP"
+            --morphe-jar "$MORPHE_JAR"
+            --android-sdk "$ANDROID_HOME"
+            --aapt "$AAPT"
+            --results-dir arm64-evidence/app-results
+          )
+          if [[ "$INCLUDE_EXPERIMENTAL" == "true" ]]; then
+            args+=(--include-experimental)
+          fi
+          if [[ "$LAUNCH_SMOKE" == "true" ]]; then
+            args+=(--smoke-test)
+          fi
+          python3 scripts/verify_android_arm64_app.py "${args[@]}"
+
+      - name: Capture emulator and app logs
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p arm64-evidence
+          if adb get-state >/dev/null 2>&1; then
+            adb logcat -d -v threadtime > arm64-evidence/logcat-final.txt || true
+            adb shell getprop > arm64-evidence/all-properties.txt || true
+            adb shell dumpsys activity activities > arm64-evidence/activities-final.txt || true
+          fi
+          tail -n 240 arm64-evidence/emulator.log > arm64-evidence/emulator-tail.txt 2>/dev/null || true
+
+      - name: Upload ARM64 verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-arm64-verification-evidence
+          path: arm64-evidence/
+          if-no-files-found: warn
+          retention-days: 30
