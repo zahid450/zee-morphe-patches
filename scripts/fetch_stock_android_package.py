@@ -158,17 +158,19 @@ def run(command: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def parse_signer_certificate_sha256(output: str) -> str | None:
-    """Extract signer #1 SHA-256, supporting apksigner's wrapped digest output."""
+    """Extract signer SHA-256 from legacy and version-prefixed apksigner output."""
+    label = re.compile(
+        r"(?:V\d+(?:\.\d+)?\s+)?Signer(?:\s+#\d+)?\s*:?\s+"
+        r"certificate\s+SHA-256\s+digest\s*:\s*(.*)$",
+        flags=re.IGNORECASE,
+    )
     lines = output.splitlines()
     for index, line in enumerate(lines):
-        if not re.search(
-            r"Signer\s+#1\s+certificate\s+SHA-256\s+digest\s*:",
-            line,
-            flags=re.IGNORECASE,
-        ):
+        match = label.search(line)
+        if not match:
             continue
 
-        value = line.split(":", 1)[1].strip()
+        value = match.group(1).strip()
         if not value:
             # Some Build Tools versions print the digest on the following line.
             for following in lines[index + 1:]:
